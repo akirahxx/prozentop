@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ProzenTOP – Prozentrechnen leicht gemacht!</title>
+  <meta name="description" content="Lerne Prozentrechnung für die Schule – Erklärungen, Übungen, Quiz und Rechner für Klasse 5–10.">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- Scroll Progress -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- Navigation -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="#start" class="nav-logo"><span class="logo-icon">📊</span><span>Prozen<strong>TOP</strong></span></a>
+    <button class="hamburger" id="hamburger" aria-label="Menü">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#start"      class="nav-link active">🏠 Start</a></li>
+      <li><a href="#grundlagen" class="nav-link">📚 Grundlagen</a></li>
+      <li><a href="#prozentwert"class="nav-link">🔵 Prozentwert</a></li>
+      <li><a href="#prozentsatz"class="nav-link">🟢 Prozentsatz</a></li>
+      <li><a href="#grundwert"  class="nav-link">🟠 Grundwert</a></li>
+      <li><a href="#veraenderung"class="nav-link">📈 Erhöhung &amp; Senkung</a></li>
+      <li><a href="#uebungen"   class="nav-link">✏️ Übungen</a></li>
+      <li><a href="#quiz"       class="nav-link">🟣 Quiz</a></li>
+      <li><a href="#rechner"    class="nav-link">🖩 Rechner</a></li>
+      <li><a href="#tipps"      class="nav-link">💡 Tipps</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Back to Top -->
+<button class="back-to-top" id="backToTop" aria-label="Nach oben">↑</button>
+
+<!-- ══════════════════════════════════════════════
+     SEKTION 1: START / HERO
+     ══════════════════════════════════════════════ -->
+<section id="start">
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="section-badge badge-blue">📊 Lernportal</div>
+      <h1>Prozent&shy;rechnen – <span>Einfach erklärt!</span></h1>
+      <p>Willkommen bei ProzenTOP! Hier lernst du alles über Prozentrechnung – von den Grundlagen bis zu kniffligen Aufgaben. Mit coolen Rechnern, Quizzes und vielen Übungen machst du richtig Fortschritte!</p>
+      <div class="hero-cta">
+        <a href="#grundlagen" class="btn-primary">🚀 Jetzt starten</a>
+        <a href="#quiz"       class="btn-secondary">🎯 Zum Quiz</a>
+      </div>
+      <div class="hero-chips">
+        <span class="chip">🛒 Einkaufen</span>
+        <span class="chip">📱 Handy</span>
+        <span class="chip">⚽ Sport</span>
+        <span class="chip">🎓 Noten</span>
+        <span class="chip">💸 Rabatte</span>
+        <span class="chip">📊 Statistik</span>
+        <span class="chip">💰 Zinsen</span>
+        <span class="chip">🗳️ Umfragen</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="icon">🛍️</div>
+        <div class="label">Sale-Rabatt</div>
+        <div class="value">-30%</div>
+        <div class="desc">Wie viel sparst du?</div>
+      </div>
+      <div class="hero-card">
+        <div class="icon">📱</div>
+        <div class="label">Akku-Stand</div>
+        <div class="value">85%</div>
+        <div class="desc">Prozentwert im Alltag</div>
+      </div>
+      <div class="hero-card">
+        <div class="icon">⚽</div>
+        <div class="label">Trefferquote</div>
+        <div class="value">67%</div>
+        <div class="desc">Sport &amp; Statistik</div>
+      </div>
+      <div class="hero-card">
+        <div class="icon">📈</div>
+        <div class="label">Preissteigerung</div>
+        <div class="value">+12%</div>
+        <div class="desc">Prozentuale Änderung</div>
+      </div>
+    </div>
+  </div>
+  <div style="max-width:1100px;margin:3rem auto 0;padding:0 1.5rem">
+    <p style="text-align:center;color:#64748b;font-size:.9rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:1.5rem">Prozente begegnen dir überall im Alltag</p>
+    <div class="use-cases">
+      <div class="use-case"><div class="uc-icon">🏷️</div><div class="uc-title">Rabatte</div><div class="uc-desc">„20% günstiger" – was bedeutet das wirklich?</div></div>
+      <div class="use-case"><div class="uc-icon">📋</div><div class="uc-title">Noten</div><div class="uc-desc">Wie viel Prozent hat Lisa richtig?</div></div>
+      <div class="use-case"><div class="uc-icon">🗳️</div><div class="uc-title">Umfragen</div><div class="uc-desc">72% der Schüler nutzen täglich ihr Handy.</div></div>
+      <div class="use-case"><div class="uc-icon">🍕</div><div class="uc-title">Ernährung</div><div class="uc-desc">30% Fett pro 100g – gesund oder nicht?</div></div>
+      <div class="use-case"><div class="uc-icon">🚗</div><div class="uc-title">Steuern</div><div class="uc-desc">19% Mehrwertsteuer auf alles inklusive.</div></div>
+      <div class="use-case"><div class="uc-icon">🏦</div><div class="uc-title">Zinsen</div><div class="uc-desc">Dein Sparbuch wächst durch Prozente.</div></div>
+      <div class="use-case"><div class="uc-icon">🌡️</div><div class="uc-title">Wetter</div><div class="uc-desc">80% Regenwahrscheinlichkeit – Schirm mit?</div></div>
+      <div class="use-case"><div class="uc-icon">📊</div><div class="uc-title">Wahlen</div><div class="uc-desc">Welche Partei hat wie viel Prozent gewählt?</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SEKTION 2: GRUNDLAGEN
+     ══════════════════════════════════════════════ -->
+<section id="grundlagen" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge badge-blue">📚 Grundlagen</div>
+      <h2>Was bedeutet Prozent?</h2>
+      <p>Hier lernst du die wichtigsten Grundbegriffe – einfach und klar erklärt!</p>
+    </div>
+
+    <div class="card card-blue">
+      <h3>📖 Was bedeutet „Prozent"?</h3>
+      <p>Das Wort <strong>„Prozent"</strong> kommt aus dem Lateinischen: <em>„pro centum"</em> = <strong>von hundert</strong>. Das Zeichen dafür ist <strong>%</strong>.</p>
+      <p style="margin-top:.75rem">Stell dir vor, du teilst eine Pizza in <strong>100 gleich große Stücke</strong>. Dann ist jedes Stück genau <strong>1%</strong> der ganzen Pizza.</p>
+      <ul style="margin-top:.75rem">
+        <li>🍕 Du isst 25 Stücke → Du hast <strong>25%</strong> der Pizza gegessen.</li>
+        <li>🍕 Dein Freund isst 50 Stücke → Er hat <strong>50%</strong> (die Hälfte!) gegessen.</li>
+        <li>🍕 Niemand hat angefasst → Es sind noch <strong>100%</strong> da.</li>
+      </ul>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-box">
+        <div class="big-pct">1%</div>
+        <p><strong>Ein Hundertstel</strong><br>Von 100 Dingen ist das genau 1.<br>Von 200 € sind das 2 €.<br>Von 50 km sind das 0,5 km.</p>
+      </div>
+      <div class="info-box">
+        <div class="big-pct">50%</div>
+        <p><strong>Die Hälfte</strong><br>50% = ½ des Ganzen.<br>Von 80 € sind das 40 €.<br>Von 20 Schülern sind das 10.</p>
+      </div>
+      <div class="info-box">
+        <div class="big-pct">100%</div>
+        <p><strong>Das Ganze / Alles</strong><br>100% = der gesamte Wert.<br>100% von 350 € = 350 €.<br>Nichts fehlt, alles ist da!</p>
+      </div>
+    </div>
+
+    <div class="card card-green" style="margin-top:2rem">
+      <h3>✅ Die drei wichtigsten Begriffe</h3>
+      <p>Beim Prozentrechnen gibt es immer genau <strong>drei Werte</strong>, die zusammengehören:</p>
+    </div>
+
+    <div class="triangle-diagram">
+      <div class="pct-triangle">
+        <div class="tri-part tri-w"><span class="tri-symbol">W</span><span class="tri-name">Prozentwert</span></div>
+        <div class="tri-part tri-g"><span class="tri-symbol">G</span><span class="tri-name">Grundwert</span></div>
+        <div class="tri-part tri-p"><span class="tri-symbol">p</span><span class="tri-name">Prozentsatz</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <table class="styled-table" style="width:100%">
+        <thead><tr><th>Begriff</th><th>Symbol</th><th>Bedeutung</th><th>Beispiel</th></tr></thead>
+        <tbody>
+          <tr><td><strong style="color:var(--blue)">Grundwert</strong></td><td>G</td><td>Der Ausgangswert (das Ganze = 100%)</td><td>Ein Pulli kostet <strong>80 €</strong></td></tr>
+          <tr><td><strong style="color:var(--orange)">Prozentsatz</strong></td><td>p</td><td>Der Prozentwert (mit %-Zeichen)</td><td>Es gibt <strong>25%</strong> Rabatt</td></tr>
+          <tr><td><strong style="color:var(--green)">Prozentwert</strong></td><td>W</td><td>Das Ergebnis (ein Teil des Ganzen)</td><td>Du sparst <strong>20 €</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="merkhilfe">
+      <span class="mh-icon">💡</span>
+      <p><strong>Merkhilfe:</strong> Der <strong>Grundwert G</strong> ist immer das, worauf sich der Prozentsatz bezieht – also das „Ganze". Der <strong>Prozentwert W</strong> ist der „Teil davon". Der <strong>Prozentsatz p</strong> beschreibt, wie groß der Teil ist.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SEKTION 3: PROZENTWERT
+     ══════════════════════════════════════════════ -->
+<section id="prozentwert" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge badge-blue">🔵 Prozentwert</div>
+      <h2>Prozentwert berechnen</h2>
+      <p>Du kennst das Ganze (G) und den Prozentsatz (p) – und willst wissen, wie viel das in Zahlen ist.</p>
+    </div>
+
+    <div class="card card-blue">
+      <h3>📖 Was ist der Prozentwert?</h3>
+      <p>Der <strong>Prozentwert W</strong> ist der Teil, den du berechnest. Zum Beispiel: Du weißt, dass etwas <strong>25% Rabatt</strong> hat – aber wie viel Euro sind das wirklich? Das ist der Prozentwert!</p>
+    </div>
+
+    <div class="formula-box">
+      <span class="formula">W = G × p ÷ 100</span>
+      <span class="formula-label">Prozentwert = Grundwert × Prozentsatz ÷ 100</span>
+    </div>
+
+    <div class="card card-green">
+      <h3>✅ Schritt für Schritt – Beispiel</h3>
+      <p><strong>Aufgabe:</strong> Ein Fahrrad kostet 320 €. Du bekommst 15% Rabatt. Wie viel Euro Rabatt bekommst du?</p>
+      <div class="steps">
+        <div class="step step-green"><span class="step-num">1</span><div class="step-text"><strong>Was ist gesucht?</strong> Der Prozentwert W (= der Rabatt in Euro).</div></div>
+        <div class="step step-green"><span class="step-num">2</span><div class="step-text"><strong>Was ist gegeben?</strong> Grundwert G = 320 €, Prozentsatz p = 15%.</div></div>
+        <div class="step step-green"><span class="step-num">3</span><div class="step-text"><strong>Formel aufschreiben:</strong><br><span class="step-math">W = G × p ÷ 100</span></div></div>
+        <div class="step step-green"><span class="step-num">4</span><div class="step-text"><strong>Einsetzen:</strong><br><span class="step-math">W = 320 × 15 ÷ 100 = 48</span></div></div>
+        <div class="step step-green"><span class="step-num">5</span><div class="step-text"><strong>Antwort:</strong> Du bekommst <strong>48 € Rabatt</strong>. Das neue Fahrrad kostet 320 − 48 = 272 €.</div></div>
+      </div>
+    </div>
+
+    <div class="card card-yellow">
+      <h3>🤔 Typische Schülerfrage</h3>
+      <p><em>„Warum teile ich durch 100? Das macht mein Ergebnis doch viel kleiner!"</em></p>
+      <p style="margin-top:.5rem">Gute Frage! Prozentsatz bedeutet „von 100". 15% von etwas ist <strong>15 Teile von je 100 gleichen Teilen</strong>. Weil 1% = 1/100 ist, muss die Zahl immer durch 100 geteilt werden. Das ist kein Fehler – das ist Absicht!</p>
+    </div>
+
+    <div class="merkhilfe">
+      <span class="mh-icon">💡</span>
+      <p><strong>Merkhilfe:</strong> „<strong>W</strong> wie <strong>W</strong>as berechne ich?" – den Prozentwert! Formel: <strong>W = G × p ÷ 100</strong>. Oder einfacher: <em>Grundwert mal Prozentsatz, dann durch hundert.</em></p>
+    </div>
+
+    <div class="card card-red">
+      <h3>⚠️ Typischer Fehler</h3>
+      <p><strong>Falscher Ansatz:</strong> Schüler schreiben manchmal <span style="text-decoration:line-through;color:var(--red)">W = 100 × p ÷ G</span> – das ist falsch!</p>
+      <p style="margin-top:.5rem"><strong>Richtig ist:</strong> <span style="color:var(--green)">W = G × p ÷ 100</span> – der Grundwert G steht immer links, das 100 steht immer rechts unten (als Divisor).</p>
+    </div>
+
+    <div class="card card-orange">
+      <h3>✏️ Übungsaufgaben – Prozentwert</h3>
+
+      <div class="exercise-item">
+        <div class="exercise-num">1</div>
+        <div class="exercise-q">Ein Pullover kostet 60 €. Er wird um 20% reduziert. Wie viel Euro beträgt der Rabatt?</div>
+        <button class="btn-solution">💡 Lösung anzeigen</button>
+        <div class="solution-box">
+          <h4>✅ Lösung</h4>
+          <p>G = 60 €, p = 20%, W = ?<br>W = 60 × 20 ÷ 100 = <strong>12 €</strong><br>Der Rabatt beträgt 12 €. Neuer Preis: 60 − 12 = <strong>48 €</strong>.</p>
+        </div>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-num">2</div>
+        <div class="exercise-q">In einer Klasse mit 30 Schülern haben 40% ein Haustier. Wie viele Schüler haben ein Haustier?</div>
+        <button class="btn-solution">💡 Lösung anzeigen</button>
+        <div class="solution-box">
+          <h4>✅ Lösung</h4>
+          <p>G = 30 Schüler, p = 40%, W = ?<br>W = 30 × 40 ÷ 100 = <strong>12 Schüler</strong><br>12 Schüler aus der Klasse haben ein Haustier.</p>
+        </div>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-num">3</div>
+        <div class="exercise-q">Ein Fußballverein hat 250 Mitglieder. 64% von ihnen sind aktive Spieler. Wie viele Spieler sind aktiv?</div>
+        <button class="btn-solution">💡 Lösung anzeigen</button>
+        <div class="solution-box">
+          <h4>✅ Lösung</h4>
+          <p>G = 250 Mitglieder, p = 64%, W = ?<br>W = 250 × 64 ÷ 100 = <strong>160 Spieler</strong><br>Von 250 Mitgliedern sind 160 aktive Spieler.</p>
+        </div>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-num">4</div>
+        <div class="exercise-q">🌟 Schwerer: Ein Notebook kostet 850 €. Zuerst gibt es 10% Treue-Rabatt, danach nochmal 5% Sonderrabatt auf den neuen Preis. Wie viel kostet es am Ende?</div>
+        <button class="btn-solution">💡 Lösung anzeigen</button>
+        <div class="solution-box">
+          <h4>✅ Lösung</h4>
+          <p>Schritt 1: 10% von 850 € = 85 € → Neuer Preis: 850 − 85 = 765 €<br>Schritt 2: 5% von 765 € = 38,25 € → Endpreis: 765 − 38,25 = <strong>726,75 €</strong><br>Achtung: Die Rabatte werden nacheinander berechnet, nicht addiert!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SEKTION 4: PROZENTSATZ
+     ══════════════════════════════════════════════ -->
+<section id="prozentsatz" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge badge-green">🟢 Prozentsatz</div>
+      <h2>Prozentsatz berechnen</h2>
+      <p>Du kennst den Teil (W) und das Ganze (G) – und willst wissen, wie viel Prozent das ist.</p>
+    </div>
+
+    <div class="card card-blue">
+      <h3>📖 Was ist der Prozentsatz?</h3>
+      <p>Der <strong>Prozentsatz p</strong> gibt an, wie groß ein Teil im Vergleich zum Ganzen ist – in Prozent ausgedrückt. Beispiel: 15 von 60 Schülern haben Brille – aber wie viel Prozent ist das? Das berechnest du mit dem Prozentsatz!</p>
+    </div>
+
+    <div class="formula-box">
+      <span class="formula">p = W ÷ G × 100</span>
+      <span class="formula-label">Prozentsatz = Prozentwert ÷ Grundwert × 100</span>
+    </div>
+
+    <div class="card card-green">
+      <h3>✅ Schritt für Schritt – Beispiel</h3>
+      <p><strong>Aufgabe:</strong> Bei einer Klassenarbeit über 40 Punkte hat Lena 32 Punkte erreicht. Wie viel Prozent sind das?</p>
+      <div class="steps">
+        <div class="step step-green"><span class="step-num">1</span><div class="step-text"><strong>Was ist gesucht?</strong> Der Prozentsatz p.</div></div>
+        <div class="step step-green"><span class="step-num">2</span><div class="step-text"><strong>Was ist gegeben?</strong> Grundwert G = 40 Punkte, Prozentwert W = 32 Punkte.</div></div>
+        <div class="step step-green"><span class="step-num">3</span><div class="step-text"><strong>Formel:</strong><br><span class="step-math">p = W ÷ G × 100</span></div></div>
+        <div class="step step-green"><span class="step-num">4</span><div class="step-text"><strong>Einsetzen:</strong><br><span class="step-math">p = 32 ÷ 40 × 100 = 80</span></div></div>
+        <div class="step step-green"><span class="step-num">5</span><div class="step-text"><strong>Antwort:</strong> Lena hat <strong>80%</strong> der Punkte erreicht. Das ist eine 2 in vielen Schulen!</div></div>
+      </div>
+    </div>
+
+    <div class="card card-yellow">
+      <h3>🤔 Typische Schülerfrage</h3>
+      <p><em>„Wann multipliziere ich mit 100 und wann nicht?"</em></p>
+      <p style="margin-top:.5rem">Du multiplizierst <strong>immer mit 100</strong>, wenn du den <em>Prozentsatz</em> berechnen willst. Das Ergebnis von W ÷ G ist nämlich noch kein Prozentwert – du musst es erst „umrechnen", indem du mal 100 nimmst.</p>
+    </div>
+
+    <div class="merkhilfe">
+      <span class="mh-icon">💡</span>
+      <p><strong>Merkhilfe:</strong> „<strong>p</strong> wie <strong>P</strong>rozentsatz – erst teilen, dann mal 100!" Formel: <strong>p = W ÷ G × 100</strong>. Oder: <em>Teil durch Ganzes, mal hundert.</em></p>
+    </div>
+
+    <div class="card card-red">
+      <h3>⚠️ Typischer Fehler</h3>
+      <p><strong>Falsch:</strong> <span style="text-decoration:line-through;color:var(--red)">p = G ÷ W × 100</span> – Grundwert und Prozentwert werden verwechselt!</p>
+      <p style="margin-top:.5rem"><strong>Richtig:</strong> <span style="color:var(--green)">p = W ÷ G × 100</span> – der <em>Teil</em> (W) geteilt durch das <em>Ganze</em> (G). Merke: Der kleinere Wert kommt meist oben!</p>
+    </div>
+
+    <div class="card card-orange">
+      <h3>✏️ Übungsaufgaben – Prozentsatz</h3>
+
+      <div class="exercise-item">
+        <div class="exercise-num">1</div>
+        <div class="exercise-q">In einer Schule mit 800 Schülern nehmen 560 am Schulsport teil. Wie viel Prozent ist das?</div>
+        <button class="btn-solution">💡 Lösung anzeigen</button>
+        <div class="solution-box">
+          <h4>✅ Lösung</h4>
+          <p>W = 560, G = 800, p = ?<br>p = 560 ÷ 800 × 100 = <strong>70%</strong><br>70% der Schüler nehmen am Schulsport teil.</p>
+        </div>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-num">2</div>
+        <div class="exercise-q">Ein Handy kostet 450 € und Leon hat 135 € gespart. Wie viel Prozent des Preises hat er schon?</div>
+        <button class="btn-solution">💡 Lösung anzeigen</button>
+        <div class="solution-box">
+          <h4>✅ Lösung</h4>
+          <p>W = 135 €, G = 450 €, p = ?<br>p = 135 ÷ 450 × 100 = <strong>30%</strong><br>Leon hat schon 30% des Handypreises gespart.</p>
+        </div>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-num">3</div>
+        <div class="exercise-q">Bei einem Mathe-Test hatten 18 von 24 Aufgaben den richtigen Lösungsweg. Wie viel Prozent?</div>
+        <button class="btn-solution">💡 Lösung anzeigen</button>
+        <div class="solution-box">
+          <h4>✅ Lösung</h4>
+          <p>W = 18, G = 24, p = ?<br>p = 18 ÷ 24 × 100 = <strong>75%</strong><br>75% der Aufgaben hatten den richtigen Lösungsweg.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SEKTION 5: GRUNDWERT
+     ══════════════════════════════════════════════ -->
+<section id="grundwert" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge badge-orange">🟠 Grundwert</div>
+      <h2>Grundwert berechnen</h2>
+      <p>Du kennst den Teil (W) und den Prozentsatz (p) – und willst das Ganze (G) herausfinden.</p>
+    </div>
+
+    <div class="card card-blue">
+      <h3>📖 Was ist der Grundwert?</h3>
+      <p>Der <strong>Grundwert G</strong> ist der Ausgangswert, also das „<strong>Ganze</strong>" (= 100%). Manchmal kennst du nur den Teil und den Prozentsatz – dann musst du zurückrechnen. Beispiel: „Nach 20% Rabatt kostet etwas 80 €. Was war der Originalpreis?"</p>
+    </div>
+
+    <div class="formula-box">
+      <span class="formula">G = W × 100 ÷ p</span>
+      <span class="formula-label">Grundwert = Prozentwert × 100 ÷ Prozentsatz</span>
+    </div>
+
+    <div class="card card-green">
+      <h3>✅ Schritt für Schritt – Beispiel</h3>
+      <p><strong>Aufgabe:</strong> Nach 25% Rabatt kostet eine Jacke 60 €. Was hat sie vorher gekostet?</p>
+      <div class="steps">
+        <div class="step step-green"><span class="step-num">1</span><div class="step-text"><strong>Was ist gesucht?</strong> Der Grundwert G (= Originalpreis).</div></div>
+        <div class="step step-green"><span class="step-num">2</span><div class="step-text"><strong>Was ist gegeben?</strong> Nach 25% Rabatt bezahlst du noch 75% des Preises. Also: W = 60 €, p = 75%.</div></div>
+        <div class="step step-green"><span class="step-num">3</span><div class="step-text"><strong>Formel:</strong><br><span class="step-math">G = W × 100 ÷ p</span></div></div>
+        <div class="step step-green"><span class="step-num">4</span><div class="step-text"><strong>Einsetzen:</strong><br><span class="step-math">G = 60 × 100 ÷ 75 = 80</span></div></div>
+        <div class="step step-green"><span class="step-num">5</span><div class="step-text"><strong>Antwort:</strong> Die Jacke hat vorher <strong>80 €</strong> gekostet.</div></div>
+      </div>
+    </div>
+
+    <div class="card card-yellow">
+      <h3>🤔 Typische Schülerfrage</h3>
+      <p><em>„Warum nehme ich 75% und nicht 25%?"</em></p>
+      <p style="margin-top:.5rem">Weil der Preis, den du zahlst, der <strong>neue Preis nach dem Rabatt</strong> ist. Wenn du 25% Rabatt bekommst, zahlst du nur noch 100% − 25% = <strong>75%</strong> des Originalpreises. Die 60 € entsprechen diesen 75%!</p>
+    </div>
+
+    <div class="merkhilfe">
+      <span class="mh-icon">💡</span>
+      <p><strong>Merkhilfe:</strong> „<strong>G</strong> wie <strong>G</strong>anzes – mal 100, dann durch Prozent!" Formel: <strong>G = W × 100 ÷ p</strong>. Achte immer darauf, welchen Prozentwert du verwendest – den des Teils, nicht des Rabatts!</p>
+    </div>
+
+    <div class="card card-red">
+      <h3>⚠️ Typischer Fehler</h3>
+      <p><strong>Falsch bei Rabattaufgaben:</strong> <span style="text-decoration:line-through;color:var(--red)">„60 € entsprechen 25%" → G = 60 × 100 ÷ 25 = 240 €</span><br>Das ist falsch! Die 60 € sind der <em>bezahlte</em> Preis (75%), nicht der Rabattbetrag.</p>
+      <p style="margin-top:.5rem"><strong>Richtig:</strong> <span style="color:var(--green)">60 € entsprechen 75% → G = 60 × 100 ÷ 75 = 80 €</span></p>
+    </div>
+
+    <div class="card card-orange">
+      <h3>✏️ Übungsaufgaben – Grundwert</h3>
+
+      <div class="exercise-item">
+        <div class="exercise-num">1</div>
+        <div class="exercise-q">Tobias hat 30% seines Taschengelds gespart – das sind 12 €. Wie viel Taschengeld bekommt er insgesamt?</div>
+        <button class="btn-solution">💡 Lösung anzeigen</button>
+        <div class="solution-box">
+          <h4>✅ Lösung</h4>
+          <p>W = 12 €, p = 30%, G = ?<br>G = 12 × 100 ÷ 30 = <strong>40 €</strong><br>Tobias bekommt 40 € Taschengeld.</p>
+        </div>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-num">2</div>
+        <div class="exercise-q">In einer Umfrage waren 84 Schüler für die neue Schulregel – das entspricht 70% aller Befragten. Wie viele Schüler wurden befragt?</div>
+        <button class="btn-solution">💡 Lösung anzeigen</button>
+        <div class="solution-box">
+          <h4>✅ Lösung</h4>
+          <p>W = 84 Schüler, p = 70%, G = ?<br>G = 84 × 100 ÷ 70 = <strong>120 Schüler</strong><br>Es wurden insgesamt 120 Schüler befragt.</p>
+        </div>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-num">3</div>
+        <div class="exercise-q">🌟 Schwerer: Nach einem Preisnachlass von 15% kostet ein Drucker 119 €. Was hat er ursprünglich gekostet?</div>
+        <button class="btn-solution">💡 Lösung anzeigen</button>
+        <div class="solution-box">
+          <h4>✅ Lösung</h4>
+          <p>Bezahlt werden noch 85% → W = 119 €, p = 85%, G = ?<br>G = 119 × 100 ÷ 85 = <strong>140 €</strong><br>Der Drucker hat ursprünglich 140 € gekostet.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SEKTION 6: ERHÖHUNG & SENKUNG
+     ══════════════════════════════════════════════ -->
+<section id="veraenderung" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge badge-green">📈 Veränderungen</div>
+      <h2>Erhöhung &amp; Senkung</h2>
+      <p>Preise steigen, Rabatte senken Kosten – lerne, wie du prozentuale Veränderungen berechnest.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem">
+      <div class="card card-green">
+        <h3>📈 Prozentuale Erhöhung</h3>
+        <p>Ein Wert wird um einen Prozentsatz <strong>größer</strong>.</p>
+        <div class="formula-box" style="padding:1rem;margin:1rem 0">
+          <span class="formula" style="font-size:1.2rem">Neu = G × (1 + p/100)</span>
+        </div>
+        <p><strong>Beispiel:</strong> Preis 200 € + 15% Erhöhung:<br>Neu = 200 × 1,15 = <strong>230 €</strong></p>
+      </div>
+      <div class="card card-red" style="border-left:4px solid var(--red)">
+        <h3 style="color:var(--red)">📉 Prozentuale Senkung</h3>
+        <p>Ein Wert wird um einen Prozentsatz <strong>kleiner</strong>.</p>
+        <div class="formula-box" style="padding:1rem;margin:1rem 0">
+          <span class="formula" style="font-size:1.2rem">Neu = G × (1 - p/100)</span>
+        </div>
+        <p><strong>Beispiel:</strong> Preis 200 € − 20% Rabatt:<br>Neu = 200 × 0,80 = <strong>160 €</strong></p>
+      </div>
+    </div>
+
+    <div class="card card-green" style="margin-top:1.5rem">
+      <h3>✅ Schritt für Schritt – Erhöhung</h3>
+      <p><strong>Aufgabe:</strong> Ein Busticket kostet 1,50 €. Die Preise werden um 8% erhöht. Was kostet es danach?</p>
+      <div class="steps">
+        <div class="step step-green"><span class="step-num">1</span><div class="step-text">Grundwert G = 1,50 €, Prozentsatz p = 8%</div></div>
+        <div class="step step-green"><span class="step-num">2</span><div class="step-text">Erhöhungsbetrag: W = 1,50 × 8 ÷ 100 = <span class="step-math">0,12 €</span></div></div>
+        <div class="step step-green"><span class="step-num">3</span><div class="step-text">Neuer Preis: 1,50 + 0,12 = <strong>1,62 €</strong><br>Oder kurz: 1,50 × 1,08 = 1,62 €</div></div>
+      </div>
+    </div>
+
+    <div class="card card-blue" style="margin-top:1rem">
+      <h3>📖 Prozentuale Veränderung berechnen</h3>
+      <p>Wenn du wissen willst, um wie viel Prozent sich etwas verändert hat:</p>
+      <div class="formula-box" style="padding:1rem;margin:1rem 0">
+        <span class="formula" style="font-size:1.2rem">p = (Neu − Alt) ÷ Alt × 100</span>
+      </div>
+      <p><strong>Beispiel:</strong> Preis stieg von 80 € auf 96 €:<br>p = (96 − 80) ÷ 80 × 100 = 16 ÷ 80 × 100 = <strong>20%</strong> Erhöhung</p>
+    </div>
+
+    <div class="merkhilfe">
+      <span class="mh-icon">💡</span>
+      <p><strong>Trick mit Faktoren:</strong> +10% → mal 1,10 | −10% → mal 0,90 | +25% → mal 1,25 | −25% → mal 0,75. <strong>Erhöhung: Faktor über 1. Senkung: Faktor unter 1.</strong></p>
+    </div>
+
+    <div class="card card-red" style="border-left:4px solid var(--red)">
+      <h3>⚠️ Achtung – Die „Doppel-Prozent-Falle"!</h3>
+      <p>Ein Preis sinkt um 10%, dann steigt er um 10%. Ist er wieder gleich?</p>
+      <div class="steps" style="margin-top:.75rem">
+        <div class="step"><span class="step-num" style="background:var(--red)">!</span><div class="step-text">Beispiel: Start: 100 € → −10% = 90 € → +10% von 90 = 9 € → <strong>99 €</strong><br>Er ist <strong>nicht gleich</strong>, sondern 1% niedriger! Das ist Mathematik, kein Fehler.</div></div>
+      </div>
+    </div>
+
+    <div class="card card-orange">
+      <h3>✏️ Übungsaufgaben – Erhöhung &amp; Senkung</h3>
+
+      <div class="exercise-item">
+        <div class="exercise-num">1</div>
+        <div class="exercise-q">Ein Sportverein hatte 240 Mitglieder. Im Laufe des Jahres kamen 15% neue Mitglieder dazu. Wie viele Mitglieder hat der Verein jetzt?</div>
+        <button class="btn-solution">💡 Lösung anzeigen</button>
+        <div class="solution-box">
+          <h4>✅ Lösung</h4>
+          <p>Neuzugänge: 240 × 15 ÷ 100 = 36 Mitglieder<br>Neue Gesamtzahl: 240 + 36 = <strong>276 Mitglieder</strong><br>Kurzweg: 240 × 1,15 = 276</p>
+        </div>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-num">2</div>
+        <div class="exercise-q">Ein Fahrrad kostet 380 €. Im Schlussverkauf wird es um 35% günstiger. Was kostet es jetzt?</div>
+        <button class="btn-solution">💡 Lösung anzeigen</button>
+        <div class="solution-box">
+          <h4>✅ Lösung</h4>
+          <p>Rabatt: 380 × 35 ÷ 100 = 133 €<br>Neuer Preis: 380 − 133 = <strong>247 €</strong><br>Kurzweg: 380 × 0,65 = 247 €</p>
+        </div>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-num">3</div>
+        <div class="exercise-q">Das Gehalt einer Lehrerin stieg von 3.200 € auf 3.520 €. Um wie viel Prozent wurde das Gehalt erhöht?</div>
+        <button class="btn-solution">💡 Lösung anzeigen</button>
+        <div class="solution-box">
+          <h4>✅ Lösung</h4>
+          <p>p = (3520 − 3200) ÷ 3200 × 100 = 320 ÷ 3200 × 100 = <strong>10%</strong><br>Das Gehalt wurde um 10% erhöht.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SEKTION 7: ÜBUNGEN
+     ══════════════════════════════════════════════ -->
+<section id="uebungen" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge badge-orange">✏️ Übungen</div>
+      <h2>Aufgaben nach Thema</h2>
+      <p>Wähle eine Kategorie und übe gezielt!</p>
+    </div>
+
+    <div class="ex-categories">
+      <button class="ex-cat-btn active" data-target="ex-einstieg">🌟 Einstieg</button>
+      <button class="ex-cat-btn" data-target="ex-rabatt">🛍️ Rabatte &amp; Preise</button>
+      <button class="ex-cat-btn" data-target="ex-schule">🎓 Schule &amp; Noten</button>
+      <button class="ex-cat-btn" data-target="ex-sport">⚽ Sport &amp; Statistik</button>
+      <button class="ex-cat-btn" data-target="ex-alltag">🏠 Alltag &amp; Umwelt</button>
+    </div>
+
+    <!-- Einstieg -->
+    <div class="ex-group active" id="ex-einstieg">
+      <div class="exercise-item">
+        <div class="exercise-num">1</div>
+        <div class="exercise-q">Was sind 10% von 150?</div>
+        <button class="btn-solution">💡 Lösung anzeigen</button>
+        <div class="solution-box"><h4>✅ Lösung</h4><p>W = 150 × 10 ÷ 100 = <strong>15</strong></p></div>
+      </div>
+      <div class="exercise-item">
+        <div class="exercise-num">2</div>
+        <div class="exercise-q">Wie viel Prozent ist 45 von 180?</div>
+        <button class="btn-solution">💡 Lösung anzeigen</button>
+        <div class="solution-box"><h4>✅ Lösung</h4><p>p = 45 ÷ 180 × 100 = <strong>25%</strong></p></div>
+      </div>
+      <div class="exercise-item">
+        <div class="exercise-num">3</div>
+        <div class="exercise-q">12 sind 30% eines Wertes. Wie groß ist der Grundwert?</div>
+        <button class="btn-solution">💡 Lösung anzeigen</button>
+        <div class="solution-box"><h4>✅ Lösung</h4><p>G = 12 × 100 ÷ 30 = <strong>40</strong></p></div>
+      </div>
+      <div class="exercise-item">
+        <div class="exercise-num">4</div>
+        <div class="exercise-q">Was sind 0,5% von 800?</div>
+        <button class="btn-solution">💡 Lösung anzeigen</button>
+        <div class="solution-box"><h4>✅ Lösung</h4><p>W = 800 × 0,5 ÷ 100 = <strong>4</strong></p></div>
+      </div>
+      <div class="exercise-item">
+        <div class="exercise-num">5</div>
+        <div class="exercise-q">Fülle die Lücken: 25% von ___ = 50. Lösung: G = ___</div>
+        <button class="btn-solution">💡 Lösung anzeigen</button>
+        <div class="solution-box"><h4>✅ Lösung</h4><p>G = 50 × 100 ÷ 25 = <strong>200</strong><br>25% von 200 = 50 ✓</p></div>
+      </div>
+    </div>
+
+    <!-- Rabatte -->
+    <div class="ex-group" id="ex-rabatt">
+      <div class="exercise-item">
+        <div class="exercise-num">1</div>
+        <div class="exercise-q">Ein Paar Schuhe kostet 120 €. Im Sale gibt es 30% Rabatt. Wie viel zahlst du?</div>
+        <button class="btn-solution">💡 Lösung anzeigen</button>
+        <div class="solution-box"><h4>✅ Lösung</h4><p>Rabatt: 120 × 30 ÷ 100 = 36 €<br>Neuer Preis: 120 − 36 = <strong>84 €</strong></p></div>
+      </div>
+      <div class="exercise-item">
+        <div class="exercise-num">2</div>
+        <div class="exercise-q">Ein Laptop kostet nach 20% Rabatt 640 €. Was hat er ursprünglich gekostet?</div>
+        <button class="btn-solution">💡 Lösung anzeigen</button>
+        <div class="solution-box"><h4>✅ Lösung</h4><p>Bezahlt = 80% → G = 640 × 100 ÷ 80 = <strong>800 €</strong></p></div>
+      </div>
+      <div class="exercise-item">
+        <div class="exercise-num">3</div>
+        <div class="exercise-q">Ein Buch kostet 24 € statt 30 €. Um wie viel Prozent wurde es reduziert?</div>
+        <button class="btn-solution">💡 Lösung anzeigen</button>
+        <div class="solution-box"><h4>✅ Lösung</h4><p>Ersparnis: 30 − 24 = 6 €<br>p = 6 ÷ 30 × 100 = <strong>20%</strong> Rabatt</p></div>
+      </div>
+      <div class="exercise-item">
+        <div class="exercise-num">4</div>
+        <div class="exercise-q">🌟 Ein Kleidungsstück kostet 89,99 €. Es gibt erst 10% und dann nochmal 5% Rabatt (auf den reduzierten Preis). Was kostet es am Ende?</div>
+        <button class="btn-solution">💡 Lösung anzeigen</button>
+        <div class="solution-box"><h4>✅ Lösung</h4><p>Schritt 1: 89,99 × 0,90 = 80,991 ≈ 80,99 €<br>Schritt 2: 80,99 × 0,95 ≈ <strong>76,94 €</strong><br>Gesamter Rabatt: 89,99 − 76,94 = ca. 13,05 € (nicht 13,5 € für 15%!)</p></div>
+      </div>
+    </div>
+
+    <!-- Schule -->
+    <div class="ex-group" id="ex-schule">
+      <div class="exercise-item">
+        <div class="exercise-num">1</div>
+        <div class="exercise-q">Bei einer Klassenarbeit mit 50 Aufgaben hat Jan 38 richtig. Wie viel Prozent hat er richtig gelöst?</div>
+        <button class="btn-solution">💡 Lösung anzeigen</button>
+        <div class="solution-box"><h4>✅ Lösung</h4><p>p = 38 ÷ 50 × 100 = <strong>76%</strong></p></div>
+      </div>
+      <div class="exercise-item">
+        <div class="exercise-num">2</div>
+        <div class="exercise-q">Für eine 3 braucht man mindestens 50% der Punkte. Die Arbeit hat 60 Punkte. Wie viele Punkte sind das mindestens?</div>
+        <button class="btn-solution">💡 Lösung anzeigen</button>
+        <div class="solution-box"><h4>✅ Lösung</h4><p>W = 60 × 50 ÷ 100 = <strong>30 Punkte</strong></p></div>
+      </div>
+      <div class="exercise-item">
+        <div class="exercise-num">3</div>
+        <div class="exercise-q">In Klasse 8a sind 52% der 25 Schüler Mädchen. Wie viele Mädchen sind das?</div>
+        <button class="btn-solution">💡 Lösung anzeigen</button>
+        <div class="solution-box"><h4>✅ Lösung</h4><p>W = 25 × 52 ÷ 100 = 13 Mädchen<br>(Ergebnis auf ganze Zahlen runden – <strong>13 Mädchen</strong>)</p></div>
+      </div>
+      <div class="exercise-item">
+        <div class="exercise-num">4</div>
+        <div class="exercise-q">Von 600 Schülern einer Gesamtschule fahren 45% mit dem Bus, 30% mit dem Fahrrad und der Rest zu Fuß. Wie viele Schüler gehen zu Fuß?</div>
+        <button class="btn-solution">💡 Lösung anzeigen</button>
+        <div class="solution-box"><h4>✅ Lösung</h4><p>Bus: 600 × 45 ÷ 100 = 270<br>Fahrrad: 600 × 30 ÷ 100 = 180<br>Rest: 100 − 45 − 30 = 25% → 600 × 25 ÷ 100 = <strong>150 Schüler</strong></p></div>
+      </div>
+    </div>
+
+    <!-- Sport -->
+    <div class="ex-group" id="ex-sport">
+      <div class="exercise-item">
+        <div class="exercise-num">1</div>
+        <div class="exercise-q">Ein Basketballspieler hat in der Saison 85 von 120 Freiwürfen getroffen. Wie hoch ist seine Trefferquote in Prozent?</div>
+        <button class="btn-solution">💡 Lösung anzeigen</button>
+        <div class="solution-box"><h4>✅ Lösung</h4><p>p = 85 ÷ 120 × 100 ≈ <strong>70,8%</strong></p></div>
+      </div>
+      <div class="exercise-item">
+        <div class="exercise-num">2</div>
+        <div class="exercise-q">Ein Fußballteam gewann 60% seiner 30 Spiele. Wie viele Spiele hat es gewonnen?</div>
+        <button class="btn-solution">💡 Lösung anzeigen</button>
+        <div class="solution-box"><h4>✅ Lösung</h4><p>W = 30 × 60 ÷ 100 = <strong>18 Spiele</strong></p></div>
+      </div>
+      <div class="exercise-item">
+        <div class="exercise-num">3</div>
+        <div class="exercise-q">🌟 Ein Läufer verbesserte seine Zeit von 12 Minuten auf 10 Minuten 30 Sekunden. Um wie viel Prozent hat er sich verbessert?</div>
+        <button class="btn-solution">💡 Lösung anzeigen</button>
+        <div class="solution-box"><h4>✅ Lösung</h4><p>12 min = 720 sec, 10:30 = 630 sec<br>Verbesserung: 720 − 630 = 90 sec<br>p = 90 ÷ 720 × 100 ≈ <strong>12,5%</strong> besser</p></div>
+      </div>
+    </div>
+
+    <!-- Alltag -->
+    <div class="ex-group" id="ex-alltag">
+      <div class="exercise-item">
+        <div class="exercise-num">1</div>
+        <div class="exercise-q">Ein Stromanbieter erhöht seine Preise um 12%. Bisher zahlte Familie Müller 180 € pro Monat. Was zahlt sie jetzt?</div>
+        <button class="btn-solution">💡 Lösung anzeigen</button>
+        <div class="solution-box"><h4>✅ Lösung</h4><p>Erhöhung: 180 × 12 ÷ 100 = 21,60 €<br>Neuer Preis: 180 + 21,60 = <strong>201,60 € / Monat</strong></p></div>
+      </div>
+      <div class="exercise-item">
+        <div class="exercise-num">2</div>
+        <div class="exercise-q">Ein Restaurant bietet eine Pizza für 9,50 € an. Laut Kassiererin werden 19% Mehrwertsteuer aufgeschlagen. Wie hoch ist der Brutto-Preis?</div>
+        <button class="btn-solution">💡 Lösung anzeigen</button>
+        <div class="solution-box"><h4>✅ Lösung</h4><p>MwSt.: 9,50 × 19 ÷ 100 = 1,805 ≈ 1,81 €<br>Bruttopreis: 9,50 + 1,81 = <strong>11,31 €</strong><br>Oder: 9,50 × 1,19 = 11,305 ≈ 11,31 €</p></div>
+      </div>
+      <div class="exercise-item">
+        <div class="exercise-num">3</div>
+        <div class="exercise-q">In einer Stadt leben 48.000 Menschen. In 5 Jahren soll die Bevölkerung um 7,5% wachsen. Wie viele Menschen werden dann dort leben?</div>
+        <button class="btn-solution">💡 Lösung anzeigen</button>
+        <div class="solution-box"><h4>✅ Lösung</h4><p>Wachstum: 48.000 × 7,5 ÷ 100 = 3.600<br>Neue Bevölkerung: 48.000 + 3.600 = <strong>51.600 Menschen</strong></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SEKTION 8: QUIZ
+     ══════════════════════════════════════════════ -->
+<section id="quiz">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge badge-purple">🟣 Quiz</div>
+      <h2>Teste dein Wissen!</h2>
+      <p>Wähle deinen Schwierigkeitsgrad und beantworte die Fragen. Du bekommst sofort Feedback!</p>
+    </div>
+
+    <div class="quiz-level-tabs">
+      <button class="tab-btn active" data-level="leicht">🟢 Leicht (Kl. 5–6)</button>
+      <button class="tab-btn" data-level="mittel">🔵 Mittel (Kl. 7–8)</button>
+      <button class="tab-btn" data-level="schwer">🟣 Anspruchsvoll (Kl. 9–10)</button>
+    </div>
+
+    <div class="quiz-container" id="quizContainer">
+      <!-- Wird per JavaScript befüllt -->
+      <p style="color:#64748b;text-align:center">Quiz wird geladen…</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SEKTION 9: RECHNER
+     ══════════════════════════════════════════════ -->
+<section id="rechner">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge badge-blue" style="background:rgba(96,165,250,.15);color:#60a5fa">🖩 Rechner</div>
+      <h2>Interaktive Rechner</h2>
+      <p>Gib deine Werte ein und klick auf „Berechnen" – der Rechenweg wird dir direkt erklärt!</p>
+    </div>
+
+    <div class="calc-tabs">
+      <button class="calc-tab active" data-panel="calc-pw">Prozentwert</button>
+      <button class="calc-tab" data-panel="calc-ps">Prozentsatz</button>
+      <button class="calc-tab" data-panel="calc-gw">Grundwert</button>
+      <button class="calc-tab" data-panel="calc-rabatt">Rabatt</button>
+      <button class="calc-tab" data-panel="calc-mwst">Mehrwertsteuer</button>
+      <button class="calc-tab" data-panel="calc-vera">Veränderung</button>
+    </div>
+
+    <!-- Prozentwert -->
+    <div class="calc-panel active" id="calc-pw">
+      <div class="calc-card">
+        <h3>🔵 Prozentwert berechnen</h3>
+        <p class="calc-desc">Du kennst Grundwert und Prozentsatz – berechne den Prozentwert.</p>
+        <div class="calc-formula-hint">W = G × p ÷ 100</div>
+        <div class="calc-input-group">
+          <label>Grundwert (G)</label>
+          <input type="number" id="pw-G" placeholder="z.B. 200" step="any">
+        </div>
+        <div class="calc-input-group">
+          <label>Prozentsatz (p) in %</label>
+          <input type="number" id="pw-p" placeholder="z.B. 25" step="any">
+        </div>
+        <button class="calc-btn" onclick="calcProzentwert()">📊 Prozentwert berechnen</button>
+        <div class="calc-result" id="pw-result"></div>
+      </div>
+    </div>
+
+    <!-- Prozentsatz -->
+    <div class="calc-panel" id="calc-ps">
+      <div class="calc-card">
+        <h3>🟢 Prozentsatz berechnen</h3>
+        <p class="calc-desc">Du kennst Grundwert und Prozentwert – berechne den Prozentsatz.</p>
+        <div class="calc-formula-hint">p = W ÷ G × 100</div>
+        <div class="calc-input-group">
+          <label>Grundwert (G)</label>
+          <input type="number" id="ps-G" placeholder="z.B. 400" step="any">
+        </div>
+        <div class="calc-input-group">
+          <label>Prozentwert (W)</label>
+          <input type="number" id="ps-W" placeholder="z.B. 60" step="any">
+        </div>
+        <button class="calc-btn" onclick="calcProzentsatz()">📊 Prozentsatz berechnen</button>
+        <div class="calc-result" id="ps-result"></div>
+      </div>
+    </div>
+
+    <!-- Grundwert -->
+    <div class="calc-panel" id="calc-gw">
+      <div class="calc-card">
+        <h3>🟠 Grundwert berechnen</h3>
+        <p class="calc-desc">Du kennst Prozentwert und Prozentsatz – berechne den Grundwert.</p>
+        <div class="calc-formula-hint">G = W × 100 ÷ p</div>
+        <div class="calc-input-group">
+          <label>Prozentwert (W)</label>
+          <input type="number" id="gw-W" placeholder="z.B. 48" step="any">
+        </div>
+        <div class="calc-input-group">
+          <label>Prozentsatz (p) in %</label>
+          <input type="number" id="gw-p" placeholder="z.B. 60" step="any">
+        </div>
+        <button class="calc-btn" onclick="calcGrundwert()">📊 Grundwert berechnen</button>
+        <div class="calc-result" id="gw-result"></div>
+      </div>
+    </div>
+
+    <!-- Rabatt -->
+    <div class="calc-panel" id="calc-rabatt">
+      <div class="calc-card">
+        <h3>🏷️ Rabatt-Rechner</h3>
+        <p class="calc-desc">Berechne Ersparnis und neuen Preis nach einem Rabatt.</p>
+        <div class="calc-formula-hint">Ersparnis = Preis × Rabatt ÷ 100</div>
+        <div class="calc-input-group">
+          <label>Originalpreis (€)</label>
+          <input type="number" id="r-preis" placeholder="z.B. 89.99" step="any">
+        </div>
+        <div class="calc-input-group">
+          <label>Rabatt in %</label>
+          <input type="number" id="r-rabatt" placeholder="z.B. 30" step="any">
+        </div>
+        <button class="calc-btn" onclick="calcRabatt()">💰 Rabatt berechnen</button>
+        <div class="calc-result" id="r-result"></div>
+      </div>
+    </div>
+
+    <!-- Mehrwertsteuer -->
+    <div class="calc-panel" id="calc-mwst">
+      <div class="calc-card">
+        <h3>🧾 Mehrwertsteuer-Rechner</h3>
+        <p class="calc-desc">Berechne Netto/Brutto-Beträge mit MwSt.</p>
+        <div class="calc-formula-hint">Brutto = Netto × (1 + MwSt/100)</div>
+        <div class="calc-input-group">
+          <label>Betrag (€)</label>
+          <input type="number" id="mwst-betrag" placeholder="z.B. 100" step="any">
+        </div>
+        <div class="calc-input-group">
+          <label>Modus</label>
+          <select id="mwst-modus">
+            <option value="netto">Nettobetrag (ohne MwSt.) → Brutto berechnen</option>
+            <option value="brutto">Bruttobetrag (inkl. MwSt.) → Netto berechnen</option>
+          </select>
+        </div>
+        <div class="calc-input-group">
+          <label>MwSt.-Satz (%)</label>
+          <select id="mwst-satz">
+            <option value="19">19% (Regelsteuersatz)</option>
+            <option value="7">7% (ermäßigter Satz)</option>
+            <option value="0">0% (steuerbefreit)</option>
+          </select>
+        </div>
+        <button class="calc-btn" onclick="calcMwSt()">🧾 MwSt. berechnen</button>
+        <div class="calc-result" id="mwst-result"></div>
+      </div>
+    </div>
+
+    <!-- Prozentuale Veränderung -->
+    <div class="calc-panel" id="calc-vera">
+      <div class="calc-card">
+        <h3>📈 Prozentuale Veränderung</h3>
+        <p class="calc-desc">Berechne, um wie viel Prozent sich ein Wert verändert hat.</p>
+        <div class="calc-formula-hint">p = (Neu − Alt) ÷ Alt × 100</div>
+        <div class="calc-input-group">
+          <label>Alter Wert</label>
+          <input type="number" id="v-alt" placeholder="z.B. 80" step="any">
+        </div>
+        <div class="calc-input-group">
+          <label>Neuer Wert</label>
+          <input type="number" id="v-neu" placeholder="z.B. 100" step="any">
+        </div>
+        <button class="calc-btn" onclick="calcVeraenderung()">📊 Veränderung berechnen</button>
+        <div class="calc-result" id="v-result"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SEKTION 10: TIPPS
+     ══════════════════════════════════════════════ -->
+<section id="tipps" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge badge-yellow">💡 Tipps &amp; Tricks</div>
+      <h2>Clever rechnen – Tipps &amp; häufige Fehler</h2>
+      <p>Diese Tricks helfen dir, schneller und sicherer zu werden!</p>
+    </div>
+
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="tip-icon">⚡</div>
+        <h4>10% – Der Turbo-Trick!</h4>
+        <p>10% berechnen? Einfach durch 10 teilen! Von 340 sind 10% = 34. Und 5% = die Hälfte davon = 17. Damit kannst du viele Prozentsätze im Kopf ausrechnen.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🔄</div>
+        <h4>Kommutativgesetz nutzen</h4>
+        <p>5% von 80 ist dasselbe wie 80% von 5. Manchmal ist eine Richtung einfacher! 80% von 5 = 4. (Stimmt: 5 × 80 ÷ 100 = 4 ✓)</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🗓️</div>
+        <h4>Anker-Prozentsätze merken</h4>
+        <p>50% = Hälfte | 25% = Viertel | 10% = Zehntel | 1% = Hundertstel | 200% = Doppelt. Diese Anker helfen dir bei vielen Aufgaben!</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">✍️</div>
+        <h4>Immer Einheiten schreiben!</h4>
+        <p>Schreib immer „€", „%", „Schüler" etc. hinter deine Zahlen. So siehst du sofort, ob dein Ergebnis Sinn macht – und dein Lehrer weiß, was du meinst.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🎯</div>
+        <h4>Probe machen!</h4>
+        <p>Nach der Berechnung: Probe rechnen! Wenn G = 200 und p = 25%, dann sollte W = 50 sein. Stimmt? 50 ÷ 200 × 100 = 25 ✓ Super!</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">📐</div>
+        <h4>Formeldreieck nutzen</h4>
+        <p>Male das Formeldreieck (W, G, p) auf. Zudecken, was du suchst – der Rest zeigt dir die Formel! W oben, G×p unten.</p>
+      </div>
+    </div>
+
+    <h3 style="font-family:var(--font-head);font-size:1.5rem;margin:3rem 0 1.5rem;color:var(--red)">⚠️ Häufige Fehler – und wie du sie vermeidest</h3>
+
+    <div class="fehler-box">
+      <h4>❌ Fehler 1: Grundwert und Prozentwert verwechseln</h4>
+      <p class="wrong-way">p = G ÷ W × 100 → Falsch!</p>
+      <p class="right-way">p = W ÷ G × 100 → Richtig! (Teil ÷ Ganzes × 100)</p>
+      <p style="margin-top:.5rem;color:var(--text-muted)">Merkhilfe: Prozentsatz = „Wie groß ist der Teil im Vergleich zum Ganzen?" → Teil (W) ist der Zähler!</p>
+    </div>
+
+    <div class="fehler-box">
+      <h4>❌ Fehler 2: Bei Rabatten den falschen Prozentwert nehmen</h4>
+      <p class="wrong-way">„Nach 20% Rabatt kostet es 80 €" → G = 80 × 100 ÷ 20 = 400 € → Falsch!</p>
+      <p class="right-way">„80 € sind 80% des Originalpreises" → G = 80 × 100 ÷ 80 = 100 € → Richtig!</p>
+      <p style="margin-top:.5rem;color:var(--text-muted)">Der bezahlte Preis entspricht (100 − Rabatt)%, nicht dem Rabatt selbst!</p>
+    </div>
+
+    <div class="fehler-box">
+      <h4>❌ Fehler 3: Prozentsätze einfach addieren</h4>
+      <p class="wrong-way">„+10% dann −10% = 0% Veränderung" → Falsch!</p>
+      <p class="right-way">100 × 1,10 × 0,90 = 99 → −1% insgesamt → Richtig!</p>
+      <p style="margin-top:.5rem;color:var(--text-muted)">Prozentuale Veränderungen multiplizieren sich – sie addieren sich nicht!</p>
+    </div>
+
+    <div class="fehler-box">
+      <h4>❌ Fehler 4: Vergessen, das Ergebnis auf Sinnhaftigkeit zu prüfen</h4>
+      <p class="wrong-way">„5% Rabatt auf 80 € = 400 €" → Das ist mehr als der Ausgangspreis!</p>
+      <p class="right-way">Probe: 5% von 80 = 4 €. Ein Rabatt muss kleiner als der Preis sein! → Richtig: 76 €</p>
+      <p style="margin-top:.5rem;color:var(--text-muted)">Prüfe immer: Ist das Ergebnis realistisch? Ist ein Rabatt kleiner als der Preis?</p>
+    </div>
+
+    <div class="card card-green" style="margin-top:2rem">
+      <h3>🌟 Deine Prozent-Formelübersicht</h3>
+      <table class="styled-table">
+        <thead><tr><th>Gesucht</th><th>Formel</th><th>Beispiel</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Prozentwert W</strong></td><td>W = G × p ÷ 100</td><td>200 × 15 ÷ 100 = 30</td></tr>
+          <tr><td><strong>Prozentsatz p</strong></td><td>p = W ÷ G × 100</td><td>30 ÷ 200 × 100 = 15%</td></tr>
+          <tr><td><strong>Grundwert G</strong></td><td>G = W × 100 ÷ p</td><td>30 × 100 ÷ 15 = 200</td></tr>
+          <tr><td><strong>Neue Größe (Erhöhung)</strong></td><td>Neu = G × (1 + p/100)</td><td>200 × 1,15 = 230</td></tr>
+          <tr><td><strong>Neue Größe (Senkung)</strong></td><td>Neu = G × (1 − p/100)</td><td>200 × 0,85 = 170</td></tr>
+          <tr><td><strong>Prozentuale Änderung</strong></td><td>p = (Neu−Alt) ÷ Alt × 100</td><td>(230−200) ÷ 200 × 100 = 15%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <p style="font-size:1.5rem;margin-bottom:.5rem">📊</p>
+    <p><strong>ProzenTOP</strong> – Prozentrechnen für Klasse 5–10</p>
+    <p style="margin-top:.5rem">Erstellt mit ❤️ für neugierige Schülerinnen und Schüler · Alle Rechner funktionieren direkt im Browser</p>
+    <p style="margin-top:1rem;font-size:.8rem">🔵 Blau = Erklärungen &nbsp;|&nbsp; 🟢 Grün = Beispiele &nbsp;|&nbsp; 🟠 Orange = Übungen &nbsp;|&nbsp; 🟣 Violett = Quiz &nbsp;|&nbsp; 🔴 Rot = Fehler</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
