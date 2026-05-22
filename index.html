@@ -1,151 +1,452 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ProzenTOP – Prozentrechnen leicht gemacht!</title>
-  <meta name="description" content="Lerne Prozentrechnung für die Schule – Erklärungen, Übungen, Quiz und Rechner für Klasse 5–10.">
-  <link rel="stylesheet" href="style.css">
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProzenTOP – Prozentrechnen leicht gemacht!</title>
+<meta name="description" content="Lerne Prozentrechnung für die Schule – Erklärungen, Übungen, Quiz, Rechner und 50 gemischte Aufgaben für Klasse 5–10.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#2563eb;--blue-mid:#3b82f6;--blue-light:#dbeafe;--blue-xlight:#eff6ff;
+  --green:#16a34a;--green-mid:#22c55e;--green-light:#dcfce7;--green-xlight:#f0fdf4;
+  --orange:#ea580c;--orange-mid:#f97316;--orange-light:#ffedd5;--orange-xlight:#fff7ed;
+  --purple:#7c3aed;--purple-mid:#a855f7;--purple-light:#ede9fe;--purple-xlight:#faf5ff;
+  --red:#dc2626;--red-light:#fee2e2;--red-xlight:#fff5f5;
+  --yellow:#d97706;--yellow-light:#fef3c7;
+  --bg:#f1f5f9;--surface:#ffffff;--text:#1e293b;--text-muted:#64748b;
+  --border:#e2e8f0;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.05);
+  --shadow:0 4px 16px rgba(0,0,0,.10),0 2px 6px rgba(0,0,0,.06);
+  --shadow-lg:0 10px 40px rgba(0,0,0,.12),0 4px 12px rgba(0,0,0,.08);
+  --radius:14px;--radius-lg:20px;--nav-h:68px;
+  --font-head:'Baloo 2',cursive;--font-body:'Nunito',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden;}
+img{max-width:100%;display:block;}a{color:inherit;text-decoration:none;}ul{list-style:none;}
+
+/* Progress Bar */
+.progress-bar{position:fixed;top:0;left:0;z-index:9999;height:4px;width:0%;
+  background:linear-gradient(90deg,var(--blue),var(--purple),var(--orange));transition:width .1s linear;}
+
+/* Navigation */
+.navbar{position:sticky;top:0;z-index:1000;background:#0f172a;box-shadow:0 2px 20px rgba(0,0,0,.3);height:var(--nav-h);}
+.nav-container{max-width:1400px;margin:0 auto;display:flex;align-items:center;gap:1rem;height:100%;padding:0 1.5rem;}
+.nav-logo{display:flex;align-items:center;gap:.5rem;font-family:var(--font-head);font-size:1.5rem;font-weight:800;color:#fff;white-space:nowrap;}
+.nav-logo strong{color:#60a5fa;}.logo-icon{font-size:1.6rem;}
+.nav-links{display:flex;gap:.15rem;flex-wrap:wrap;margin-left:auto;}
+.nav-link{color:#94a3b8;font-size:.78rem;font-weight:600;padding:.38rem .55rem;border-radius:8px;transition:all .2s;white-space:nowrap;}
+.nav-link:hover,.nav-link.active{color:#fff;background:rgba(255,255,255,.12);}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:.5rem;margin-left:auto;}
+.hamburger span{display:block;width:24px;height:2px;background:#fff;border-radius:2px;transition:all .3s;}
+
+/* Back to Top */
+.back-to-top{position:fixed;bottom:2rem;right:2rem;z-index:900;width:48px;height:48px;border-radius:50%;
+  background:var(--blue);color:#fff;border:none;font-size:1.3rem;cursor:pointer;
+  box-shadow:var(--shadow-lg);display:none;align-items:center;justify-content:center;transition:all .2s;}
+.back-to-top:hover{background:#1d4ed8;transform:translateY(-2px);}
+.back-to-top.visible{display:flex;}
+
+/* Layout */
+.container{max-width:960px;margin:0 auto;padding:0 1.5rem;}
+.container-wide{max-width:1200px;margin:0 auto;padding:0 1.5rem;}
+.section{padding:5rem 0;opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease;}
+.section.visible{opacity:1;transform:translateY(0);}
+
+/* Section Headers */
+.section-header{text-align:center;margin-bottom:3rem;}
+.section-badge{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem 1rem;border-radius:50px;
+  font-size:.8rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:1rem;}
+.badge-blue{background:var(--blue-light);color:var(--blue);}
+.badge-green{background:var(--green-light);color:var(--green);}
+.badge-orange{background:var(--orange-light);color:var(--orange);}
+.badge-purple{background:var(--purple-light);color:var(--purple);}
+.badge-red{background:var(--red-light);color:var(--red);}
+.badge-yellow{background:var(--yellow-light);color:var(--yellow);}
+.section-header h2{font-family:var(--font-head);font-size:2.4rem;font-weight:800;color:var(--text);line-height:1.2;}
+.section-header p{margin-top:.75rem;font-size:1.1rem;color:var(--text-muted);max-width:600px;margin-inline:auto;}
+
+/* Hero */
+#start{background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 50%,#0f172a 100%);padding:5rem 0 6rem;opacity:1;transform:none;position:relative;overflow:hidden;}
+#start::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 50%,rgba(37,99,235,.25) 0%,transparent 50%),radial-gradient(circle at 80% 30%,rgba(124,58,237,.2) 0%,transparent 50%),radial-gradient(circle at 60% 80%,rgba(22,163,74,.15) 0%,transparent 40%);pointer-events:none;}
+.hero-content{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;max-width:1100px;margin:0 auto;padding:0 1.5rem;}
+.hero-text h1{font-family:var(--font-head);font-size:3.2rem;font-weight:800;color:#fff;line-height:1.15;margin-bottom:1.25rem;}
+.hero-text h1 span{color:#60a5fa;}
+.hero-text p{color:#94a3b8;font-size:1.1rem;line-height:1.7;margin-bottom:2rem;}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn-primary{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.8rem;border-radius:50px;background:var(--blue);color:#fff;font-family:var(--font-head);font-size:1rem;font-weight:700;border:none;cursor:pointer;box-shadow:0 4px 20px rgba(37,99,235,.4);transition:all .2s;}
+.btn-primary:hover{background:#1d4ed8;transform:translateY(-2px);}
+.btn-secondary{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.8rem;border-radius:50px;background:rgba(255,255,255,.1);color:#fff;font-family:var(--font-head);font-size:1rem;font-weight:700;border:1px solid rgba(255,255,255,.2);cursor:pointer;transition:all .2s;}
+.btn-secondary:hover{background:rgba(255,255,255,.2);}
+.hero-chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem;}
+.chip{padding:.3rem .85rem;border-radius:50px;background:rgba(255,255,255,.1);color:#cbd5e1;font-size:.82rem;font-weight:600;border:1px solid rgba(255,255,255,.12);}
+.hero-visual{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.hero-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:1.25rem;backdrop-filter:blur(10px);transition:transform .2s;}
+.hero-card:hover{transform:translateY(-4px);}
+.hero-card .icon{font-size:2rem;margin-bottom:.5rem;}
+.hero-card .label{color:#94a3b8;font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;}
+.hero-card .value{color:#fff;font-family:var(--font-head);font-size:1.6rem;font-weight:800;}
+.hero-card .desc{color:#64748b;font-size:.82rem;margin-top:.2rem;}
+
+/* Cards */
+.card{background:var(--surface);border-radius:var(--radius);padding:1.75rem;box-shadow:var(--shadow);margin-bottom:1.5rem;border:1px solid var(--border);}
+.card-blue{background:var(--blue-xlight);border-left:4px solid var(--blue);border-color:var(--blue-light);}
+.card-green{background:var(--green-xlight);border-left:4px solid var(--green);border-color:var(--green-light);}
+.card-orange{background:var(--orange-xlight);border-left:4px solid var(--orange);border-color:var(--orange-light);}
+.card-purple{background:var(--purple-xlight);border-left:4px solid var(--purple);border-color:var(--purple-light);}
+.card-red{background:var(--red-xlight);border-left:4px solid var(--red);border-color:var(--red-light);}
+.card-yellow{background:var(--yellow-light);border-left:4px solid var(--yellow);border-color:#fde68a;}
+.card-dark{background:#0f172a;border-color:#1e293b;}
+.card h3{font-family:var(--font-head);font-size:1.25rem;font-weight:700;margin-bottom:.75rem;}
+.card-blue h3{color:var(--blue);}.card-green h3{color:var(--green);}.card-orange h3{color:var(--orange);}.card-purple h3{color:var(--purple);}.card-red h3{color:var(--red);}.card-yellow h3{color:var(--yellow);}.card-dark h3{color:#60a5fa;}
+.card p,.card li{color:var(--text);font-size:1rem;line-height:1.7;}
+.card ul{padding-left:1.25rem;}.card ul li{list-style:disc;margin-bottom:.4rem;}
+
+/* Formula */
+.formula-box{background:#0f172a;border-radius:var(--radius);padding:1.5rem;margin:1.5rem 0;text-align:center;border:1px solid #1e3a5f;box-shadow:var(--shadow);}
+.formula{font-family:var(--font-head);font-size:1.6rem;font-weight:800;color:#60a5fa;letter-spacing:.02em;}
+.formula-label{display:block;color:#64748b;font-size:.85rem;margin-top:.5rem;font-weight:600;}
+
+/* Steps */
+.steps{margin-top:1rem;}
+.step{display:flex;gap:1rem;align-items:flex-start;margin-bottom:.75rem;}
+.step-num{min-width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;flex-shrink:0;margin-top:.15rem;}
+.step-blue .step-num{background:var(--blue);color:#fff;}.step-green .step-num{background:var(--green);color:#fff;}.step-orange .step-num{background:var(--orange);color:#fff;}
+.step-text{color:var(--text);}
+.step-math{background:rgba(0,0,0,.06);border-radius:8px;padding:.2rem .7rem;font-family:monospace;font-size:.95rem;color:var(--text);display:inline-block;margin:.25rem 0;}
+
+/* Exercise Items */
+.exercise-item{background:var(--surface);border-radius:var(--radius);padding:1.5rem;margin-bottom:1rem;border:1px solid var(--orange-light);box-shadow:var(--shadow-sm);}
+.exercise-num{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--orange);color:#fff;font-weight:800;font-size:.9rem;margin-bottom:.75rem;}
+.exercise-q{font-weight:700;font-size:1.05rem;margin-bottom:1rem;}
+.btn-solution{display:inline-flex;align-items:center;gap:.4rem;padding:.55rem 1.2rem;border-radius:50px;background:var(--orange-light);color:var(--orange);font-weight:700;font-size:.9rem;border:1px solid #fed7aa;cursor:pointer;transition:all .2s;}
+.btn-solution:hover{background:var(--orange);color:#fff;}
+.solution-box{display:none;margin-top:1rem;background:var(--green-xlight);border-radius:10px;padding:1.25rem;border:1px solid var(--green-light);}
+.solution-box.open{display:block;animation:fadeIn .3s ease;}
+.solution-box h4{color:var(--green);font-family:var(--font-head);font-weight:700;margin-bottom:.5rem;}
+
+/* Info Grid */
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin:2rem 0;}
+.info-box{background:var(--surface);border-radius:var(--radius);padding:1.5rem;text-align:center;box-shadow:var(--shadow);border-top:4px solid;transition:transform .2s;}
+.info-box:hover{transform:translateY(-4px);}
+.info-box .big-pct{font-family:var(--font-head);font-size:3rem;font-weight:800;line-height:1;margin-bottom:.5rem;}
+.info-box p{font-size:.95rem;color:var(--text-muted);}
+.info-box:nth-child(1){border-color:var(--blue);}.info-box:nth-child(1) .big-pct{color:var(--blue);}
+.info-box:nth-child(2){border-color:var(--green);}.info-box:nth-child(2) .big-pct{color:var(--green);}
+.info-box:nth-child(3){border-color:var(--orange);}.info-box:nth-child(3) .big-pct{color:var(--orange);}
+
+/* Triangle */
+.triangle-diagram{display:flex;justify-content:center;margin:2rem 0;}
+.pct-triangle{position:relative;width:280px;height:200px;}
+.tri-part{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:12px;padding:.75rem 1rem;text-align:center;box-shadow:var(--shadow);}
+.tri-w{top:0;left:50%;transform:translateX(-50%);background:var(--blue-light);border:2px solid var(--blue);width:110px;}
+.tri-g{bottom:0;left:0;background:var(--green-light);border:2px solid var(--green);width:115px;}
+.tri-p{bottom:0;right:0;background:var(--orange-light);border:2px solid var(--orange);width:115px;}
+.tri-part .tri-symbol{font-family:var(--font-head);font-size:1.6rem;font-weight:800;}
+.tri-part .tri-name{font-size:.75rem;font-weight:700;margin-top:.15rem;}
+.tri-w .tri-symbol{color:var(--blue);}.tri-g .tri-symbol{color:var(--green);}.tri-p .tri-symbol{color:var(--orange);}
+
+/* Quiz */
+#quiz{background:#0f172a;padding:5rem 0;opacity:1;transform:none;}
+#quiz .section-header h2{color:#fff;}#quiz .section-header p{color:#94a3b8;}
+.quiz-level-tabs{display:flex;gap:.75rem;justify-content:center;margin-bottom:2.5rem;flex-wrap:wrap;}
+.tab-btn{padding:.65rem 1.6rem;border-radius:50px;font-family:var(--font-head);font-size:1rem;font-weight:700;border:2px solid;cursor:pointer;transition:all .2s;}
+.tab-btn[data-level="leicht"]{color:var(--green);border-color:var(--green);background:transparent;}
+.tab-btn[data-level="mittel"]{color:var(--blue);border-color:var(--blue);background:transparent;}
+.tab-btn[data-level="schwer"]{color:var(--purple);border-color:var(--purple);background:transparent;}
+.tab-btn.active[data-level="leicht"]{background:var(--green);color:#fff;}
+.tab-btn.active[data-level="mittel"]{background:var(--blue);color:#fff;}
+.tab-btn.active[data-level="schwer"]{background:var(--purple);color:#fff;}
+.quiz-container{max-width:680px;margin:0 auto;background:#1e293b;border-radius:var(--radius-lg);padding:2.5rem;box-shadow:var(--shadow-lg);border:1px solid #334155;}
+.quiz-progress{display:flex;align-items:center;gap:1rem;margin-bottom:1.75rem;}
+.quiz-progress-bar{flex:1;height:8px;background:#334155;border-radius:4px;overflow:hidden;}
+.quiz-progress-fill{height:100%;border-radius:4px;background:var(--purple);transition:width .4s ease;}
+.quiz-counter{color:#94a3b8;font-size:.88rem;font-weight:700;white-space:nowrap;}
+.quiz-score-display{color:#60a5fa;font-size:.88rem;font-weight:700;}
+.quiz-question{font-family:var(--font-head);font-size:1.25rem;font-weight:700;color:#f1f5f9;line-height:1.4;margin-bottom:1.75rem;}
+.quiz-options{display:flex;flex-direction:column;gap:.75rem;}
+.quiz-option{padding:1rem 1.25rem;border-radius:12px;background:#334155;border:2px solid #475569;color:#e2e8f0;font-size:1rem;font-weight:600;cursor:pointer;text-align:left;transition:all .2s;display:flex;align-items:center;gap:.75rem;}
+.quiz-option:hover:not(:disabled){border-color:var(--purple);background:#3d3060;}
+.quiz-option.correct{background:#14532d;border-color:var(--green);color:#86efac;}
+.quiz-option.wrong{background:#7f1d1d;border-color:var(--red);color:#fca5a5;}
+.quiz-option:disabled{cursor:default;}
+.quiz-explanation{display:none;margin-top:1.25rem;background:#0f172a;border-radius:12px;padding:1.25rem;border-left:4px solid var(--purple);}
+.quiz-explanation.show{display:block;animation:fadeIn .3s ease;}
+.quiz-explanation p{color:#94a3b8;font-size:.95rem;line-height:1.65;}
+.quiz-explanation strong{color:#c4b5fd;}
+.quiz-next-btn{margin-top:1.5rem;width:100%;padding:.85rem;border-radius:12px;background:var(--purple);color:#fff;font-family:var(--font-head);font-size:1.05rem;font-weight:700;border:none;cursor:pointer;display:none;transition:all .2s;}
+.quiz-next-btn:hover{background:#6d28d9;}.quiz-next-btn.show{display:block;}
+.quiz-result{display:none;text-align:center;padding:1rem;}
+.quiz-result.show{display:block;animation:fadeIn .4s ease;}
+.quiz-result .result-emoji{font-size:4rem;margin-bottom:1rem;}
+.quiz-result h3{font-family:var(--font-head);font-size:1.8rem;font-weight:800;color:#f1f5f9;margin-bottom:.5rem;}
+.quiz-result p{color:#94a3b8;margin-bottom:1.5rem;}
+.score-big{font-family:var(--font-head);font-size:4rem;font-weight:800;color:var(--purple-mid);line-height:1;}
+.quiz-restart-btn{padding:.85rem 2rem;border-radius:12px;background:var(--purple);color:#fff;font-family:var(--font-head);font-size:1.05rem;font-weight:700;border:none;cursor:pointer;margin-top:1.5rem;transition:all .2s;}
+.quiz-restart-btn:hover{background:#6d28d9;}
+
+/* Calculator */
+#rechner{background:#1e293b;padding:5rem 0;opacity:1;transform:none;}
+#rechner .section-header h2{color:#f1f5f9;}#rechner .section-header p{color:#94a3b8;}
+.calc-tabs{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-bottom:2.5rem;}
+.calc-tab{padding:.55rem 1.2rem;border-radius:8px;font-weight:700;font-size:.88rem;border:1px solid #334155;background:#334155;color:#94a3b8;cursor:pointer;transition:all .2s;}
+.calc-tab.active,.calc-tab:hover{background:var(--blue);border-color:var(--blue);color:#fff;}
+.calc-panel{display:none;}.calc-panel.active{display:block;animation:fadeIn .3s ease;}
+.calc-card{max-width:560px;margin:0 auto;background:#0f172a;border-radius:var(--radius-lg);padding:2rem;border:1px solid #334155;box-shadow:var(--shadow-lg);}
+.calc-card h3{font-family:var(--font-head);font-size:1.4rem;font-weight:700;color:#60a5fa;margin-bottom:.4rem;}
+.calc-card .calc-desc{color:#64748b;font-size:.92rem;margin-bottom:1.5rem;}
+.calc-formula-hint{background:#1e293b;border-radius:8px;padding:.75rem 1rem;font-family:var(--font-head);color:#a78bfa;font-size:1rem;font-weight:700;margin-bottom:1.5rem;text-align:center;}
+.calc-input-group{margin-bottom:1.1rem;}
+.calc-input-group label{display:block;font-weight:700;font-size:.88rem;color:#94a3b8;margin-bottom:.4rem;text-transform:uppercase;letter-spacing:.05em;}
+.calc-input-group input,.calc-input-group select{width:100%;padding:.85rem 1rem;border-radius:10px;background:#1e293b;border:1px solid #334155;color:#f1f5f9;font-size:1rem;font-family:var(--font-body);transition:border-color .2s;}
+.calc-input-group input:focus,.calc-input-group select:focus{outline:none;border-color:var(--blue);}
+.calc-btn{width:100%;padding:.9rem;border-radius:12px;background:var(--blue);color:#fff;font-family:var(--font-head);font-size:1.05rem;font-weight:700;border:none;cursor:pointer;margin-top:.5rem;transition:all .2s;}
+.calc-btn:hover{background:#1d4ed8;transform:translateY(-2px);}
+.calc-result{display:none;margin-top:1.25rem;background:#1e293b;border-radius:12px;padding:1.25rem;border-left:4px solid var(--green);}
+.calc-result.show{display:block;animation:fadeIn .3s ease;}
+.calc-result .result-value{font-family:var(--font-head);font-size:2rem;font-weight:800;color:#4ade80;}
+.calc-result .result-label{color:#64748b;font-size:.88rem;margin-bottom:.5rem;}
+.calc-result .result-steps{color:#94a3b8;font-size:.9rem;line-height:1.7;margin-top:.75rem;}
+.calc-result .result-steps span{color:#a78bfa;font-weight:700;}
+
+/* Tips */
+.tips-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem;margin-top:2rem;}
+.tip-card{background:var(--surface);border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow);border:1px solid var(--border);transition:transform .2s;}
+.tip-card:hover{transform:translateY(-4px);}
+.tip-icon{font-size:2.2rem;margin-bottom:.75rem;}
+.tip-card h4{font-family:var(--font-head);font-size:1.1rem;font-weight:700;margin-bottom:.5rem;}
+.tip-card p{color:var(--text-muted);font-size:.95rem;}
+.fehler-box{background:var(--red-xlight);border-radius:var(--radius);padding:1.5rem;margin-bottom:1.25rem;border-left:4px solid var(--red);}
+.fehler-box h4{color:var(--red);font-family:var(--font-head);font-weight:700;margin-bottom:.5rem;}
+.fehler-box .wrong-way{color:#dc2626;font-weight:600;text-decoration:line-through;}
+.fehler-box .right-way{color:var(--green);font-weight:600;}
+
+/* Exercise Categories */
+.ex-categories{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:2rem;}
+.ex-cat-btn{padding:.45rem 1.1rem;border-radius:50px;font-weight:700;font-size:.88rem;border:2px solid var(--orange-light);color:var(--orange);background:var(--orange-xlight);cursor:pointer;transition:all .2s;}
+.ex-cat-btn.active,.ex-cat-btn:hover{background:var(--orange);border-color:var(--orange);color:#fff;}
+.ex-group{display:none;}.ex-group.active{display:block;animation:fadeIn .3s ease;}
+
+/* Table */
+.styled-table{width:100%;border-collapse:collapse;background:var(--surface);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);}
+.styled-table th{background:var(--blue);color:#fff;padding:.9rem 1.25rem;text-align:left;font-family:var(--font-head);font-weight:700;font-size:.95rem;}
+.styled-table td{padding:.85rem 1.25rem;border-bottom:1px solid var(--border);font-size:.95rem;}
+.styled-table tr:last-child td{border-bottom:none;}
+.styled-table tr:hover td{background:var(--blue-xlight);}
+
+/* Use Cases */
+.use-cases{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:3rem;}
+.use-case{background:var(--surface);border-radius:var(--radius);padding:1.25rem;text-align:center;box-shadow:var(--shadow);transition:transform .2s;}
+.use-case:hover{transform:translateY(-4px);}
+.use-case .uc-icon{font-size:2rem;margin-bottom:.5rem;}
+.use-case .uc-title{font-weight:700;font-size:.95rem;color:var(--text);}
+.use-case .uc-desc{font-size:.82rem;color:var(--text-muted);margin-top:.25rem;}
+
+/* Merkhilfe */
+.merkhilfe{background:var(--yellow-light);border-radius:var(--radius);padding:1.25rem 1.5rem;margin:1rem 0;border:1px solid #fde68a;display:flex;gap:1rem;align-items:flex-start;}
+.merkhilfe .mh-icon{font-size:1.5rem;flex-shrink:0;margin-top:.1rem;}
+.merkhilfe p{color:#92400e;font-weight:600;font-size:.98rem;line-height:1.6;}
+.merkhilfe strong{color:#78350f;}
+
+/* ══════════════════════════════════════════
+   GEMISCHTE AUFGABEN – neue Styles
+   ══════════════════════════════════════════ */
+#gemischt{background:var(--bg);padding:5rem 0;}
+
+.score-summary{display:flex;gap:1rem;justify-content:center;margin-bottom:1.5rem;flex-wrap:wrap;}
+.score-item{background:var(--surface);border-radius:var(--radius);padding:1rem 2rem;text-align:center;box-shadow:var(--shadow);border:1px solid var(--border);min-width:120px;}
+.score-num{display:block;font-family:var(--font-head);font-size:2.5rem;font-weight:800;line-height:1;}
+.score-label{font-size:.85rem;color:var(--text-muted);font-weight:700;}
+.correct-count .score-num{color:var(--green);}
+.wrong-count .score-num{color:var(--red);}
+.open-count .score-num{color:var(--text-muted);}
+
+.gemischt-actions{display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:2rem;}
+.btn-check-all{padding:.75rem 1.5rem;border-radius:50px;background:var(--green);color:#fff;font-family:var(--font-head);font-size:1rem;font-weight:700;border:none;cursor:pointer;transition:all .2s;}
+.btn-check-all:hover{background:#15803d;transform:translateY(-1px);}
+.btn-new-gen{padding:.75rem 1.5rem;border-radius:50px;background:var(--blue);color:#fff;font-family:var(--font-head);font-size:1rem;font-weight:700;border:none;cursor:pointer;transition:all .2s;}
+.btn-new-gen:hover{background:#1d4ed8;transform:translateY(-1px);}
+.btn-back-learn{padding:.75rem 1.5rem;border-radius:50px;background:var(--surface);color:var(--text-muted);font-family:var(--font-head);font-size:1rem;font-weight:700;border:1px solid var(--border);cursor:pointer;transition:all .2s;text-decoration:none;display:inline-flex;align-items:center;}
+.btn-back-learn:hover{border-color:var(--blue);color:var(--blue);}
+
+.gem-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1rem;}
+
+.gem-item{background:var(--surface);border-radius:var(--radius);padding:1.25rem;border:2px solid var(--border);box-shadow:var(--shadow-sm);transition:border-color .25s,background .25s;}
+.gem-item.correct-item{border-color:var(--green);background:var(--green-xlight);}
+.gem-item.wrong-item{border-color:var(--red);background:var(--red-xlight);}
+.gem-header{display:flex;align-items:center;gap:.6rem;margin-bottom:.75rem;}
+.gem-num{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.82rem;background:var(--bg);color:var(--text-muted);flex-shrink:0;}
+.gem-item.correct-item .gem-num{background:var(--green);color:#fff;}
+.gem-item.wrong-item .gem-num{background:var(--red);color:#fff;}
+.gem-type{font-size:.72rem;font-weight:700;padding:.2rem .6rem;border-radius:4px;text-transform:uppercase;letter-spacing:.04em;}
+.type-pw{background:var(--blue-light);color:var(--blue);}
+.type-ps{background:var(--green-light);color:var(--green);}
+.type-gw{background:var(--orange-light);color:var(--orange);}
+.type-vera{background:#e0e7ff;color:#4338ca;}
+.type-rab{background:var(--purple-light);color:var(--purple);}
+.type-all{background:var(--yellow-light);color:var(--yellow);}
+.gem-status{margin-left:auto;font-size:1.2rem;min-width:1.5rem;text-align:center;}
+.gem-question{font-weight:600;font-size:.95rem;margin-bottom:.75rem;line-height:1.55;color:var(--text);}
+.gem-input-row{display:flex;gap:.5rem;align-items:center;margin-bottom:.5rem;}
+.gem-input{flex:1;padding:.6rem .9rem;border-radius:8px;border:1.5px solid var(--border);background:var(--surface);font-size:1rem;font-family:var(--font-body);transition:border-color .2s;}
+.gem-input:focus{outline:none;border-color:var(--blue);}
+.gem-item.correct-item .gem-input{border-color:var(--green);background:#f0fdf4;color:#166534;}
+.gem-item.wrong-item .gem-input{border-color:var(--red);background:#fff5f5;color:#991b1b;}
+.gem-input:disabled{opacity:.85;cursor:default;}
+.gem-unit{font-size:.88rem;color:var(--text-muted);font-weight:700;min-width:1.75rem;}
+.btn-prue{padding:.55rem 1rem;border-radius:8px;background:var(--blue-light);color:var(--blue);font-weight:700;font-size:.85rem;border:1px solid var(--blue-light);cursor:pointer;transition:all .2s;white-space:nowrap;}
+.btn-prue:hover{background:var(--blue);color:#fff;}
+.btn-prue:disabled{opacity:.6;cursor:default;}
+.gem-item.correct-item .btn-prue{background:var(--green);color:#fff;border-color:var(--green);}
+.gem-item.wrong-item .btn-prue{background:var(--red);color:#fff;border-color:var(--red);}
+.gem-feedback{display:none;margin-top:.6rem;border-radius:8px;padding:.75rem 1rem;font-size:.88rem;line-height:1.6;}
+.gem-feedback.show{display:block;animation:fadeIn .25s ease;}
+.gem-feedback.fb-correct{background:var(--green-light);color:#166534;border-left:3px solid var(--green);}
+.gem-feedback.fb-wrong{background:var(--red-light);color:#991b1b;border-left:3px solid var(--red);}
+
+.final-result-box{background:var(--surface);border-radius:var(--radius-lg);padding:2.5rem;text-align:center;margin-top:2.5rem;box-shadow:var(--shadow-lg);border:1px solid var(--border);}
+.final-result-box .fe{font-size:4rem;margin-bottom:1rem;}
+.final-result-box h3{font-family:var(--font-head);font-size:1.8rem;font-weight:800;margin-bottom:.5rem;}
+.result-pct{font-family:var(--font-head);font-size:4rem;font-weight:800;line-height:1;margin:.5rem 0;}
+.final-result-box>p{color:var(--text-muted);font-size:1.05rem;max-width:500px;margin:.5rem auto 0;}
+.final-stats{display:flex;gap:2rem;justify-content:center;margin:1.5rem 0;flex-wrap:wrap;}
+.final-stat{text-align:center;}
+.final-stat .fs-num{font-family:var(--font-head);font-size:2rem;font-weight:800;}
+.final-stat .fs-lbl{font-size:.82rem;color:var(--text-muted);font-weight:700;}
+.fs-good .fs-num{color:var(--green);}
+.fs-bad .fs-num{color:var(--red);}
+.fs-tot .fs-num{color:var(--blue);}
+
+/* Footer */
+footer{background:#0f172a;padding:3rem 0;text-align:center;border-top:1px solid #1e293b;}
+footer p{color:#64748b;font-size:.9rem;}footer strong{color:#94a3b8;}
+
+/* Animations */
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+/* Responsive */
+@media(max-width:1100px){
+  .hero-content{grid-template-columns:1fr;gap:2.5rem;}
+  .hero-visual{display:grid;grid-template-columns:repeat(4,1fr);}
+}
+@media(max-width:768px){
+  :root{--nav-h:60px;}
+  .hamburger{display:flex;}
+  .nav-links{display:none;flex-direction:column;gap:.2rem;position:absolute;top:var(--nav-h);left:0;right:0;background:#0f172a;padding:1rem;box-shadow:0 8px 20px rgba(0,0,0,.3);}
+  .nav-links.open{display:flex;}
+  .nav-link{padding:.65rem 1rem;border-radius:8px;}
+  .section-header h2{font-size:1.8rem;}
+  .hero-text h1{font-size:2.2rem;}
+  .hero-visual{grid-template-columns:repeat(2,1fr);}
+  .use-cases{grid-template-columns:repeat(2,1fr);}
+  .info-grid{grid-template-columns:1fr;}
+  .formula{font-size:1.3rem;}
+  .score-big{font-size:3rem;}
+  .quiz-container{padding:1.5rem;}
+  .calc-card{padding:1.5rem;}
+  .gem-grid{grid-template-columns:1fr;}
+  .gemischt-actions{flex-wrap:wrap;}
+}
+@media(max-width:480px){
+  .hero-visual{grid-template-columns:repeat(2,1fr);}
+  .use-cases{grid-template-columns:repeat(2,1fr);}
+  .score-summary{gap:.6rem;}
+  .score-item{padding:.75rem 1.25rem;min-width:90px;}
+  .score-num{font-size:1.8rem;}
+}
+</style>
 </head>
 <body>
-
-<!-- Scroll Progress -->
 <div class="progress-bar" id="progressBar"></div>
 
-<!-- Navigation -->
 <nav class="navbar" id="navbar">
   <div class="nav-container">
-    <a href="#start" class="nav-logo"><span class="logo-icon">📊</span><span>Prozen<strong>TOP</strong></span></a>
-    <button class="hamburger" id="hamburger" aria-label="Menü">
-      <span></span><span></span><span></span>
-    </button>
+    <a href="#start" class="nav-logo"><span class="logo-icon">&#128202;</span><span>Prozen<strong>TOP</strong></span></a>
+    <button class="hamburger" id="hamburger" aria-label="Menue"><span></span><span></span><span></span></button>
     <ul class="nav-links" id="navLinks">
-      <li><a href="#start"      class="nav-link active">🏠 Start</a></li>
-      <li><a href="#grundlagen" class="nav-link">📚 Grundlagen</a></li>
-      <li><a href="#prozentwert"class="nav-link">🔵 Prozentwert</a></li>
-      <li><a href="#prozentsatz"class="nav-link">🟢 Prozentsatz</a></li>
-      <li><a href="#grundwert"  class="nav-link">🟠 Grundwert</a></li>
-      <li><a href="#veraenderung"class="nav-link">📈 Erhöhung &amp; Senkung</a></li>
-      <li><a href="#uebungen"   class="nav-link">✏️ Übungen</a></li>
-      <li><a href="#quiz"       class="nav-link">🟣 Quiz</a></li>
-      <li><a href="#rechner"    class="nav-link">🖩 Rechner</a></li>
-      <li><a href="#tipps"      class="nav-link">💡 Tipps</a></li>
+      <li><a href="#start"        class="nav-link active">&#127968; Start</a></li>
+      <li><a href="#grundlagen"   class="nav-link">&#128218; Grundlagen</a></li>
+      <li><a href="#prozentwert"  class="nav-link">&#128309; Prozentwert</a></li>
+      <li><a href="#prozentsatz"  class="nav-link">&#128994; Prozentsatz</a></li>
+      <li><a href="#grundwert"    class="nav-link">&#128992; Grundwert</a></li>
+      <li><a href="#veraenderung" class="nav-link">&#128200; Erhoehung &amp; Senkung</a></li>
+      <li><a href="#uebungen"     class="nav-link">&#9999;&#65039; Uebungen</a></li>
+      <li><a href="#quiz"         class="nav-link">&#128995; Quiz</a></li>
+      <li><a href="#rechner"      class="nav-link">&#128425; Rechner</a></li>
+      <li><a href="#gemischt"     class="nav-link" style="color:#a78bfa">&#128221; 50 Aufgaben</a></li>
+      <li><a href="#tipps"        class="nav-link">&#128161; Tipps</a></li>
     </ul>
   </div>
 </nav>
 
-<!-- Back to Top -->
-<button class="back-to-top" id="backToTop" aria-label="Nach oben">↑</button>
+<button class="back-to-top" id="backToTop" aria-label="Nach oben">&#8593;</button>
 
-<!-- ══════════════════════════════════════════════
-     SEKTION 1: START / HERO
-     ══════════════════════════════════════════════ -->
+<!-- START -->
 <section id="start">
   <div class="hero-content">
     <div class="hero-text">
-      <div class="section-badge badge-blue">📊 Lernportal</div>
-      <h1>Prozent&shy;rechnen – <span>Einfach erklärt!</span></h1>
-      <p>Willkommen bei ProzenTOP! Hier lernst du alles über Prozentrechnung – von den Grundlagen bis zu kniffligen Aufgaben. Mit coolen Rechnern, Quizzes und vielen Übungen machst du richtig Fortschritte!</p>
+      <div class="section-badge badge-blue">&#128202; Lernportal</div>
+      <h1>Prozent&shy;rechnen &ndash; <span>Einfach erklaert!</span></h1>
+      <p>Willkommen bei ProzenTOP! Hier lernst du alles ueber Prozentrechnung &ndash; von den Grundlagen bis zu kniffligen Aufgaben. Mit Rechnern, Quizzes und 50 gemischten Aufgaben zum Selbertippen machst du richtig Fortschritte!</p>
       <div class="hero-cta">
-        <a href="#grundlagen" class="btn-primary">🚀 Jetzt starten</a>
-        <a href="#quiz"       class="btn-secondary">🎯 Zum Quiz</a>
+        <a href="#grundlagen" class="btn-primary">&#128640; Jetzt starten</a>
+        <a href="#gemischt"   class="btn-secondary">&#128221; 50 Aufgaben loesen</a>
       </div>
       <div class="hero-chips">
-        <span class="chip">🛒 Einkaufen</span>
-        <span class="chip">📱 Handy</span>
-        <span class="chip">⚽ Sport</span>
-        <span class="chip">🎓 Noten</span>
-        <span class="chip">💸 Rabatte</span>
-        <span class="chip">📊 Statistik</span>
-        <span class="chip">💰 Zinsen</span>
-        <span class="chip">🗳️ Umfragen</span>
+        <span class="chip">&#128717; Einkaufen</span><span class="chip">&#128241; Handy</span>
+        <span class="chip">&#9917; Sport</span><span class="chip">&#127891; Noten</span>
+        <span class="chip">&#128182; Rabatte</span><span class="chip">&#128202; Statistik</span>
+        <span class="chip">&#128176; Zinsen</span><span class="chip">&#128403;&#65039; Umfragen</span>
       </div>
     </div>
     <div class="hero-visual">
-      <div class="hero-card">
-        <div class="icon">🛍️</div>
-        <div class="label">Sale-Rabatt</div>
-        <div class="value">-30%</div>
-        <div class="desc">Wie viel sparst du?</div>
-      </div>
-      <div class="hero-card">
-        <div class="icon">📱</div>
-        <div class="label">Akku-Stand</div>
-        <div class="value">85%</div>
-        <div class="desc">Prozentwert im Alltag</div>
-      </div>
-      <div class="hero-card">
-        <div class="icon">⚽</div>
-        <div class="label">Trefferquote</div>
-        <div class="value">67%</div>
-        <div class="desc">Sport &amp; Statistik</div>
-      </div>
-      <div class="hero-card">
-        <div class="icon">📈</div>
-        <div class="label">Preissteigerung</div>
-        <div class="value">+12%</div>
-        <div class="desc">Prozentuale Änderung</div>
-      </div>
+      <div class="hero-card"><div class="icon">&#128717;&#65039;</div><div class="label">Sale-Rabatt</div><div class="value">-30%</div><div class="desc">Wie viel sparst du?</div></div>
+      <div class="hero-card"><div class="icon">&#128241;</div><div class="label">Akku-Stand</div><div class="value">85%</div><div class="desc">Prozentwert im Alltag</div></div>
+      <div class="hero-card"><div class="icon">&#9917;</div><div class="label">Trefferquote</div><div class="value">67%</div><div class="desc">Sport &amp; Statistik</div></div>
+      <div class="hero-card"><div class="icon">&#128200;</div><div class="label">Preissteigerung</div><div class="value">+12%</div><div class="desc">Proz. Aenderung</div></div>
     </div>
   </div>
   <div style="max-width:1100px;margin:3rem auto 0;padding:0 1.5rem">
-    <p style="text-align:center;color:#64748b;font-size:.9rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:1.5rem">Prozente begegnen dir überall im Alltag</p>
+    <p style="text-align:center;color:#64748b;font-size:.9rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:1.5rem">Prozente begegnen dir ueberall im Alltag</p>
     <div class="use-cases">
-      <div class="use-case"><div class="uc-icon">🏷️</div><div class="uc-title">Rabatte</div><div class="uc-desc">„20% günstiger" – was bedeutet das wirklich?</div></div>
-      <div class="use-case"><div class="uc-icon">📋</div><div class="uc-title">Noten</div><div class="uc-desc">Wie viel Prozent hat Lisa richtig?</div></div>
-      <div class="use-case"><div class="uc-icon">🗳️</div><div class="uc-title">Umfragen</div><div class="uc-desc">72% der Schüler nutzen täglich ihr Handy.</div></div>
-      <div class="use-case"><div class="uc-icon">🍕</div><div class="uc-title">Ernährung</div><div class="uc-desc">30% Fett pro 100g – gesund oder nicht?</div></div>
-      <div class="use-case"><div class="uc-icon">🚗</div><div class="uc-title">Steuern</div><div class="uc-desc">19% Mehrwertsteuer auf alles inklusive.</div></div>
-      <div class="use-case"><div class="uc-icon">🏦</div><div class="uc-title">Zinsen</div><div class="uc-desc">Dein Sparbuch wächst durch Prozente.</div></div>
-      <div class="use-case"><div class="uc-icon">🌡️</div><div class="uc-title">Wetter</div><div class="uc-desc">80% Regenwahrscheinlichkeit – Schirm mit?</div></div>
-      <div class="use-case"><div class="uc-icon">📊</div><div class="uc-title">Wahlen</div><div class="uc-desc">Welche Partei hat wie viel Prozent gewählt?</div></div>
+      <div class="use-case"><div class="uc-icon">&#127991;&#65039;</div><div class="uc-title">Rabatte</div><div class="uc-desc">&#8222;20% guenstiger&#8220; &ndash; was bedeutet das wirklich?</div></div>
+      <div class="use-case"><div class="uc-icon">&#128203;</div><div class="uc-title">Noten</div><div class="uc-desc">Wie viel Prozent hat Lisa richtig?</div></div>
+      <div class="use-case"><div class="uc-icon">&#128403;&#65039;</div><div class="uc-title">Umfragen</div><div class="uc-desc">72% der Schueler nutzen taeglich ihr Handy.</div></div>
+      <div class="use-case"><div class="uc-icon">&#127829;</div><div class="uc-title">Ernaehrung</div><div class="uc-desc">30% Fett pro 100g &ndash; gesund oder nicht?</div></div>
+      <div class="use-case"><div class="uc-icon">&#128661;</div><div class="uc-title">Steuern</div><div class="uc-desc">19% Mehrwertsteuer auf alles inklusive.</div></div>
+      <div class="use-case"><div class="uc-icon">&#127970;</div><div class="uc-title">Zinsen</div><div class="uc-desc">Dein Sparbuch waechst durch Prozente.</div></div>
+      <div class="use-case"><div class="uc-icon">&#127777;&#65039;</div><div class="uc-title">Wetter</div><div class="uc-desc">80% Regenwahrscheinlichkeit &ndash; Schirm mit?</div></div>
+      <div class="use-case"><div class="uc-icon">&#128202;</div><div class="uc-title">Wahlen</div><div class="uc-desc">Welche Partei hat wie viel Prozent?</div></div>
     </div>
   </div>
 </section>
 
-<!-- ══════════════════════════════════════════════
-     SEKTION 2: GRUNDLAGEN
-     ══════════════════════════════════════════════ -->
+<!-- GRUNDLAGEN -->
 <section id="grundlagen" class="section">
   <div class="container">
     <div class="section-header">
-      <div class="section-badge badge-blue">📚 Grundlagen</div>
+      <div class="section-badge badge-blue">&#128218; Grundlagen</div>
       <h2>Was bedeutet Prozent?</h2>
-      <p>Hier lernst du die wichtigsten Grundbegriffe – einfach und klar erklärt!</p>
+      <p>Hier lernst du die wichtigsten Grundbegriffe &ndash; einfach und klar erklaert!</p>
     </div>
-
     <div class="card card-blue">
-      <h3>📖 Was bedeutet „Prozent"?</h3>
-      <p>Das Wort <strong>„Prozent"</strong> kommt aus dem Lateinischen: <em>„pro centum"</em> = <strong>von hundert</strong>. Das Zeichen dafür ist <strong>%</strong>.</p>
-      <p style="margin-top:.75rem">Stell dir vor, du teilst eine Pizza in <strong>100 gleich große Stücke</strong>. Dann ist jedes Stück genau <strong>1%</strong> der ganzen Pizza.</p>
+      <h3>&#128214; Was bedeutet &bdquo;Prozent&ldquo;?</h3>
+      <p>Das Wort <strong>&bdquo;Prozent&ldquo;</strong> kommt aus dem Lateinischen: <em>&bdquo;pro centum&ldquo;</em> = <strong>von hundert</strong>. Das Zeichen dafuer ist <strong>%</strong>.</p>
+      <p style="margin-top:.75rem">Stell dir vor, du teilst eine Pizza in <strong>100 gleich grosse Stuecke</strong>. Dann ist jedes Stueck genau <strong>1%</strong> der ganzen Pizza.</p>
       <ul style="margin-top:.75rem">
-        <li>🍕 Du isst 25 Stücke → Du hast <strong>25%</strong> der Pizza gegessen.</li>
-        <li>🍕 Dein Freund isst 50 Stücke → Er hat <strong>50%</strong> (die Hälfte!) gegessen.</li>
-        <li>🍕 Niemand hat angefasst → Es sind noch <strong>100%</strong> da.</li>
+        <li>&#127829; Du isst 25 Stuecke &rarr; Du hast <strong>25%</strong> gegessen.</li>
+        <li>&#127829; Dein Freund isst 50 Stuecke &rarr; Er hat <strong>50%</strong> (die Haelfte!) gegessen.</li>
+        <li>&#127829; Niemand hat angefasst &rarr; Es sind noch <strong>100%</strong> da.</li>
       </ul>
     </div>
-
     <div class="info-grid">
-      <div class="info-box">
-        <div class="big-pct">1%</div>
-        <p><strong>Ein Hundertstel</strong><br>Von 100 Dingen ist das genau 1.<br>Von 200 € sind das 2 €.<br>Von 50 km sind das 0,5 km.</p>
-      </div>
-      <div class="info-box">
-        <div class="big-pct">50%</div>
-        <p><strong>Die Hälfte</strong><br>50% = ½ des Ganzen.<br>Von 80 € sind das 40 €.<br>Von 20 Schülern sind das 10.</p>
-      </div>
-      <div class="info-box">
-        <div class="big-pct">100%</div>
-        <p><strong>Das Ganze / Alles</strong><br>100% = der gesamte Wert.<br>100% von 350 € = 350 €.<br>Nichts fehlt, alles ist da!</p>
-      </div>
+      <div class="info-box"><div class="big-pct">1%</div><p><strong>Ein Hundertstel</strong><br>Von 100 Dingen ist das genau 1.<br>Von 200 &euro; sind das 2 &euro;.<br>Von 50 km sind das 0,5 km.</p></div>
+      <div class="info-box"><div class="big-pct">50%</div><p><strong>Die Haelfte</strong><br>50% = &frac12; des Ganzen.<br>Von 80 &euro; sind das 40 &euro;.<br>Von 20 Schuelern sind das 10.</p></div>
+      <div class="info-box"><div class="big-pct">100%</div><p><strong>Das Ganze / Alles</strong><br>100% = der gesamte Wert.<br>100% von 350 &euro; = 350 &euro;.<br>Nichts fehlt, alles ist da!</p></div>
     </div>
-
-    <div class="card card-green" style="margin-top:2rem">
-      <h3>✅ Die drei wichtigsten Begriffe</h3>
-      <p>Beim Prozentrechnen gibt es immer genau <strong>drei Werte</strong>, die zusammengehören:</p>
-    </div>
-
+    <div class="card card-green" style="margin-top:2rem"><h3>&#9989; Die drei wichtigsten Begriffe</h3><p>Beim Prozentrechnen gibt es immer genau <strong>drei Werte</strong>, die zusammengehoeren:</p></div>
     <div class="triangle-diagram">
       <div class="pct-triangle">
         <div class="tri-part tri-w"><span class="tri-symbol">W</span><span class="tri-name">Prozentwert</span></div>
@@ -153,818 +454,827 @@
         <div class="tri-part tri-p"><span class="tri-symbol">p</span><span class="tri-name">Prozentsatz</span></div>
       </div>
     </div>
-
     <div class="card">
       <table class="styled-table" style="width:100%">
         <thead><tr><th>Begriff</th><th>Symbol</th><th>Bedeutung</th><th>Beispiel</th></tr></thead>
         <tbody>
-          <tr><td><strong style="color:var(--blue)">Grundwert</strong></td><td>G</td><td>Der Ausgangswert (das Ganze = 100%)</td><td>Ein Pulli kostet <strong>80 €</strong></td></tr>
-          <tr><td><strong style="color:var(--orange)">Prozentsatz</strong></td><td>p</td><td>Der Prozentwert (mit %-Zeichen)</td><td>Es gibt <strong>25%</strong> Rabatt</td></tr>
-          <tr><td><strong style="color:var(--green)">Prozentwert</strong></td><td>W</td><td>Das Ergebnis (ein Teil des Ganzen)</td><td>Du sparst <strong>20 €</strong></td></tr>
+          <tr><td><strong style="color:var(--blue)">Grundwert</strong></td><td>G</td><td>Das Ganze (= 100%)</td><td>Ein Pulli kostet <strong>80 &euro;</strong></td></tr>
+          <tr><td><strong style="color:var(--orange)">Prozentsatz</strong></td><td>p</td><td>Der %-Wert</td><td>Es gibt <strong>25%</strong> Rabatt</td></tr>
+          <tr><td><strong style="color:var(--green)">Prozentwert</strong></td><td>W</td><td>Der Teil davon</td><td>Du sparst <strong>20 &euro;</strong></td></tr>
         </tbody>
       </table>
     </div>
-
-    <div class="merkhilfe">
-      <span class="mh-icon">💡</span>
-      <p><strong>Merkhilfe:</strong> Der <strong>Grundwert G</strong> ist immer das, worauf sich der Prozentsatz bezieht – also das „Ganze". Der <strong>Prozentwert W</strong> ist der „Teil davon". Der <strong>Prozentsatz p</strong> beschreibt, wie groß der Teil ist.</p>
-    </div>
+    <div class="merkhilfe"><span class="mh-icon">&#128161;</span><p><strong>Merkhilfe:</strong> Der <strong>Grundwert G</strong> ist das &bdquo;Ganze&ldquo;. Der <strong>Prozentwert W</strong> ist der &bdquo;Teil davon&ldquo;. Der <strong>Prozentsatz p</strong> beschreibt, wie gross der Teil ist &ndash; in Prozent.</p></div>
   </div>
 </section>
 
-<!-- ══════════════════════════════════════════════
-     SEKTION 3: PROZENTWERT
-     ══════════════════════════════════════════════ -->
+<!-- PROZENTWERT -->
 <section id="prozentwert" class="section">
   <div class="container">
-    <div class="section-header">
-      <div class="section-badge badge-blue">🔵 Prozentwert</div>
-      <h2>Prozentwert berechnen</h2>
-      <p>Du kennst das Ganze (G) und den Prozentsatz (p) – und willst wissen, wie viel das in Zahlen ist.</p>
-    </div>
-
-    <div class="card card-blue">
-      <h3>📖 Was ist der Prozentwert?</h3>
-      <p>Der <strong>Prozentwert W</strong> ist der Teil, den du berechnest. Zum Beispiel: Du weißt, dass etwas <strong>25% Rabatt</strong> hat – aber wie viel Euro sind das wirklich? Das ist der Prozentwert!</p>
-    </div>
-
-    <div class="formula-box">
-      <span class="formula">W = G × p ÷ 100</span>
-      <span class="formula-label">Prozentwert = Grundwert × Prozentsatz ÷ 100</span>
-    </div>
-
+    <div class="section-header"><div class="section-badge badge-blue">&#128309; Prozentwert</div><h2>Prozentwert berechnen</h2><p>Du kennst das Ganze (G) und den Prozentsatz (p) &ndash; und willst wissen, wie viel das in Zahlen ist.</p></div>
+    <div class="card card-blue"><h3>&#128214; Was ist der Prozentwert?</h3><p>Der <strong>Prozentwert W</strong> ist der Teil, den du berechnest. Zum Beispiel: Du weisst, dass etwas <strong>25% Rabatt</strong> hat &ndash; aber wie viel Euro sind das wirklich?</p></div>
+    <div class="formula-box"><span class="formula">W = G &times; p &divide; 100</span><span class="formula-label">Prozentwert = Grundwert &times; Prozentsatz &divide; 100</span></div>
     <div class="card card-green">
-      <h3>✅ Schritt für Schritt – Beispiel</h3>
-      <p><strong>Aufgabe:</strong> Ein Fahrrad kostet 320 €. Du bekommst 15% Rabatt. Wie viel Euro Rabatt bekommst du?</p>
+      <h3>&#9989; Schritt fuer Schritt &ndash; Beispiel</h3>
+      <p><strong>Aufgabe:</strong> Ein Fahrrad kostet 320 &euro;. Du bekommst 15% Rabatt. Wie viel Euro Rabatt?</p>
       <div class="steps">
-        <div class="step step-green"><span class="step-num">1</span><div class="step-text"><strong>Was ist gesucht?</strong> Der Prozentwert W (= der Rabatt in Euro).</div></div>
-        <div class="step step-green"><span class="step-num">2</span><div class="step-text"><strong>Was ist gegeben?</strong> Grundwert G = 320 €, Prozentsatz p = 15%.</div></div>
-        <div class="step step-green"><span class="step-num">3</span><div class="step-text"><strong>Formel aufschreiben:</strong><br><span class="step-math">W = G × p ÷ 100</span></div></div>
-        <div class="step step-green"><span class="step-num">4</span><div class="step-text"><strong>Einsetzen:</strong><br><span class="step-math">W = 320 × 15 ÷ 100 = 48</span></div></div>
-        <div class="step step-green"><span class="step-num">5</span><div class="step-text"><strong>Antwort:</strong> Du bekommst <strong>48 € Rabatt</strong>. Das neue Fahrrad kostet 320 − 48 = 272 €.</div></div>
+        <div class="step step-green"><span class="step-num">1</span><div class="step-text"><strong>Gesucht:</strong> Prozentwert W (= der Rabatt in Euro).</div></div>
+        <div class="step step-green"><span class="step-num">2</span><div class="step-text"><strong>Gegeben:</strong> G = 320 &euro;, p = 15%.</div></div>
+        <div class="step step-green"><span class="step-num">3</span><div class="step-text"><strong>Formel:</strong> <span class="step-math">W = G &times; p &divide; 100</span></div></div>
+        <div class="step step-green"><span class="step-num">4</span><div class="step-text"><strong>Einsetzen:</strong> <span class="step-math">W = 320 &times; 15 &divide; 100 = 48</span></div></div>
+        <div class="step step-green"><span class="step-num">5</span><div class="step-text"><strong>Antwort:</strong> Du bekommst <strong>48 &euro; Rabatt</strong>. Neuer Preis: 320 &minus; 48 = 272 &euro;.</div></div>
       </div>
     </div>
-
-    <div class="card card-yellow">
-      <h3>🤔 Typische Schülerfrage</h3>
-      <p><em>„Warum teile ich durch 100? Das macht mein Ergebnis doch viel kleiner!"</em></p>
-      <p style="margin-top:.5rem">Gute Frage! Prozentsatz bedeutet „von 100". 15% von etwas ist <strong>15 Teile von je 100 gleichen Teilen</strong>. Weil 1% = 1/100 ist, muss die Zahl immer durch 100 geteilt werden. Das ist kein Fehler – das ist Absicht!</p>
-    </div>
-
-    <div class="merkhilfe">
-      <span class="mh-icon">💡</span>
-      <p><strong>Merkhilfe:</strong> „<strong>W</strong> wie <strong>W</strong>as berechne ich?" – den Prozentwert! Formel: <strong>W = G × p ÷ 100</strong>. Oder einfacher: <em>Grundwert mal Prozentsatz, dann durch hundert.</em></p>
-    </div>
-
-    <div class="card card-red">
-      <h3>⚠️ Typischer Fehler</h3>
-      <p><strong>Falscher Ansatz:</strong> Schüler schreiben manchmal <span style="text-decoration:line-through;color:var(--red)">W = 100 × p ÷ G</span> – das ist falsch!</p>
-      <p style="margin-top:.5rem"><strong>Richtig ist:</strong> <span style="color:var(--green)">W = G × p ÷ 100</span> – der Grundwert G steht immer links, das 100 steht immer rechts unten (als Divisor).</p>
-    </div>
-
+    <div class="card card-yellow"><h3>&#129300; Typische Schuelerfrage</h3><p><em>&bdquo;Warum teile ich durch 100?&ldquo;</em></p><p style="margin-top:.5rem">Prozentsatz bedeutet &bdquo;von 100&ldquo;. 15% heisst <strong>15 Teile von je 100 gleichen Teilen</strong>. Weil 1% = 1/100 ist, musst du immer durch 100 teilen.</p></div>
+    <div class="merkhilfe"><span class="mh-icon">&#128161;</span><p><strong>Merkhilfe:</strong> &bdquo;<strong>W</strong> wie <strong>W</strong>as berechne ich?&ldquo; &ndash; den Prozentwert! Formel: <strong>W = G &times; p &divide; 100</strong>.</p></div>
+    <div class="card card-red"><h3>&#9888;&#65039; Typischer Fehler</h3><p><strong>Falsch:</strong> <span style="text-decoration:line-through;color:var(--red)">W = 100 &times; p &divide; G</span></p><p style="margin-top:.5rem"><strong>Richtig:</strong> <span style="color:var(--green)">W = G &times; p &divide; 100</span> &ndash; G steht links, 100 ist immer der Divisor.</p></div>
     <div class="card card-orange">
-      <h3>✏️ Übungsaufgaben – Prozentwert</h3>
-
-      <div class="exercise-item">
-        <div class="exercise-num">1</div>
-        <div class="exercise-q">Ein Pullover kostet 60 €. Er wird um 20% reduziert. Wie viel Euro beträgt der Rabatt?</div>
-        <button class="btn-solution">💡 Lösung anzeigen</button>
-        <div class="solution-box">
-          <h4>✅ Lösung</h4>
-          <p>G = 60 €, p = 20%, W = ?<br>W = 60 × 20 ÷ 100 = <strong>12 €</strong><br>Der Rabatt beträgt 12 €. Neuer Preis: 60 − 12 = <strong>48 €</strong>.</p>
-        </div>
-      </div>
-
-      <div class="exercise-item">
-        <div class="exercise-num">2</div>
-        <div class="exercise-q">In einer Klasse mit 30 Schülern haben 40% ein Haustier. Wie viele Schüler haben ein Haustier?</div>
-        <button class="btn-solution">💡 Lösung anzeigen</button>
-        <div class="solution-box">
-          <h4>✅ Lösung</h4>
-          <p>G = 30 Schüler, p = 40%, W = ?<br>W = 30 × 40 ÷ 100 = <strong>12 Schüler</strong><br>12 Schüler aus der Klasse haben ein Haustier.</p>
-        </div>
-      </div>
-
-      <div class="exercise-item">
-        <div class="exercise-num">3</div>
-        <div class="exercise-q">Ein Fußballverein hat 250 Mitglieder. 64% von ihnen sind aktive Spieler. Wie viele Spieler sind aktiv?</div>
-        <button class="btn-solution">💡 Lösung anzeigen</button>
-        <div class="solution-box">
-          <h4>✅ Lösung</h4>
-          <p>G = 250 Mitglieder, p = 64%, W = ?<br>W = 250 × 64 ÷ 100 = <strong>160 Spieler</strong><br>Von 250 Mitgliedern sind 160 aktive Spieler.</p>
-        </div>
-      </div>
-
-      <div class="exercise-item">
-        <div class="exercise-num">4</div>
-        <div class="exercise-q">🌟 Schwerer: Ein Notebook kostet 850 €. Zuerst gibt es 10% Treue-Rabatt, danach nochmal 5% Sonderrabatt auf den neuen Preis. Wie viel kostet es am Ende?</div>
-        <button class="btn-solution">💡 Lösung anzeigen</button>
-        <div class="solution-box">
-          <h4>✅ Lösung</h4>
-          <p>Schritt 1: 10% von 850 € = 85 € → Neuer Preis: 850 − 85 = 765 €<br>Schritt 2: 5% von 765 € = 38,25 € → Endpreis: 765 − 38,25 = <strong>726,75 €</strong><br>Achtung: Die Rabatte werden nacheinander berechnet, nicht addiert!</p>
-        </div>
-      </div>
+      <h3>&#9999;&#65039; Uebungsaufgaben &ndash; Prozentwert</h3>
+      <div class="exercise-item"><div class="exercise-num">1</div><div class="exercise-q">Ein Pullover kostet 60 &euro;. Er wird um 20% reduziert. Wie viel Euro betraegt der Rabatt?</div><button class="btn-solution">&#128161; Loesung anzeigen</button><div class="solution-box"><h4>&#9989; Loesung</h4><p>W = 60 &times; 20 &divide; 100 = <strong>12 &euro;</strong><br>Neuer Preis: 60 &minus; 12 = <strong>48 &euro;</strong></p></div></div>
+      <div class="exercise-item"><div class="exercise-num">2</div><div class="exercise-q">In einer Klasse mit 30 Schuelern haben 40% ein Haustier. Wie viele Schueler?</div><button class="btn-solution">&#128161; Loesung anzeigen</button><div class="solution-box"><h4>&#9989; Loesung</h4><p>W = 30 &times; 40 &divide; 100 = <strong>12 Schueler</strong></p></div></div>
+      <div class="exercise-item"><div class="exercise-num">3</div><div class="exercise-q">Ein Fussballverein hat 250 Mitglieder. 64% sind aktive Spieler. Wie viele?</div><button class="btn-solution">&#128161; Loesung anzeigen</button><div class="solution-box"><h4>&#9989; Loesung</h4><p>W = 250 &times; 64 &divide; 100 = <strong>160 Spieler</strong></p></div></div>
+      <div class="exercise-item"><div class="exercise-num">4</div><div class="exercise-q">&#11088; Ein Notebook kostet 850 &euro;. Erst 10% Treue-Rabatt, dann 5% Sonderrabatt auf den reduzierten Preis. Was kostet es am Ende?</div><button class="btn-solution">&#128161; Loesung anzeigen</button><div class="solution-box"><h4>&#9989; Loesung</h4><p>850 &times; 0,90 = 765 &euro;<br>765 &times; 0,95 = <strong>726,75 &euro;</strong><br>Achtung: Rabatte werden nacheinander berechnet!</p></div></div>
     </div>
   </div>
 </section>
 
-<!-- ══════════════════════════════════════════════
-     SEKTION 4: PROZENTSATZ
-     ══════════════════════════════════════════════ -->
+<!-- PROZENTSATZ -->
 <section id="prozentsatz" class="section">
   <div class="container">
-    <div class="section-header">
-      <div class="section-badge badge-green">🟢 Prozentsatz</div>
-      <h2>Prozentsatz berechnen</h2>
-      <p>Du kennst den Teil (W) und das Ganze (G) – und willst wissen, wie viel Prozent das ist.</p>
-    </div>
-
-    <div class="card card-blue">
-      <h3>📖 Was ist der Prozentsatz?</h3>
-      <p>Der <strong>Prozentsatz p</strong> gibt an, wie groß ein Teil im Vergleich zum Ganzen ist – in Prozent ausgedrückt. Beispiel: 15 von 60 Schülern haben Brille – aber wie viel Prozent ist das? Das berechnest du mit dem Prozentsatz!</p>
-    </div>
-
-    <div class="formula-box">
-      <span class="formula">p = W ÷ G × 100</span>
-      <span class="formula-label">Prozentsatz = Prozentwert ÷ Grundwert × 100</span>
-    </div>
-
+    <div class="section-header"><div class="section-badge badge-green">&#128994; Prozentsatz</div><h2>Prozentsatz berechnen</h2><p>Du kennst den Teil (W) und das Ganze (G) &ndash; und willst wissen, wie viel Prozent das ist.</p></div>
+    <div class="card card-blue"><h3>&#128214; Was ist der Prozentsatz?</h3><p>Der <strong>Prozentsatz p</strong> gibt an, wie gross ein Teil im Vergleich zum Ganzen ist &ndash; in Prozent. Beispiel: 15 von 60 Schuelern haben eine Brille &ndash; wie viel Prozent ist das?</p></div>
+    <div class="formula-box"><span class="formula">p = W &divide; G &times; 100</span><span class="formula-label">Prozentsatz = Prozentwert &divide; Grundwert &times; 100</span></div>
     <div class="card card-green">
-      <h3>✅ Schritt für Schritt – Beispiel</h3>
-      <p><strong>Aufgabe:</strong> Bei einer Klassenarbeit über 40 Punkte hat Lena 32 Punkte erreicht. Wie viel Prozent sind das?</p>
+      <h3>&#9989; Schritt fuer Schritt &ndash; Beispiel</h3>
+      <p><strong>Aufgabe:</strong> Bei einer Klassenarbeit ueber 40 Punkte hat Lena 32 Punkte. Wie viel Prozent?</p>
       <div class="steps">
-        <div class="step step-green"><span class="step-num">1</span><div class="step-text"><strong>Was ist gesucht?</strong> Der Prozentsatz p.</div></div>
-        <div class="step step-green"><span class="step-num">2</span><div class="step-text"><strong>Was ist gegeben?</strong> Grundwert G = 40 Punkte, Prozentwert W = 32 Punkte.</div></div>
-        <div class="step step-green"><span class="step-num">3</span><div class="step-text"><strong>Formel:</strong><br><span class="step-math">p = W ÷ G × 100</span></div></div>
-        <div class="step step-green"><span class="step-num">4</span><div class="step-text"><strong>Einsetzen:</strong><br><span class="step-math">p = 32 ÷ 40 × 100 = 80</span></div></div>
-        <div class="step step-green"><span class="step-num">5</span><div class="step-text"><strong>Antwort:</strong> Lena hat <strong>80%</strong> der Punkte erreicht. Das ist eine 2 in vielen Schulen!</div></div>
+        <div class="step step-green"><span class="step-num">1</span><div class="step-text"><strong>Gesucht:</strong> Prozentsatz p.</div></div>
+        <div class="step step-green"><span class="step-num">2</span><div class="step-text"><strong>Gegeben:</strong> G = 40 Punkte, W = 32 Punkte.</div></div>
+        <div class="step step-green"><span class="step-num">3</span><div class="step-text"><strong>Formel:</strong> <span class="step-math">p = W &divide; G &times; 100</span></div></div>
+        <div class="step step-green"><span class="step-num">4</span><div class="step-text"><strong>Einsetzen:</strong> <span class="step-math">p = 32 &divide; 40 &times; 100 = 80</span></div></div>
+        <div class="step step-green"><span class="step-num">5</span><div class="step-text"><strong>Antwort:</strong> Lena hat <strong>80%</strong> der Punkte erreicht!</div></div>
       </div>
     </div>
-
-    <div class="card card-yellow">
-      <h3>🤔 Typische Schülerfrage</h3>
-      <p><em>„Wann multipliziere ich mit 100 und wann nicht?"</em></p>
-      <p style="margin-top:.5rem">Du multiplizierst <strong>immer mit 100</strong>, wenn du den <em>Prozentsatz</em> berechnen willst. Das Ergebnis von W ÷ G ist nämlich noch kein Prozentwert – du musst es erst „umrechnen", indem du mal 100 nimmst.</p>
-    </div>
-
-    <div class="merkhilfe">
-      <span class="mh-icon">💡</span>
-      <p><strong>Merkhilfe:</strong> „<strong>p</strong> wie <strong>P</strong>rozentsatz – erst teilen, dann mal 100!" Formel: <strong>p = W ÷ G × 100</strong>. Oder: <em>Teil durch Ganzes, mal hundert.</em></p>
-    </div>
-
-    <div class="card card-red">
-      <h3>⚠️ Typischer Fehler</h3>
-      <p><strong>Falsch:</strong> <span style="text-decoration:line-through;color:var(--red)">p = G ÷ W × 100</span> – Grundwert und Prozentwert werden verwechselt!</p>
-      <p style="margin-top:.5rem"><strong>Richtig:</strong> <span style="color:var(--green)">p = W ÷ G × 100</span> – der <em>Teil</em> (W) geteilt durch das <em>Ganze</em> (G). Merke: Der kleinere Wert kommt meist oben!</p>
-    </div>
-
+    <div class="merkhilfe"><span class="mh-icon">&#128161;</span><p><strong>Merkhilfe:</strong> &bdquo;<strong>p</strong> wie <strong>P</strong>rozentsatz &ndash; erst teilen, dann mal 100!&ldquo; Formel: <strong>p = W &divide; G &times; 100</strong>.</p></div>
+    <div class="card card-red"><h3>&#9888;&#65039; Typischer Fehler</h3><p><strong>Falsch:</strong> <span style="text-decoration:line-through;color:var(--red)">p = G &divide; W &times; 100</span><br><strong>Richtig:</strong> <span style="color:var(--green)">p = W &divide; G &times; 100</span> &ndash; Teil durch Ganzes!</p></div>
     <div class="card card-orange">
-      <h3>✏️ Übungsaufgaben – Prozentsatz</h3>
-
-      <div class="exercise-item">
-        <div class="exercise-num">1</div>
-        <div class="exercise-q">In einer Schule mit 800 Schülern nehmen 560 am Schulsport teil. Wie viel Prozent ist das?</div>
-        <button class="btn-solution">💡 Lösung anzeigen</button>
-        <div class="solution-box">
-          <h4>✅ Lösung</h4>
-          <p>W = 560, G = 800, p = ?<br>p = 560 ÷ 800 × 100 = <strong>70%</strong><br>70% der Schüler nehmen am Schulsport teil.</p>
-        </div>
-      </div>
-
-      <div class="exercise-item">
-        <div class="exercise-num">2</div>
-        <div class="exercise-q">Ein Handy kostet 450 € und Leon hat 135 € gespart. Wie viel Prozent des Preises hat er schon?</div>
-        <button class="btn-solution">💡 Lösung anzeigen</button>
-        <div class="solution-box">
-          <h4>✅ Lösung</h4>
-          <p>W = 135 €, G = 450 €, p = ?<br>p = 135 ÷ 450 × 100 = <strong>30%</strong><br>Leon hat schon 30% des Handypreises gespart.</p>
-        </div>
-      </div>
-
-      <div class="exercise-item">
-        <div class="exercise-num">3</div>
-        <div class="exercise-q">Bei einem Mathe-Test hatten 18 von 24 Aufgaben den richtigen Lösungsweg. Wie viel Prozent?</div>
-        <button class="btn-solution">💡 Lösung anzeigen</button>
-        <div class="solution-box">
-          <h4>✅ Lösung</h4>
-          <p>W = 18, G = 24, p = ?<br>p = 18 ÷ 24 × 100 = <strong>75%</strong><br>75% der Aufgaben hatten den richtigen Lösungsweg.</p>
-        </div>
-      </div>
+      <h3>&#9999;&#65039; Uebungsaufgaben &ndash; Prozentsatz</h3>
+      <div class="exercise-item"><div class="exercise-num">1</div><div class="exercise-q">In einer Schule mit 800 Schuelern nehmen 560 am Schulsport teil. Wie viel Prozent?</div><button class="btn-solution">&#128161; Loesung anzeigen</button><div class="solution-box"><h4>&#9989; Loesung</h4><p>p = 560 &divide; 800 &times; 100 = <strong>70%</strong></p></div></div>
+      <div class="exercise-item"><div class="exercise-num">2</div><div class="exercise-q">Ein Handy kostet 450 &euro;. Leon hat 135 &euro; gespart. Wie viel Prozent hat er schon?</div><button class="btn-solution">&#128161; Loesung anzeigen</button><div class="solution-box"><h4>&#9989; Loesung</h4><p>p = 135 &divide; 450 &times; 100 = <strong>30%</strong></p></div></div>
+      <div class="exercise-item"><div class="exercise-num">3</div><div class="exercise-q">Bei einem Test hatten 18 von 24 Aufgaben den richtigen Loesungsweg. Wie viel Prozent?</div><button class="btn-solution">&#128161; Loesung anzeigen</button><div class="solution-box"><h4>&#9989; Loesung</h4><p>p = 18 &divide; 24 &times; 100 = <strong>75%</strong></p></div></div>
     </div>
   </div>
 </section>
 
-<!-- ══════════════════════════════════════════════
-     SEKTION 5: GRUNDWERT
-     ══════════════════════════════════════════════ -->
+<!-- GRUNDWERT -->
 <section id="grundwert" class="section">
   <div class="container">
-    <div class="section-header">
-      <div class="section-badge badge-orange">🟠 Grundwert</div>
-      <h2>Grundwert berechnen</h2>
-      <p>Du kennst den Teil (W) und den Prozentsatz (p) – und willst das Ganze (G) herausfinden.</p>
-    </div>
-
-    <div class="card card-blue">
-      <h3>📖 Was ist der Grundwert?</h3>
-      <p>Der <strong>Grundwert G</strong> ist der Ausgangswert, also das „<strong>Ganze</strong>" (= 100%). Manchmal kennst du nur den Teil und den Prozentsatz – dann musst du zurückrechnen. Beispiel: „Nach 20% Rabatt kostet etwas 80 €. Was war der Originalpreis?"</p>
-    </div>
-
-    <div class="formula-box">
-      <span class="formula">G = W × 100 ÷ p</span>
-      <span class="formula-label">Grundwert = Prozentwert × 100 ÷ Prozentsatz</span>
-    </div>
-
+    <div class="section-header"><div class="section-badge badge-orange">&#128992; Grundwert</div><h2>Grundwert berechnen</h2><p>Du kennst den Teil (W) und den Prozentsatz (p) &ndash; und willst das Ganze (G) herausfinden.</p></div>
+    <div class="card card-blue"><h3>&#128214; Was ist der Grundwert?</h3><p>Der <strong>Grundwert G</strong> ist das &bdquo;Ganze&ldquo; (= 100%). Manchmal kennst du nur den Teil und den Prozentsatz &ndash; dann musst du zurueckrechnen.</p></div>
+    <div class="formula-box"><span class="formula">G = W &times; 100 &divide; p</span><span class="formula-label">Grundwert = Prozentwert &times; 100 &divide; Prozentsatz</span></div>
     <div class="card card-green">
-      <h3>✅ Schritt für Schritt – Beispiel</h3>
-      <p><strong>Aufgabe:</strong> Nach 25% Rabatt kostet eine Jacke 60 €. Was hat sie vorher gekostet?</p>
+      <h3>&#9989; Schritt fuer Schritt &ndash; Beispiel</h3>
+      <p><strong>Aufgabe:</strong> Nach 25% Rabatt kostet eine Jacke 60 &euro;. Was hat sie vorher gekostet?</p>
       <div class="steps">
-        <div class="step step-green"><span class="step-num">1</span><div class="step-text"><strong>Was ist gesucht?</strong> Der Grundwert G (= Originalpreis).</div></div>
-        <div class="step step-green"><span class="step-num">2</span><div class="step-text"><strong>Was ist gegeben?</strong> Nach 25% Rabatt bezahlst du noch 75% des Preises. Also: W = 60 €, p = 75%.</div></div>
-        <div class="step step-green"><span class="step-num">3</span><div class="step-text"><strong>Formel:</strong><br><span class="step-math">G = W × 100 ÷ p</span></div></div>
-        <div class="step step-green"><span class="step-num">4</span><div class="step-text"><strong>Einsetzen:</strong><br><span class="step-math">G = 60 × 100 ÷ 75 = 80</span></div></div>
-        <div class="step step-green"><span class="step-num">5</span><div class="step-text"><strong>Antwort:</strong> Die Jacke hat vorher <strong>80 €</strong> gekostet.</div></div>
+        <div class="step step-green"><span class="step-num">1</span><div class="step-text"><strong>Gesucht:</strong> G (= Originalpreis).</div></div>
+        <div class="step step-green"><span class="step-num">2</span><div class="step-text"><strong>Gegeben:</strong> Du zahlst nach 25% Rabatt noch 75%. Also: W = 60 &euro;, p = 75%.</div></div>
+        <div class="step step-green"><span class="step-num">3</span><div class="step-text"><strong>Einsetzen:</strong> <span class="step-math">G = 60 &times; 100 &divide; 75 = 80</span></div></div>
+        <div class="step step-green"><span class="step-num">4</span><div class="step-text"><strong>Antwort:</strong> Die Jacke hat vorher <strong>80 &euro;</strong> gekostet.</div></div>
       </div>
     </div>
-
-    <div class="card card-yellow">
-      <h3>🤔 Typische Schülerfrage</h3>
-      <p><em>„Warum nehme ich 75% und nicht 25%?"</em></p>
-      <p style="margin-top:.5rem">Weil der Preis, den du zahlst, der <strong>neue Preis nach dem Rabatt</strong> ist. Wenn du 25% Rabatt bekommst, zahlst du nur noch 100% − 25% = <strong>75%</strong> des Originalpreises. Die 60 € entsprechen diesen 75%!</p>
-    </div>
-
-    <div class="merkhilfe">
-      <span class="mh-icon">💡</span>
-      <p><strong>Merkhilfe:</strong> „<strong>G</strong> wie <strong>G</strong>anzes – mal 100, dann durch Prozent!" Formel: <strong>G = W × 100 ÷ p</strong>. Achte immer darauf, welchen Prozentwert du verwendest – den des Teils, nicht des Rabatts!</p>
-    </div>
-
-    <div class="card card-red">
-      <h3>⚠️ Typischer Fehler</h3>
-      <p><strong>Falsch bei Rabattaufgaben:</strong> <span style="text-decoration:line-through;color:var(--red)">„60 € entsprechen 25%" → G = 60 × 100 ÷ 25 = 240 €</span><br>Das ist falsch! Die 60 € sind der <em>bezahlte</em> Preis (75%), nicht der Rabattbetrag.</p>
-      <p style="margin-top:.5rem"><strong>Richtig:</strong> <span style="color:var(--green)">60 € entsprechen 75% → G = 60 × 100 ÷ 75 = 80 €</span></p>
-    </div>
-
+    <div class="card card-yellow"><h3>&#129300; Typische Schuelerfrage</h3><p><em>&bdquo;Warum nehme ich 75% und nicht 25%?&ldquo;</em></p><p style="margin-top:.5rem">Weil der bezahlte Preis der <strong>neue Preis nach dem Rabatt</strong> ist. 25% Rabatt &rarr; du zahlst 100% &minus; 25% = <strong>75%</strong>. Die 60 &euro; entsprechen diesen 75%!</p></div>
+    <div class="merkhilfe"><span class="mh-icon">&#128161;</span><p><strong>Merkhilfe:</strong> &bdquo;<strong>G</strong> wie <strong>G</strong>anzes &ndash; mal 100, dann durch Prozent!&ldquo; Formel: <strong>G = W &times; 100 &divide; p</strong>.</p></div>
+    <div class="card card-red"><h3>&#9888;&#65039; Typischer Fehler bei Rabatten</h3><p><strong>Falsch:</strong> <span style="text-decoration:line-through;color:var(--red)">&bdquo;60 &euro; entsprechen 25%&ldquo; &rarr; G = 60 &times; 100 &divide; 25 = 240 &euro;</span></p><p style="margin-top:.5rem"><strong>Richtig:</strong> <span style="color:var(--green)">60 &euro; sind 75% &rarr; G = 60 &times; 100 &divide; 75 = 80 &euro;</span></p></div>
     <div class="card card-orange">
-      <h3>✏️ Übungsaufgaben – Grundwert</h3>
-
-      <div class="exercise-item">
-        <div class="exercise-num">1</div>
-        <div class="exercise-q">Tobias hat 30% seines Taschengelds gespart – das sind 12 €. Wie viel Taschengeld bekommt er insgesamt?</div>
-        <button class="btn-solution">💡 Lösung anzeigen</button>
-        <div class="solution-box">
-          <h4>✅ Lösung</h4>
-          <p>W = 12 €, p = 30%, G = ?<br>G = 12 × 100 ÷ 30 = <strong>40 €</strong><br>Tobias bekommt 40 € Taschengeld.</p>
-        </div>
-      </div>
-
-      <div class="exercise-item">
-        <div class="exercise-num">2</div>
-        <div class="exercise-q">In einer Umfrage waren 84 Schüler für die neue Schulregel – das entspricht 70% aller Befragten. Wie viele Schüler wurden befragt?</div>
-        <button class="btn-solution">💡 Lösung anzeigen</button>
-        <div class="solution-box">
-          <h4>✅ Lösung</h4>
-          <p>W = 84 Schüler, p = 70%, G = ?<br>G = 84 × 100 ÷ 70 = <strong>120 Schüler</strong><br>Es wurden insgesamt 120 Schüler befragt.</p>
-        </div>
-      </div>
-
-      <div class="exercise-item">
-        <div class="exercise-num">3</div>
-        <div class="exercise-q">🌟 Schwerer: Nach einem Preisnachlass von 15% kostet ein Drucker 119 €. Was hat er ursprünglich gekostet?</div>
-        <button class="btn-solution">💡 Lösung anzeigen</button>
-        <div class="solution-box">
-          <h4>✅ Lösung</h4>
-          <p>Bezahlt werden noch 85% → W = 119 €, p = 85%, G = ?<br>G = 119 × 100 ÷ 85 = <strong>140 €</strong><br>Der Drucker hat ursprünglich 140 € gekostet.</p>
-        </div>
-      </div>
+      <h3>&#9999;&#65039; Uebungsaufgaben &ndash; Grundwert</h3>
+      <div class="exercise-item"><div class="exercise-num">1</div><div class="exercise-q">Tobias hat 30% seines Taschengelds gespart &ndash; das sind 12 &euro;. Wie viel bekommt er?</div><button class="btn-solution">&#128161; Loesung anzeigen</button><div class="solution-box"><h4>&#9989; Loesung</h4><p>G = 12 &times; 100 &divide; 30 = <strong>40 &euro;</strong></p></div></div>
+      <div class="exercise-item"><div class="exercise-num">2</div><div class="exercise-q">84 Schueler stimmten fuer die neue Regel &ndash; das sind 70% aller Befragten. Wie viele wurden befragt?</div><button class="btn-solution">&#128161; Loesung anzeigen</button><div class="solution-box"><h4>&#9989; Loesung</h4><p>G = 84 &times; 100 &divide; 70 = <strong>120 Schueler</strong></p></div></div>
+      <div class="exercise-item"><div class="exercise-num">3</div><div class="exercise-q">&#11088; Nach 15% Preisnachlass kostet ein Drucker 119 &euro;. Was hat er urspruenglich gekostet?</div><button class="btn-solution">&#128161; Loesung anzeigen</button><div class="solution-box"><h4>&#9989; Loesung</h4><p>Bezahlt = 85% &rarr; G = 119 &times; 100 &divide; 85 = <strong>140 &euro;</strong></p></div></div>
     </div>
   </div>
 </section>
 
-<!-- ══════════════════════════════════════════════
-     SEKTION 6: ERHÖHUNG & SENKUNG
-     ══════════════════════════════════════════════ -->
+<!-- ERHOEHUNG & SENKUNG -->
 <section id="veraenderung" class="section">
   <div class="container">
-    <div class="section-header">
-      <div class="section-badge badge-green">📈 Veränderungen</div>
-      <h2>Erhöhung &amp; Senkung</h2>
-      <p>Preise steigen, Rabatte senken Kosten – lerne, wie du prozentuale Veränderungen berechnest.</p>
-    </div>
-
+    <div class="section-header"><div class="section-badge badge-green">&#128200; Veraenderungen</div><h2>Erhoehung &amp; Senkung</h2><p>Preise steigen, Rabatte senken Kosten &ndash; lerne, wie du prozentuale Veraenderungen berechnest.</p></div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem">
-      <div class="card card-green">
-        <h3>📈 Prozentuale Erhöhung</h3>
-        <p>Ein Wert wird um einen Prozentsatz <strong>größer</strong>.</p>
-        <div class="formula-box" style="padding:1rem;margin:1rem 0">
-          <span class="formula" style="font-size:1.2rem">Neu = G × (1 + p/100)</span>
-        </div>
-        <p><strong>Beispiel:</strong> Preis 200 € + 15% Erhöhung:<br>Neu = 200 × 1,15 = <strong>230 €</strong></p>
-      </div>
-      <div class="card card-red" style="border-left:4px solid var(--red)">
-        <h3 style="color:var(--red)">📉 Prozentuale Senkung</h3>
-        <p>Ein Wert wird um einen Prozentsatz <strong>kleiner</strong>.</p>
-        <div class="formula-box" style="padding:1rem;margin:1rem 0">
-          <span class="formula" style="font-size:1.2rem">Neu = G × (1 - p/100)</span>
-        </div>
-        <p><strong>Beispiel:</strong> Preis 200 € − 20% Rabatt:<br>Neu = 200 × 0,80 = <strong>160 €</strong></p>
-      </div>
+      <div class="card card-green"><h3>&#128200; Proz. Erhoehung</h3><p>Ein Wert wird groesser.</p><div class="formula-box" style="padding:1rem;margin:1rem 0"><span class="formula" style="font-size:1.2rem">Neu = G &times; (1 + p/100)</span></div><p><strong>Beispiel:</strong> 200 &euro; + 15%: Neu = 200 &times; 1,15 = <strong>230 &euro;</strong></p></div>
+      <div class="card card-red" style="border-left:4px solid var(--red)"><h3 style="color:var(--red)">&#128201; Proz. Senkung</h3><p>Ein Wert wird kleiner.</p><div class="formula-box" style="padding:1rem;margin:1rem 0"><span class="formula" style="font-size:1.2rem">Neu = G &times; (1 - p/100)</span></div><p><strong>Beispiel:</strong> 200 &euro; &minus; 20%: Neu = 200 &times; 0,80 = <strong>160 &euro;</strong></p></div>
     </div>
-
-    <div class="card card-green" style="margin-top:1.5rem">
-      <h3>✅ Schritt für Schritt – Erhöhung</h3>
-      <p><strong>Aufgabe:</strong> Ein Busticket kostet 1,50 €. Die Preise werden um 8% erhöht. Was kostet es danach?</p>
-      <div class="steps">
-        <div class="step step-green"><span class="step-num">1</span><div class="step-text">Grundwert G = 1,50 €, Prozentsatz p = 8%</div></div>
-        <div class="step step-green"><span class="step-num">2</span><div class="step-text">Erhöhungsbetrag: W = 1,50 × 8 ÷ 100 = <span class="step-math">0,12 €</span></div></div>
-        <div class="step step-green"><span class="step-num">3</span><div class="step-text">Neuer Preis: 1,50 + 0,12 = <strong>1,62 €</strong><br>Oder kurz: 1,50 × 1,08 = 1,62 €</div></div>
-      </div>
-    </div>
-
-    <div class="card card-blue" style="margin-top:1rem">
-      <h3>📖 Prozentuale Veränderung berechnen</h3>
-      <p>Wenn du wissen willst, um wie viel Prozent sich etwas verändert hat:</p>
-      <div class="formula-box" style="padding:1rem;margin:1rem 0">
-        <span class="formula" style="font-size:1.2rem">p = (Neu − Alt) ÷ Alt × 100</span>
-      </div>
-      <p><strong>Beispiel:</strong> Preis stieg von 80 € auf 96 €:<br>p = (96 − 80) ÷ 80 × 100 = 16 ÷ 80 × 100 = <strong>20%</strong> Erhöhung</p>
-    </div>
-
-    <div class="merkhilfe">
-      <span class="mh-icon">💡</span>
-      <p><strong>Trick mit Faktoren:</strong> +10% → mal 1,10 | −10% → mal 0,90 | +25% → mal 1,25 | −25% → mal 0,75. <strong>Erhöhung: Faktor über 1. Senkung: Faktor unter 1.</strong></p>
-    </div>
-
-    <div class="card card-red" style="border-left:4px solid var(--red)">
-      <h3>⚠️ Achtung – Die „Doppel-Prozent-Falle"!</h3>
-      <p>Ein Preis sinkt um 10%, dann steigt er um 10%. Ist er wieder gleich?</p>
-      <div class="steps" style="margin-top:.75rem">
-        <div class="step"><span class="step-num" style="background:var(--red)">!</span><div class="step-text">Beispiel: Start: 100 € → −10% = 90 € → +10% von 90 = 9 € → <strong>99 €</strong><br>Er ist <strong>nicht gleich</strong>, sondern 1% niedriger! Das ist Mathematik, kein Fehler.</div></div>
-      </div>
-    </div>
-
+    <div class="card card-blue" style="margin-top:1rem"><h3>&#128214; Proz. Veraenderung berechnen</h3><div class="formula-box" style="padding:1rem;margin:1rem 0"><span class="formula" style="font-size:1.2rem">p = (Neu &minus; Alt) &divide; Alt &times; 100</span></div><p><strong>Beispiel:</strong> Preis stieg von 80 &euro; auf 96 &euro;: p = 16 &divide; 80 &times; 100 = <strong>20%</strong></p></div>
+    <div class="merkhilfe"><span class="mh-icon">&#128161;</span><p><strong>Trick mit Faktoren:</strong> +10% &rarr; mal 1,10 | &minus;10% &rarr; mal 0,90 | +25% &rarr; mal 1,25 | &minus;25% &rarr; mal 0,75.</p></div>
+    <div class="card card-red" style="border-left:4px solid var(--red)"><h3>&#9888;&#65039; Die &bdquo;Doppel-Prozent-Falle&ldquo;!</h3><p>Preis sinkt 10%, dann steigt er 10%. Ist er wieder gleich?</p><div class="steps" style="margin-top:.75rem"><div class="step"><span class="step-num" style="background:var(--red)">!</span><div class="step-text">100 &euro; &rarr; &minus;10% = 90 &euro; &rarr; +10% von 90 = 9 &euro; &rarr; <strong>99 &euro;</strong>. Er ist <strong>nicht gleich</strong> &ndash; 1% weniger!</div></div></div></div>
     <div class="card card-orange">
-      <h3>✏️ Übungsaufgaben – Erhöhung &amp; Senkung</h3>
-
-      <div class="exercise-item">
-        <div class="exercise-num">1</div>
-        <div class="exercise-q">Ein Sportverein hatte 240 Mitglieder. Im Laufe des Jahres kamen 15% neue Mitglieder dazu. Wie viele Mitglieder hat der Verein jetzt?</div>
-        <button class="btn-solution">💡 Lösung anzeigen</button>
-        <div class="solution-box">
-          <h4>✅ Lösung</h4>
-          <p>Neuzugänge: 240 × 15 ÷ 100 = 36 Mitglieder<br>Neue Gesamtzahl: 240 + 36 = <strong>276 Mitglieder</strong><br>Kurzweg: 240 × 1,15 = 276</p>
-        </div>
-      </div>
-
-      <div class="exercise-item">
-        <div class="exercise-num">2</div>
-        <div class="exercise-q">Ein Fahrrad kostet 380 €. Im Schlussverkauf wird es um 35% günstiger. Was kostet es jetzt?</div>
-        <button class="btn-solution">💡 Lösung anzeigen</button>
-        <div class="solution-box">
-          <h4>✅ Lösung</h4>
-          <p>Rabatt: 380 × 35 ÷ 100 = 133 €<br>Neuer Preis: 380 − 133 = <strong>247 €</strong><br>Kurzweg: 380 × 0,65 = 247 €</p>
-        </div>
-      </div>
-
-      <div class="exercise-item">
-        <div class="exercise-num">3</div>
-        <div class="exercise-q">Das Gehalt einer Lehrerin stieg von 3.200 € auf 3.520 €. Um wie viel Prozent wurde das Gehalt erhöht?</div>
-        <button class="btn-solution">💡 Lösung anzeigen</button>
-        <div class="solution-box">
-          <h4>✅ Lösung</h4>
-          <p>p = (3520 − 3200) ÷ 3200 × 100 = 320 ÷ 3200 × 100 = <strong>10%</strong><br>Das Gehalt wurde um 10% erhöht.</p>
-        </div>
-      </div>
+      <h3>&#9999;&#65039; Uebungsaufgaben</h3>
+      <div class="exercise-item"><div class="exercise-num">1</div><div class="exercise-q">Ein Sportverein hatte 240 Mitglieder. Im Laufe des Jahres kamen 15% neue dazu. Wie viele sind es jetzt?</div><button class="btn-solution">&#128161; Loesung anzeigen</button><div class="solution-box"><h4>&#9989; Loesung</h4><p>240 &times; 1,15 = <strong>276 Mitglieder</strong></p></div></div>
+      <div class="exercise-item"><div class="exercise-num">2</div><div class="exercise-q">Ein Fahrrad kostet 380 &euro;. Im Schlussverkauf wird es um 35% guenstiger. Was kostet es jetzt?</div><button class="btn-solution">&#128161; Loesung anzeigen</button><div class="solution-box"><h4>&#9989; Loesung</h4><p>380 &times; 0,65 = <strong>247 &euro;</strong></p></div></div>
+      <div class="exercise-item"><div class="exercise-num">3</div><div class="exercise-q">Das Gehalt stieg von 3.200 &euro; auf 3.520 &euro;. Um wie viel Prozent?</div><button class="btn-solution">&#128161; Loesung anzeigen</button><div class="solution-box"><h4>&#9989; Loesung</h4><p>p = (3520 &minus; 3200) &divide; 3200 &times; 100 = <strong>10%</strong></p></div></div>
     </div>
   </div>
 </section>
 
-<!-- ══════════════════════════════════════════════
-     SEKTION 7: ÜBUNGEN
-     ══════════════════════════════════════════════ -->
+<!-- UEBUNGEN -->
 <section id="uebungen" class="section">
   <div class="container">
-    <div class="section-header">
-      <div class="section-badge badge-orange">✏️ Übungen</div>
-      <h2>Aufgaben nach Thema</h2>
-      <p>Wähle eine Kategorie und übe gezielt!</p>
-    </div>
-
+    <div class="section-header"><div class="section-badge badge-orange">&#9999;&#65039; Uebungen</div><h2>Aufgaben nach Thema</h2><p>Waehle eine Kategorie und uebe gezielt!</p></div>
     <div class="ex-categories">
-      <button class="ex-cat-btn active" data-target="ex-einstieg">🌟 Einstieg</button>
-      <button class="ex-cat-btn" data-target="ex-rabatt">🛍️ Rabatte &amp; Preise</button>
-      <button class="ex-cat-btn" data-target="ex-schule">🎓 Schule &amp; Noten</button>
-      <button class="ex-cat-btn" data-target="ex-sport">⚽ Sport &amp; Statistik</button>
-      <button class="ex-cat-btn" data-target="ex-alltag">🏠 Alltag &amp; Umwelt</button>
+      <button class="ex-cat-btn active" data-target="ex-einstieg">&#11088; Einstieg</button>
+      <button class="ex-cat-btn" data-target="ex-rabatt">&#128717;&#65039; Rabatte &amp; Preise</button>
+      <button class="ex-cat-btn" data-target="ex-schule">&#127891; Schule &amp; Noten</button>
+      <button class="ex-cat-btn" data-target="ex-sport">&#9917; Sport &amp; Statistik</button>
+      <button class="ex-cat-btn" data-target="ex-alltag">&#127968; Alltag &amp; Umwelt</button>
     </div>
-
-    <!-- Einstieg -->
     <div class="ex-group active" id="ex-einstieg">
-      <div class="exercise-item">
-        <div class="exercise-num">1</div>
-        <div class="exercise-q">Was sind 10% von 150?</div>
-        <button class="btn-solution">💡 Lösung anzeigen</button>
-        <div class="solution-box"><h4>✅ Lösung</h4><p>W = 150 × 10 ÷ 100 = <strong>15</strong></p></div>
-      </div>
-      <div class="exercise-item">
-        <div class="exercise-num">2</div>
-        <div class="exercise-q">Wie viel Prozent ist 45 von 180?</div>
-        <button class="btn-solution">💡 Lösung anzeigen</button>
-        <div class="solution-box"><h4>✅ Lösung</h4><p>p = 45 ÷ 180 × 100 = <strong>25%</strong></p></div>
-      </div>
-      <div class="exercise-item">
-        <div class="exercise-num">3</div>
-        <div class="exercise-q">12 sind 30% eines Wertes. Wie groß ist der Grundwert?</div>
-        <button class="btn-solution">💡 Lösung anzeigen</button>
-        <div class="solution-box"><h4>✅ Lösung</h4><p>G = 12 × 100 ÷ 30 = <strong>40</strong></p></div>
-      </div>
-      <div class="exercise-item">
-        <div class="exercise-num">4</div>
-        <div class="exercise-q">Was sind 0,5% von 800?</div>
-        <button class="btn-solution">💡 Lösung anzeigen</button>
-        <div class="solution-box"><h4>✅ Lösung</h4><p>W = 800 × 0,5 ÷ 100 = <strong>4</strong></p></div>
-      </div>
-      <div class="exercise-item">
-        <div class="exercise-num">5</div>
-        <div class="exercise-q">Fülle die Lücken: 25% von ___ = 50. Lösung: G = ___</div>
-        <button class="btn-solution">💡 Lösung anzeigen</button>
-        <div class="solution-box"><h4>✅ Lösung</h4><p>G = 50 × 100 ÷ 25 = <strong>200</strong><br>25% von 200 = 50 ✓</p></div>
-      </div>
+      <div class="exercise-item"><div class="exercise-num">1</div><div class="exercise-q">Was sind 10% von 150?</div><button class="btn-solution">&#128161; Loesung anzeigen</button><div class="solution-box"><h4>&#9989;</h4><p>W = 150 &times; 10 &divide; 100 = <strong>15</strong></p></div></div>
+      <div class="exercise-item"><div class="exercise-num">2</div><div class="exercise-q">Wie viel Prozent ist 45 von 180?</div><button class="btn-solution">&#128161; Loesung anzeigen</button><div class="solution-box"><h4>&#9989;</h4><p>p = 45 &divide; 180 &times; 100 = <strong>25%</strong></p></div></div>
+      <div class="exercise-item"><div class="exercise-num">3</div><div class="exercise-q">12 sind 30% eines Wertes. Wie gross ist der Grundwert?</div><button class="btn-solution">&#128161; Loesung anzeigen</button><div class="solution-box"><h4>&#9989;</h4><p>G = 12 &times; 100 &divide; 30 = <strong>40</strong></p></div></div>
+      <div class="exercise-item"><div class="exercise-num">4</div><div class="exercise-q">Was sind 0,5% von 800?</div><button class="btn-solution">&#128161; Loesung anzeigen</button><div class="solution-box"><h4>&#9989;</h4><p>W = 800 &times; 0,5 &divide; 100 = <strong>4</strong></p></div></div>
+      <div class="exercise-item"><div class="exercise-num">5</div><div class="exercise-q">25% von ___ = 50. Wie gross ist der fehlende Wert?</div><button class="btn-solution">&#128161; Loesung anzeigen</button><div class="solution-box"><h4>&#9989;</h4><p>G = 50 &times; 100 &divide; 25 = <strong>200</strong></p></div></div>
     </div>
-
-    <!-- Rabatte -->
     <div class="ex-group" id="ex-rabatt">
-      <div class="exercise-item">
-        <div class="exercise-num">1</div>
-        <div class="exercise-q">Ein Paar Schuhe kostet 120 €. Im Sale gibt es 30% Rabatt. Wie viel zahlst du?</div>
-        <button class="btn-solution">💡 Lösung anzeigen</button>
-        <div class="solution-box"><h4>✅ Lösung</h4><p>Rabatt: 120 × 30 ÷ 100 = 36 €<br>Neuer Preis: 120 − 36 = <strong>84 €</strong></p></div>
-      </div>
-      <div class="exercise-item">
-        <div class="exercise-num">2</div>
-        <div class="exercise-q">Ein Laptop kostet nach 20% Rabatt 640 €. Was hat er ursprünglich gekostet?</div>
-        <button class="btn-solution">💡 Lösung anzeigen</button>
-        <div class="solution-box"><h4>✅ Lösung</h4><p>Bezahlt = 80% → G = 640 × 100 ÷ 80 = <strong>800 €</strong></p></div>
-      </div>
-      <div class="exercise-item">
-        <div class="exercise-num">3</div>
-        <div class="exercise-q">Ein Buch kostet 24 € statt 30 €. Um wie viel Prozent wurde es reduziert?</div>
-        <button class="btn-solution">💡 Lösung anzeigen</button>
-        <div class="solution-box"><h4>✅ Lösung</h4><p>Ersparnis: 30 − 24 = 6 €<br>p = 6 ÷ 30 × 100 = <strong>20%</strong> Rabatt</p></div>
-      </div>
-      <div class="exercise-item">
-        <div class="exercise-num">4</div>
-        <div class="exercise-q">🌟 Ein Kleidungsstück kostet 89,99 €. Es gibt erst 10% und dann nochmal 5% Rabatt (auf den reduzierten Preis). Was kostet es am Ende?</div>
-        <button class="btn-solution">💡 Lösung anzeigen</button>
-        <div class="solution-box"><h4>✅ Lösung</h4><p>Schritt 1: 89,99 × 0,90 = 80,991 ≈ 80,99 €<br>Schritt 2: 80,99 × 0,95 ≈ <strong>76,94 €</strong><br>Gesamter Rabatt: 89,99 − 76,94 = ca. 13,05 € (nicht 13,5 € für 15%!)</p></div>
-      </div>
+      <div class="exercise-item"><div class="exercise-num">1</div><div class="exercise-q">Ein Paar Schuhe kostet 120 &euro;. Im Sale gibt es 30% Rabatt. Wie viel zahlst du?</div><button class="btn-solution">&#128161; Loesung anzeigen</button><div class="solution-box"><h4>&#9989;</h4><p>120 &times; 0,70 = <strong>84 &euro;</strong></p></div></div>
+      <div class="exercise-item"><div class="exercise-num">2</div><div class="exercise-q">Ein Laptop kostet nach 20% Rabatt 640 &euro;. Was hat er urspruenglich gekostet?</div><button class="btn-solution">&#128161; Loesung anzeigen</button><div class="solution-box"><h4>&#9989;</h4><p>640 &times; 100 &divide; 80 = <strong>800 &euro;</strong></p></div></div>
+      <div class="exercise-item"><div class="exercise-num">3</div><div class="exercise-q">Ein Buch kostet 24 &euro; statt 30 &euro;. Um wie viel Prozent wurde es reduziert?</div><button class="btn-solution">&#128161; Loesung anzeigen</button><div class="solution-box"><h4>&#9989;</h4><p>p = 6 &divide; 30 &times; 100 = <strong>20%</strong></p></div></div>
+      <div class="exercise-item"><div class="exercise-num">4</div><div class="exercise-q">&#11088; Ein Artikel kostet 89,99 &euro;. Erst 10%, dann 5% auf den reduzierten Preis. Endpreis?</div><button class="btn-solution">&#128161; Loesung anzeigen</button><div class="solution-box"><h4>&#9989;</h4><p>89,99 &times; 0,90 &times; 0,95 &asymp; <strong>76,94 &euro;</strong></p></div></div>
     </div>
-
-    <!-- Schule -->
     <div class="ex-group" id="ex-schule">
-      <div class="exercise-item">
-        <div class="exercise-num">1</div>
-        <div class="exercise-q">Bei einer Klassenarbeit mit 50 Aufgaben hat Jan 38 richtig. Wie viel Prozent hat er richtig gelöst?</div>
-        <button class="btn-solution">💡 Lösung anzeigen</button>
-        <div class="solution-box"><h4>✅ Lösung</h4><p>p = 38 ÷ 50 × 100 = <strong>76%</strong></p></div>
-      </div>
-      <div class="exercise-item">
-        <div class="exercise-num">2</div>
-        <div class="exercise-q">Für eine 3 braucht man mindestens 50% der Punkte. Die Arbeit hat 60 Punkte. Wie viele Punkte sind das mindestens?</div>
-        <button class="btn-solution">💡 Lösung anzeigen</button>
-        <div class="solution-box"><h4>✅ Lösung</h4><p>W = 60 × 50 ÷ 100 = <strong>30 Punkte</strong></p></div>
-      </div>
-      <div class="exercise-item">
-        <div class="exercise-num">3</div>
-        <div class="exercise-q">In Klasse 8a sind 52% der 25 Schüler Mädchen. Wie viele Mädchen sind das?</div>
-        <button class="btn-solution">💡 Lösung anzeigen</button>
-        <div class="solution-box"><h4>✅ Lösung</h4><p>W = 25 × 52 ÷ 100 = 13 Mädchen<br>(Ergebnis auf ganze Zahlen runden – <strong>13 Mädchen</strong>)</p></div>
-      </div>
-      <div class="exercise-item">
-        <div class="exercise-num">4</div>
-        <div class="exercise-q">Von 600 Schülern einer Gesamtschule fahren 45% mit dem Bus, 30% mit dem Fahrrad und der Rest zu Fuß. Wie viele Schüler gehen zu Fuß?</div>
-        <button class="btn-solution">💡 Lösung anzeigen</button>
-        <div class="solution-box"><h4>✅ Lösung</h4><p>Bus: 600 × 45 ÷ 100 = 270<br>Fahrrad: 600 × 30 ÷ 100 = 180<br>Rest: 100 − 45 − 30 = 25% → 600 × 25 ÷ 100 = <strong>150 Schüler</strong></p></div>
-      </div>
+      <div class="exercise-item"><div class="exercise-num">1</div><div class="exercise-q">Bei einer Klassenarbeit mit 50 Aufgaben hat Jan 38 richtig. Wie viel Prozent?</div><button class="btn-solution">&#128161; Loesung anzeigen</button><div class="solution-box"><h4>&#9989;</h4><p>p = 38 &divide; 50 &times; 100 = <strong>76%</strong></p></div></div>
+      <div class="exercise-item"><div class="exercise-num">2</div><div class="exercise-q">Fuer eine 3 braucht man 50% von 60 Punkten. Wie viele Punkte sind das?</div><button class="btn-solution">&#128161; Loesung anzeigen</button><div class="solution-box"><h4>&#9989;</h4><p>W = 60 &times; 50 &divide; 100 = <strong>30 Punkte</strong></p></div></div>
+      <div class="exercise-item"><div class="exercise-num">3</div><div class="exercise-q">Von 600 Schuelern fahren 45% mit dem Bus, 30% mit dem Fahrrad. Wie viele gehen zu Fuss?</div><button class="btn-solution">&#128161; Loesung anzeigen</button><div class="solution-box"><h4>&#9989;</h4><p>Rest = 25% &rarr; 600 &times; 25 &divide; 100 = <strong>150 Schueler</strong></p></div></div>
     </div>
-
-    <!-- Sport -->
     <div class="ex-group" id="ex-sport">
-      <div class="exercise-item">
-        <div class="exercise-num">1</div>
-        <div class="exercise-q">Ein Basketballspieler hat in der Saison 85 von 120 Freiwürfen getroffen. Wie hoch ist seine Trefferquote in Prozent?</div>
-        <button class="btn-solution">💡 Lösung anzeigen</button>
-        <div class="solution-box"><h4>✅ Lösung</h4><p>p = 85 ÷ 120 × 100 ≈ <strong>70,8%</strong></p></div>
-      </div>
-      <div class="exercise-item">
-        <div class="exercise-num">2</div>
-        <div class="exercise-q">Ein Fußballteam gewann 60% seiner 30 Spiele. Wie viele Spiele hat es gewonnen?</div>
-        <button class="btn-solution">💡 Lösung anzeigen</button>
-        <div class="solution-box"><h4>✅ Lösung</h4><p>W = 30 × 60 ÷ 100 = <strong>18 Spiele</strong></p></div>
-      </div>
-      <div class="exercise-item">
-        <div class="exercise-num">3</div>
-        <div class="exercise-q">🌟 Ein Läufer verbesserte seine Zeit von 12 Minuten auf 10 Minuten 30 Sekunden. Um wie viel Prozent hat er sich verbessert?</div>
-        <button class="btn-solution">💡 Lösung anzeigen</button>
-        <div class="solution-box"><h4>✅ Lösung</h4><p>12 min = 720 sec, 10:30 = 630 sec<br>Verbesserung: 720 − 630 = 90 sec<br>p = 90 ÷ 720 × 100 ≈ <strong>12,5%</strong> besser</p></div>
-      </div>
+      <div class="exercise-item"><div class="exercise-num">1</div><div class="exercise-q">Ein Basketballspieler trifft 85 von 120 Freiwerfen. Trefferquote in %?</div><button class="btn-solution">&#128161; Loesung anzeigen</button><div class="solution-box"><h4>&#9989;</h4><p>p = 85 &divide; 120 &times; 100 &asymp; <strong>70,8%</strong></p></div></div>
+      <div class="exercise-item"><div class="exercise-num">2</div><div class="exercise-q">Ein Fussballteam gewann 60% seiner 30 Spiele. Wie viele hat es gewonnen?</div><button class="btn-solution">&#128161; Loesung anzeigen</button><div class="solution-box"><h4>&#9989;</h4><p>W = 30 &times; 60 &divide; 100 = <strong>18 Spiele</strong></p></div></div>
+      <div class="exercise-item"><div class="exercise-num">3</div><div class="exercise-q">&#11088; Ein Laeufer verbesserte sich von 12 min auf 10 min 30 sec. Um wie viel Prozent?</div><button class="btn-solution">&#128161; Loesung anzeigen</button><div class="solution-box"><h4>&#9989;</h4><p>720 s &rarr; 630 s: p = 90 &divide; 720 &times; 100 &asymp; <strong>12,5%</strong> besser</p></div></div>
     </div>
-
-    <!-- Alltag -->
     <div class="ex-group" id="ex-alltag">
-      <div class="exercise-item">
-        <div class="exercise-num">1</div>
-        <div class="exercise-q">Ein Stromanbieter erhöht seine Preise um 12%. Bisher zahlte Familie Müller 180 € pro Monat. Was zahlt sie jetzt?</div>
-        <button class="btn-solution">💡 Lösung anzeigen</button>
-        <div class="solution-box"><h4>✅ Lösung</h4><p>Erhöhung: 180 × 12 ÷ 100 = 21,60 €<br>Neuer Preis: 180 + 21,60 = <strong>201,60 € / Monat</strong></p></div>
-      </div>
-      <div class="exercise-item">
-        <div class="exercise-num">2</div>
-        <div class="exercise-q">Ein Restaurant bietet eine Pizza für 9,50 € an. Laut Kassiererin werden 19% Mehrwertsteuer aufgeschlagen. Wie hoch ist der Brutto-Preis?</div>
-        <button class="btn-solution">💡 Lösung anzeigen</button>
-        <div class="solution-box"><h4>✅ Lösung</h4><p>MwSt.: 9,50 × 19 ÷ 100 = 1,805 ≈ 1,81 €<br>Bruttopreis: 9,50 + 1,81 = <strong>11,31 €</strong><br>Oder: 9,50 × 1,19 = 11,305 ≈ 11,31 €</p></div>
-      </div>
-      <div class="exercise-item">
-        <div class="exercise-num">3</div>
-        <div class="exercise-q">In einer Stadt leben 48.000 Menschen. In 5 Jahren soll die Bevölkerung um 7,5% wachsen. Wie viele Menschen werden dann dort leben?</div>
-        <button class="btn-solution">💡 Lösung anzeigen</button>
-        <div class="solution-box"><h4>✅ Lösung</h4><p>Wachstum: 48.000 × 7,5 ÷ 100 = 3.600<br>Neue Bevölkerung: 48.000 + 3.600 = <strong>51.600 Menschen</strong></p></div>
-      </div>
+      <div class="exercise-item"><div class="exercise-num">1</div><div class="exercise-q">Strom steigt um 12%. Bisher: 180 &euro;/Monat. Was zahlt Familie Mueller jetzt?</div><button class="btn-solution">&#128161; Loesung anzeigen</button><div class="solution-box"><h4>&#9989;</h4><p>180 &times; 1,12 = <strong>201,60 &euro;</strong></p></div></div>
+      <div class="exercise-item"><div class="exercise-num">2</div><div class="exercise-q">Eine Pizza kostet netto 9,50 &euro;. Mit 19% MwSt &ndash; wie viel brutto?</div><button class="btn-solution">&#128161; Loesung anzeigen</button><div class="solution-box"><h4>&#9989;</h4><p>9,50 &times; 1,19 &asymp; <strong>11,31 &euro;</strong></p></div></div>
+      <div class="exercise-item"><div class="exercise-num">3</div><div class="exercise-q">In einer Stadt leben 48.000 Menschen. Bevoelkerung waechst um 7,5%. Wie viele dann?</div><button class="btn-solution">&#128161; Loesung anzeigen</button><div class="solution-box"><h4>&#9989;</h4><p>48.000 &times; 1,075 = <strong>51.600 Menschen</strong></p></div></div>
     </div>
   </div>
 </section>
 
-<!-- ══════════════════════════════════════════════
-     SEKTION 8: QUIZ
-     ══════════════════════════════════════════════ -->
+<!-- QUIZ -->
 <section id="quiz">
   <div class="container">
     <div class="section-header">
-      <div class="section-badge badge-purple">🟣 Quiz</div>
-      <h2>Teste dein Wissen!</h2>
-      <p>Wähle deinen Schwierigkeitsgrad und beantworte die Fragen. Du bekommst sofort Feedback!</p>
+      <div class="section-badge badge-purple" style="background:rgba(167,139,250,.15);color:#a78bfa">&#128995; Quiz</div>
+      <h2 style="color:#fff">Teste dein Wissen!</h2>
+      <p style="color:#94a3b8">Waehle deinen Schwierigkeitsgrad und beantworte die Fragen. Du bekommst sofort Feedback!</p>
     </div>
-
     <div class="quiz-level-tabs">
-      <button class="tab-btn active" data-level="leicht">🟢 Leicht (Kl. 5–6)</button>
-      <button class="tab-btn" data-level="mittel">🔵 Mittel (Kl. 7–8)</button>
-      <button class="tab-btn" data-level="schwer">🟣 Anspruchsvoll (Kl. 9–10)</button>
+      <button class="tab-btn active" data-level="leicht">&#128994; Leicht (Kl. 5&ndash;6)</button>
+      <button class="tab-btn" data-level="mittel">&#128309; Mittel (Kl. 7&ndash;8)</button>
+      <button class="tab-btn" data-level="schwer">&#128995; Anspruchsvoll (Kl. 9&ndash;10)</button>
     </div>
-
     <div class="quiz-container" id="quizContainer">
-      <!-- Wird per JavaScript befüllt -->
-      <p style="color:#64748b;text-align:center">Quiz wird geladen…</p>
+      <p style="color:#64748b;text-align:center">Quiz wird geladen&hellip;</p>
     </div>
   </div>
 </section>
 
-<!-- ══════════════════════════════════════════════
-     SEKTION 9: RECHNER
-     ══════════════════════════════════════════════ -->
+<!-- RECHNER -->
 <section id="rechner">
   <div class="container">
     <div class="section-header">
-      <div class="section-badge badge-blue" style="background:rgba(96,165,250,.15);color:#60a5fa">🖩 Rechner</div>
-      <h2>Interaktive Rechner</h2>
-      <p>Gib deine Werte ein und klick auf „Berechnen" – der Rechenweg wird dir direkt erklärt!</p>
+      <div class="section-badge badge-blue" style="background:rgba(96,165,250,.15);color:#60a5fa">&#128425; Rechner</div>
+      <h2 style="color:#f1f5f9">Interaktive Rechner</h2>
+      <p style="color:#94a3b8">Gib deine Werte ein und klick auf &bdquo;Berechnen&ldquo; &ndash; der Rechenweg wird erklaert!</p>
     </div>
-
     <div class="calc-tabs">
       <button class="calc-tab active" data-panel="calc-pw">Prozentwert</button>
       <button class="calc-tab" data-panel="calc-ps">Prozentsatz</button>
       <button class="calc-tab" data-panel="calc-gw">Grundwert</button>
       <button class="calc-tab" data-panel="calc-rabatt">Rabatt</button>
       <button class="calc-tab" data-panel="calc-mwst">Mehrwertsteuer</button>
-      <button class="calc-tab" data-panel="calc-vera">Veränderung</button>
+      <button class="calc-tab" data-panel="calc-vera">Veraenderung</button>
     </div>
-
-    <!-- Prozentwert -->
     <div class="calc-panel active" id="calc-pw">
       <div class="calc-card">
-        <h3>🔵 Prozentwert berechnen</h3>
-        <p class="calc-desc">Du kennst Grundwert und Prozentsatz – berechne den Prozentwert.</p>
-        <div class="calc-formula-hint">W = G × p ÷ 100</div>
-        <div class="calc-input-group">
-          <label>Grundwert (G)</label>
-          <input type="number" id="pw-G" placeholder="z.B. 200" step="any">
-        </div>
-        <div class="calc-input-group">
-          <label>Prozentsatz (p) in %</label>
-          <input type="number" id="pw-p" placeholder="z.B. 25" step="any">
-        </div>
-        <button class="calc-btn" onclick="calcProzentwert()">📊 Prozentwert berechnen</button>
+        <h3>&#128309; Prozentwert berechnen</h3>
+        <p class="calc-desc">Du kennst Grundwert und Prozentsatz &ndash; berechne den Prozentwert.</p>
+        <div class="calc-formula-hint">W = G &times; p &divide; 100</div>
+        <div class="calc-input-group"><label>Grundwert (G)</label><input type="number" id="pw-G" placeholder="z.B. 200" step="any"></div>
+        <div class="calc-input-group"><label>Prozentsatz (p) in %</label><input type="number" id="pw-p" placeholder="z.B. 25" step="any"></div>
+        <button class="calc-btn" onclick="calcProzentwert()">&#128202; Prozentwert berechnen</button>
         <div class="calc-result" id="pw-result"></div>
       </div>
     </div>
-
-    <!-- Prozentsatz -->
     <div class="calc-panel" id="calc-ps">
       <div class="calc-card">
-        <h3>🟢 Prozentsatz berechnen</h3>
-        <p class="calc-desc">Du kennst Grundwert und Prozentwert – berechne den Prozentsatz.</p>
-        <div class="calc-formula-hint">p = W ÷ G × 100</div>
-        <div class="calc-input-group">
-          <label>Grundwert (G)</label>
-          <input type="number" id="ps-G" placeholder="z.B. 400" step="any">
-        </div>
-        <div class="calc-input-group">
-          <label>Prozentwert (W)</label>
-          <input type="number" id="ps-W" placeholder="z.B. 60" step="any">
-        </div>
-        <button class="calc-btn" onclick="calcProzentsatz()">📊 Prozentsatz berechnen</button>
+        <h3>&#128994; Prozentsatz berechnen</h3>
+        <p class="calc-desc">Du kennst Grundwert und Prozentwert &ndash; berechne den Prozentsatz.</p>
+        <div class="calc-formula-hint">p = W &divide; G &times; 100</div>
+        <div class="calc-input-group"><label>Grundwert (G)</label><input type="number" id="ps-G" placeholder="z.B. 400" step="any"></div>
+        <div class="calc-input-group"><label>Prozentwert (W)</label><input type="number" id="ps-W" placeholder="z.B. 60" step="any"></div>
+        <button class="calc-btn" onclick="calcProzentsatz()">&#128202; Prozentsatz berechnen</button>
         <div class="calc-result" id="ps-result"></div>
       </div>
     </div>
-
-    <!-- Grundwert -->
     <div class="calc-panel" id="calc-gw">
       <div class="calc-card">
-        <h3>🟠 Grundwert berechnen</h3>
-        <p class="calc-desc">Du kennst Prozentwert und Prozentsatz – berechne den Grundwert.</p>
-        <div class="calc-formula-hint">G = W × 100 ÷ p</div>
-        <div class="calc-input-group">
-          <label>Prozentwert (W)</label>
-          <input type="number" id="gw-W" placeholder="z.B. 48" step="any">
-        </div>
-        <div class="calc-input-group">
-          <label>Prozentsatz (p) in %</label>
-          <input type="number" id="gw-p" placeholder="z.B. 60" step="any">
-        </div>
-        <button class="calc-btn" onclick="calcGrundwert()">📊 Grundwert berechnen</button>
+        <h3>&#128992; Grundwert berechnen</h3>
+        <p class="calc-desc">Du kennst Prozentwert und Prozentsatz &ndash; berechne den Grundwert.</p>
+        <div class="calc-formula-hint">G = W &times; 100 &divide; p</div>
+        <div class="calc-input-group"><label>Prozentwert (W)</label><input type="number" id="gw-W" placeholder="z.B. 48" step="any"></div>
+        <div class="calc-input-group"><label>Prozentsatz (p) in %</label><input type="number" id="gw-p" placeholder="z.B. 60" step="any"></div>
+        <button class="calc-btn" onclick="calcGrundwert()">&#128202; Grundwert berechnen</button>
         <div class="calc-result" id="gw-result"></div>
       </div>
     </div>
-
-    <!-- Rabatt -->
     <div class="calc-panel" id="calc-rabatt">
       <div class="calc-card">
-        <h3>🏷️ Rabatt-Rechner</h3>
+        <h3>&#127991;&#65039; Rabatt-Rechner</h3>
         <p class="calc-desc">Berechne Ersparnis und neuen Preis nach einem Rabatt.</p>
-        <div class="calc-formula-hint">Ersparnis = Preis × Rabatt ÷ 100</div>
-        <div class="calc-input-group">
-          <label>Originalpreis (€)</label>
-          <input type="number" id="r-preis" placeholder="z.B. 89.99" step="any">
-        </div>
-        <div class="calc-input-group">
-          <label>Rabatt in %</label>
-          <input type="number" id="r-rabatt" placeholder="z.B. 30" step="any">
-        </div>
-        <button class="calc-btn" onclick="calcRabatt()">💰 Rabatt berechnen</button>
+        <div class="calc-formula-hint">Ersparnis = Preis &times; Rabatt &divide; 100</div>
+        <div class="calc-input-group"><label>Originalpreis (&euro;)</label><input type="number" id="r-preis" placeholder="z.B. 89.99" step="any"></div>
+        <div class="calc-input-group"><label>Rabatt in %</label><input type="number" id="r-rabatt" placeholder="z.B. 30" step="any"></div>
+        <button class="calc-btn" onclick="calcRabatt()">&#128176; Rabatt berechnen</button>
         <div class="calc-result" id="r-result"></div>
       </div>
     </div>
-
-    <!-- Mehrwertsteuer -->
     <div class="calc-panel" id="calc-mwst">
       <div class="calc-card">
-        <h3>🧾 Mehrwertsteuer-Rechner</h3>
-        <p class="calc-desc">Berechne Netto/Brutto-Beträge mit MwSt.</p>
-        <div class="calc-formula-hint">Brutto = Netto × (1 + MwSt/100)</div>
-        <div class="calc-input-group">
-          <label>Betrag (€)</label>
-          <input type="number" id="mwst-betrag" placeholder="z.B. 100" step="any">
-        </div>
-        <div class="calc-input-group">
-          <label>Modus</label>
-          <select id="mwst-modus">
-            <option value="netto">Nettobetrag (ohne MwSt.) → Brutto berechnen</option>
-            <option value="brutto">Bruttobetrag (inkl. MwSt.) → Netto berechnen</option>
-          </select>
-        </div>
-        <div class="calc-input-group">
-          <label>MwSt.-Satz (%)</label>
-          <select id="mwst-satz">
-            <option value="19">19% (Regelsteuersatz)</option>
-            <option value="7">7% (ermäßigter Satz)</option>
-            <option value="0">0% (steuerbefreit)</option>
-          </select>
-        </div>
-        <button class="calc-btn" onclick="calcMwSt()">🧾 MwSt. berechnen</button>
+        <h3>&#129534; Mehrwertsteuer-Rechner</h3>
+        <p class="calc-desc">Berechne Netto/Brutto-Betraege mit MwSt.</p>
+        <div class="calc-formula-hint">Brutto = Netto &times; (1 + MwSt/100)</div>
+        <div class="calc-input-group"><label>Betrag (&euro;)</label><input type="number" id="mwst-betrag" placeholder="z.B. 100" step="any"></div>
+        <div class="calc-input-group"><label>Modus</label><select id="mwst-modus"><option value="netto">Nettobetrag &rarr; Brutto berechnen</option><option value="brutto">Bruttobetrag &rarr; Netto berechnen</option></select></div>
+        <div class="calc-input-group"><label>MwSt.-Satz (%)</label><select id="mwst-satz"><option value="19">19% (Regelsteuersatz)</option><option value="7">7% (ermaessigter Satz)</option><option value="0">0% (steuerbefreit)</option></select></div>
+        <button class="calc-btn" onclick="calcMwSt()">&#129534; MwSt. berechnen</button>
         <div class="calc-result" id="mwst-result"></div>
       </div>
     </div>
-
-    <!-- Prozentuale Veränderung -->
     <div class="calc-panel" id="calc-vera">
       <div class="calc-card">
-        <h3>📈 Prozentuale Veränderung</h3>
-        <p class="calc-desc">Berechne, um wie viel Prozent sich ein Wert verändert hat.</p>
-        <div class="calc-formula-hint">p = (Neu − Alt) ÷ Alt × 100</div>
-        <div class="calc-input-group">
-          <label>Alter Wert</label>
-          <input type="number" id="v-alt" placeholder="z.B. 80" step="any">
-        </div>
-        <div class="calc-input-group">
-          <label>Neuer Wert</label>
-          <input type="number" id="v-neu" placeholder="z.B. 100" step="any">
-        </div>
-        <button class="calc-btn" onclick="calcVeraenderung()">📊 Veränderung berechnen</button>
+        <h3>&#128200; Proz. Veraenderung</h3>
+        <p class="calc-desc">Berechne, um wie viel Prozent sich ein Wert veraendert hat.</p>
+        <div class="calc-formula-hint">p = (Neu &minus; Alt) &divide; Alt &times; 100</div>
+        <div class="calc-input-group"><label>Alter Wert</label><input type="number" id="v-alt" placeholder="z.B. 80" step="any"></div>
+        <div class="calc-input-group"><label>Neuer Wert</label><input type="number" id="v-neu" placeholder="z.B. 100" step="any"></div>
+        <button class="calc-btn" onclick="calcVeraenderung()">&#128202; Veraenderung berechnen</button>
         <div class="calc-result" id="v-result"></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ══════════════════════════════════════════════
-     SEKTION 10: TIPPS
-     ══════════════════════════════════════════════ -->
+<!-- GEMISCHTE AUFGABEN (NEU) -->
+<section id="gemischt" class="section">
+  <div class="container-wide">
+    <div class="section-header">
+      <div class="section-badge badge-purple">&#128221; Gemischte Aufgaben</div>
+      <h2>50 Aufgaben &ndash; Selbst eintippen &amp; pruefen!</h2>
+      <p>Hier kannst du deine Antworten direkt eintippen. Klick auf &bdquo;Pruefen&ldquo;, um sofort zu sehen, ob du richtig liegst. Viel Erfolg!</p>
+    </div>
+
+    <!-- Score Board -->
+    <div class="score-summary">
+      <div class="score-item correct-count"><span class="score-num" id="gemRichtig">0</span><span class="score-label">&#10004; Richtig</span></div>
+      <div class="score-item wrong-count"><span class="score-num" id="gemFalsch">0</span><span class="score-label">&#10008; Falsch</span></div>
+      <div class="score-item open-count"><span class="score-num" id="gemOffen">50</span><span class="score-label">&#8230; Noch offen</span></div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="gemischt-actions">
+      <button class="btn-check-all" onclick="allesPruefen()">&#10004;&#65039; Alle pruefen</button>
+      <button class="btn-new-gen"   onclick="neueAufgaben()">&#128260; Neue Aufgaben generieren</button>
+      <a href="#start" class="btn-back-learn">&#8593; Zurueck zum Lernen</a>
+    </div>
+
+    <!-- Task Grid -->
+    <div class="gem-grid" id="gemGrid">
+      <!-- Wird per JavaScript befuellt -->
+    </div>
+
+    <!-- Final Result -->
+    <div class="final-result-box" id="finalResult" style="display:none">
+      <div class="fe" id="finalEmoji">&#127942;</div>
+      <div class="result-pct" id="finalPct">0%</div>
+      <h3 id="finalTitle">Ergebnis</h3>
+      <div class="final-stats">
+        <div class="final-stat fs-good"><div class="fs-num" id="frRichtig">0</div><div class="fs-lbl">Richtig</div></div>
+        <div class="final-stat fs-bad"><div class="fs-num" id="frFalsch">0</div><div class="fs-lbl">Falsch</div></div>
+        <div class="final-stat fs-tot"><div class="fs-num">50</div><div class="fs-lbl">Gesamt</div></div>
+      </div>
+      <p id="finalMsg"></p>
+      <button class="btn-new-gen" style="margin-top:1.5rem" onclick="neueAufgaben()">&#128260; Neue Aufgaben generieren</button>
+    </div>
+  </div>
+</section>
+
+<!-- TIPPS -->
 <section id="tipps" class="section">
   <div class="container">
     <div class="section-header">
-      <div class="section-badge badge-yellow">💡 Tipps &amp; Tricks</div>
-      <h2>Clever rechnen – Tipps &amp; häufige Fehler</h2>
+      <div class="section-badge badge-yellow">&#128161; Tipps &amp; Tricks</div>
+      <h2>Clever rechnen &ndash; Tipps &amp; haeufige Fehler</h2>
       <p>Diese Tricks helfen dir, schneller und sicherer zu werden!</p>
     </div>
-
     <div class="tips-grid">
-      <div class="tip-card">
-        <div class="tip-icon">⚡</div>
-        <h4>10% – Der Turbo-Trick!</h4>
-        <p>10% berechnen? Einfach durch 10 teilen! Von 340 sind 10% = 34. Und 5% = die Hälfte davon = 17. Damit kannst du viele Prozentsätze im Kopf ausrechnen.</p>
-      </div>
-      <div class="tip-card">
-        <div class="tip-icon">🔄</div>
-        <h4>Kommutativgesetz nutzen</h4>
-        <p>5% von 80 ist dasselbe wie 80% von 5. Manchmal ist eine Richtung einfacher! 80% von 5 = 4. (Stimmt: 5 × 80 ÷ 100 = 4 ✓)</p>
-      </div>
-      <div class="tip-card">
-        <div class="tip-icon">🗓️</div>
-        <h4>Anker-Prozentsätze merken</h4>
-        <p>50% = Hälfte | 25% = Viertel | 10% = Zehntel | 1% = Hundertstel | 200% = Doppelt. Diese Anker helfen dir bei vielen Aufgaben!</p>
-      </div>
-      <div class="tip-card">
-        <div class="tip-icon">✍️</div>
-        <h4>Immer Einheiten schreiben!</h4>
-        <p>Schreib immer „€", „%", „Schüler" etc. hinter deine Zahlen. So siehst du sofort, ob dein Ergebnis Sinn macht – und dein Lehrer weiß, was du meinst.</p>
-      </div>
-      <div class="tip-card">
-        <div class="tip-icon">🎯</div>
-        <h4>Probe machen!</h4>
-        <p>Nach der Berechnung: Probe rechnen! Wenn G = 200 und p = 25%, dann sollte W = 50 sein. Stimmt? 50 ÷ 200 × 100 = 25 ✓ Super!</p>
-      </div>
-      <div class="tip-card">
-        <div class="tip-icon">📐</div>
-        <h4>Formeldreieck nutzen</h4>
-        <p>Male das Formeldreieck (W, G, p) auf. Zudecken, was du suchst – der Rest zeigt dir die Formel! W oben, G×p unten.</p>
-      </div>
+      <div class="tip-card"><div class="tip-icon">&#9889;</div><h4>10% &ndash; Der Turbo-Trick!</h4><p>10% berechnen? Einfach durch 10 teilen! Von 340 sind 10% = 34. Und 5% = die Haelfte davon = 17.</p></div>
+      <div class="tip-card"><div class="tip-icon">&#128260;</div><h4>Kommutativgesetz nutzen</h4><p>5% von 80 ist dasselbe wie 80% von 5. Manchmal ist eine Richtung einfacher! 80% von 5 = 4.</p></div>
+      <div class="tip-card"><div class="tip-icon">&#128197;</div><h4>Anker-Prozentsaetze merken</h4><p>50% = Haelfte | 25% = Viertel | 10% = Zehntel | 1% = Hundertstel | 200% = Doppelt.</p></div>
+      <div class="tip-card"><div class="tip-icon">&#9999;&#65039;</div><h4>Immer Einheiten schreiben!</h4><p>Schreib immer &bdquo;&euro;&ldquo;, &bdquo;%&ldquo;, &bdquo;Schueler&ldquo; etc. Dein Lehrer weiss dann, was du meinst.</p></div>
+      <div class="tip-card"><div class="tip-icon">&#127919;</div><h4>Probe machen!</h4><p>Nach der Berechnung: Probe rechnen! G=200, p=25% &rarr; W=50. Stimmt? 50&divide;200&times;100=25 &#10003;</p></div>
+      <div class="tip-card"><div class="tip-icon">&#128208;</div><h4>Formeldreieck nutzen</h4><p>Male das Formeldreieck (W, G, p) auf. Zudecken, was du suchst &ndash; der Rest zeigt die Formel!</p></div>
     </div>
-
-    <h3 style="font-family:var(--font-head);font-size:1.5rem;margin:3rem 0 1.5rem;color:var(--red)">⚠️ Häufige Fehler – und wie du sie vermeidest</h3>
-
-    <div class="fehler-box">
-      <h4>❌ Fehler 1: Grundwert und Prozentwert verwechseln</h4>
-      <p class="wrong-way">p = G ÷ W × 100 → Falsch!</p>
-      <p class="right-way">p = W ÷ G × 100 → Richtig! (Teil ÷ Ganzes × 100)</p>
-      <p style="margin-top:.5rem;color:var(--text-muted)">Merkhilfe: Prozentsatz = „Wie groß ist der Teil im Vergleich zum Ganzen?" → Teil (W) ist der Zähler!</p>
-    </div>
-
-    <div class="fehler-box">
-      <h4>❌ Fehler 2: Bei Rabatten den falschen Prozentwert nehmen</h4>
-      <p class="wrong-way">„Nach 20% Rabatt kostet es 80 €" → G = 80 × 100 ÷ 20 = 400 € → Falsch!</p>
-      <p class="right-way">„80 € sind 80% des Originalpreises" → G = 80 × 100 ÷ 80 = 100 € → Richtig!</p>
-      <p style="margin-top:.5rem;color:var(--text-muted)">Der bezahlte Preis entspricht (100 − Rabatt)%, nicht dem Rabatt selbst!</p>
-    </div>
-
-    <div class="fehler-box">
-      <h4>❌ Fehler 3: Prozentsätze einfach addieren</h4>
-      <p class="wrong-way">„+10% dann −10% = 0% Veränderung" → Falsch!</p>
-      <p class="right-way">100 × 1,10 × 0,90 = 99 → −1% insgesamt → Richtig!</p>
-      <p style="margin-top:.5rem;color:var(--text-muted)">Prozentuale Veränderungen multiplizieren sich – sie addieren sich nicht!</p>
-    </div>
-
-    <div class="fehler-box">
-      <h4>❌ Fehler 4: Vergessen, das Ergebnis auf Sinnhaftigkeit zu prüfen</h4>
-      <p class="wrong-way">„5% Rabatt auf 80 € = 400 €" → Das ist mehr als der Ausgangspreis!</p>
-      <p class="right-way">Probe: 5% von 80 = 4 €. Ein Rabatt muss kleiner als der Preis sein! → Richtig: 76 €</p>
-      <p style="margin-top:.5rem;color:var(--text-muted)">Prüfe immer: Ist das Ergebnis realistisch? Ist ein Rabatt kleiner als der Preis?</p>
-    </div>
-
+    <h3 style="font-family:var(--font-head);font-size:1.5rem;margin:3rem 0 1.5rem;color:var(--red)">&#9888;&#65039; Haeufige Fehler &ndash; und wie du sie vermeidest</h3>
+    <div class="fehler-box"><h4>&#10060; Fehler 1: Grundwert und Prozentwert verwechseln</h4><p class="wrong-way">p = G &divide; W &times; 100 &rarr; Falsch!</p><p class="right-way">p = W &divide; G &times; 100 &rarr; Richtig! (Teil &divide; Ganzes &times; 100)</p></div>
+    <div class="fehler-box"><h4>&#10060; Fehler 2: Bei Rabatten den falschen Prozentwert nehmen</h4><p class="wrong-way">&bdquo;Nach 20% Rabatt kostet es 80 &euro;&ldquo; &rarr; G = 80&times;100&divide;20 = 400 &euro; &rarr; Falsch!</p><p class="right-way">80 &euro; sind 80% &rarr; G = 80&times;100&divide;80 = 100 &euro; &rarr; Richtig!</p></div>
+    <div class="fehler-box"><h4>&#10060; Fehler 3: Prozentsaetze einfach addieren</h4><p class="wrong-way">+10% dann &minus;10% = 0% Veraenderung &rarr; Falsch!</p><p class="right-way">100 &times; 1,10 &times; 0,90 = 99 &rarr; &minus;1% insgesamt &rarr; Richtig!</p></div>
     <div class="card card-green" style="margin-top:2rem">
-      <h3>🌟 Deine Prozent-Formelübersicht</h3>
+      <h3>&#11088; Deine Formelübersicht</h3>
       <table class="styled-table">
         <thead><tr><th>Gesucht</th><th>Formel</th><th>Beispiel</th></tr></thead>
         <tbody>
-          <tr><td><strong>Prozentwert W</strong></td><td>W = G × p ÷ 100</td><td>200 × 15 ÷ 100 = 30</td></tr>
-          <tr><td><strong>Prozentsatz p</strong></td><td>p = W ÷ G × 100</td><td>30 ÷ 200 × 100 = 15%</td></tr>
-          <tr><td><strong>Grundwert G</strong></td><td>G = W × 100 ÷ p</td><td>30 × 100 ÷ 15 = 200</td></tr>
-          <tr><td><strong>Neue Größe (Erhöhung)</strong></td><td>Neu = G × (1 + p/100)</td><td>200 × 1,15 = 230</td></tr>
-          <tr><td><strong>Neue Größe (Senkung)</strong></td><td>Neu = G × (1 − p/100)</td><td>200 × 0,85 = 170</td></tr>
-          <tr><td><strong>Prozentuale Änderung</strong></td><td>p = (Neu−Alt) ÷ Alt × 100</td><td>(230−200) ÷ 200 × 100 = 15%</td></tr>
+          <tr><td><strong>Prozentwert W</strong></td><td>W = G &times; p &divide; 100</td><td>200 &times; 15 &divide; 100 = 30</td></tr>
+          <tr><td><strong>Prozentsatz p</strong></td><td>p = W &divide; G &times; 100</td><td>30 &divide; 200 &times; 100 = 15%</td></tr>
+          <tr><td><strong>Grundwert G</strong></td><td>G = W &times; 100 &divide; p</td><td>30 &times; 100 &divide; 15 = 200</td></tr>
+          <tr><td><strong>Erhoehung</strong></td><td>Neu = G &times; (1 + p/100)</td><td>200 &times; 1,15 = 230</td></tr>
+          <tr><td><strong>Senkung</strong></td><td>Neu = G &times; (1 &minus; p/100)</td><td>200 &times; 0,85 = 170</td></tr>
+          <tr><td><strong>Proz. Aenderung</strong></td><td>p = (Neu&minus;Alt) &divide; Alt &times; 100</td><td>30&divide;200&times;100 = 15%</td></tr>
         </tbody>
       </table>
     </div>
   </div>
 </section>
 
-<!-- Footer -->
 <footer>
   <div class="container">
-    <p style="font-size:1.5rem;margin-bottom:.5rem">📊</p>
-    <p><strong>ProzenTOP</strong> – Prozentrechnen für Klasse 5–10</p>
-    <p style="margin-top:.5rem">Erstellt mit ❤️ für neugierige Schülerinnen und Schüler · Alle Rechner funktionieren direkt im Browser</p>
-    <p style="margin-top:1rem;font-size:.8rem">🔵 Blau = Erklärungen &nbsp;|&nbsp; 🟢 Grün = Beispiele &nbsp;|&nbsp; 🟠 Orange = Übungen &nbsp;|&nbsp; 🟣 Violett = Quiz &nbsp;|&nbsp; 🔴 Rot = Fehler</p>
+    <p style="font-size:1.5rem;margin-bottom:.5rem">&#128202;</p>
+    <p><strong>ProzenTOP</strong> &ndash; Prozentrechnen fuer Klasse 5&ndash;10</p>
+    <p style="margin-top:.5rem">Erstellt mit &#10084;&#65039; fuer neugierige Schuelerinnen und Schueler &middot; Alle Rechner und Aufgaben laufen direkt im Browser</p>
+    <p style="margin-top:1rem;font-size:.8rem">&#128309; Blau = Erklaerungen &nbsp;|&nbsp; &#128994; Gruen = Beispiele &nbsp;|&nbsp; &#128992; Orange = Uebungen &nbsp;|&nbsp; &#128995; Violett = Quiz &amp; Aufgaben &nbsp;|&nbsp; &#128308; Rot = Fehler</p>
   </div>
 </footer>
 
-<script src="script.js"></script>
+<script>
+/* ======================================================
+   ProzenTOP – Vollstaendiges JavaScript
+   Enthaelt: Nav, Scroll, Quiz, Rechner, Gemischte Aufgaben
+   ====================================================== */
+
+// --- Scroll Progress & Back to Top -----------------
+window.addEventListener('scroll', () => {
+  const progress = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+  const bar = document.getElementById('progressBar');
+  if (bar) bar.style.width = progress + '%';
+  const btn = document.getElementById('backToTop');
+  if (btn) btn.classList.toggle('visible', window.scrollY > 400);
+});
+document.getElementById('backToTop')?.addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
+
+// --- Hamburger -----------------------------------------
+const hamburger = document.getElementById('hamburger');
+const navLinks  = document.getElementById('navLinks');
+hamburger?.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+});
+navLinks?.querySelectorAll('.nav-link').forEach(l => l.addEventListener('click', () => navLinks.classList.remove('open')));
+
+// --- Active Nav on Scroll ------------------------------
+const sections    = document.querySelectorAll('section[id]');
+const navLinksAll = document.querySelectorAll('.nav-link');
+new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinksAll.forEach(l => l.classList.remove('active'));
+      document.querySelector(`.nav-link[href="#${e.target.id}"]`)?.classList.add('active');
+    }
+  });
+}, {rootMargin:'-40% 0px -50% 0px'}).observe && sections.forEach(s =>
+  new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinksAll.forEach(l => l.classList.remove('active'));
+        document.querySelector(`.nav-link[href="#${e.target.id}"]`)?.classList.add('active');
+      }
+    });
+  }, {rootMargin:'-40% 0px -50% 0px'}).observe(s)
+);
+
+// --- Scroll Fade-in ------------------------------------
+new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, {threshold:0.08}).observe && document.querySelectorAll('.section').forEach(s =>
+  new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) x.target.classList.add('visible'); }), {threshold:0.08}).observe(s)
+);
+
+// --- Solution Toggle ------------------------------------
+document.querySelectorAll('.btn-solution').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const box = btn.nextElementSibling;
+    const open = box.classList.toggle('open');
+    btn.textContent = open ? String.fromCodePoint(0x1F648)+' Loesung verbergen' : String.fromCodePoint(0x1F4A1)+' Loesung anzeigen';
+  });
+});
+
+// --- Exercise Category Tabs ----------------------------
+document.querySelectorAll('.ex-cat-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.ex-cat-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.ex-group').forEach(g => g.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.target)?.classList.add('active');
+  });
+});
+
+// --- Calculator Tabs ------------------------------------
+document.querySelectorAll('.calc-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.calc-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.calc-panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.panel)?.classList.add('active');
+  });
+});
+
+// --- Helper ---------------------------------------------
+function fmt(n) {
+  if (isNaN(n) || !isFinite(n)) return '???';
+  return parseFloat(n.toFixed(4)).toLocaleString('de-DE');
+}
+
+// --- Calculators ----------------------------------------
+function calcProzentwert() {
+  const G = parseFloat(document.getElementById('pw-G').value);
+  const p = parseFloat(document.getElementById('pw-p').value);
+  const res = document.getElementById('pw-result');
+  if (isNaN(G)||isNaN(p)){alert('Bitte beide Felder ausfuellen!');return;}
+  const W = G*p/100;
+  res.classList.add('show');
+  res.innerHTML = `<div class="result-label">Prozentwert (W)</div><div class="result-value">${fmt(W)}</div><div class="result-steps"><strong style="color:#4ade80">Rechenweg:</strong><br>Formel: <span>W = G &times; p &divide; 100</span><br>Einsetzen: <span>${fmt(G)} &times; ${fmt(p)} &divide; 100</span><br>Ergebnis: <span>W = ${fmt(W)}</span></div>`;
+}
+function calcProzentsatz() {
+  const G = parseFloat(document.getElementById('ps-G').value);
+  const W = parseFloat(document.getElementById('ps-W').value);
+  const res = document.getElementById('ps-result');
+  if (isNaN(G)||isNaN(W)){alert('Bitte beide Felder ausfuellen!');return;}
+  if (G===0){alert('Grundwert darf nicht 0 sein!');return;}
+  const p = (W/G)*100;
+  res.classList.add('show');
+  res.innerHTML = `<div class="result-label">Prozentsatz (p)</div><div class="result-value">${fmt(p)} %</div><div class="result-steps"><strong style="color:#4ade80">Rechenweg:</strong><br>Formel: <span>p = W &divide; G &times; 100</span><br>Einsetzen: <span>${fmt(W)} &divide; ${fmt(G)} &times; 100</span><br>Ergebnis: <span>p = ${fmt(p)} %</span></div>`;
+}
+function calcGrundwert() {
+  const W = parseFloat(document.getElementById('gw-W').value);
+  const p = parseFloat(document.getElementById('gw-p').value);
+  const res = document.getElementById('gw-result');
+  if (isNaN(W)||isNaN(p)){alert('Bitte beide Felder ausfuellen!');return;}
+  if (p===0){alert('Prozentsatz darf nicht 0 sein!');return;}
+  const G = (W*100)/p;
+  res.classList.add('show');
+  res.innerHTML = `<div class="result-label">Grundwert (G)</div><div class="result-value">${fmt(G)}</div><div class="result-steps"><strong style="color:#4ade80">Rechenweg:</strong><br>Formel: <span>G = W &times; 100 &divide; p</span><br>Einsetzen: <span>${fmt(W)} &times; 100 &divide; ${fmt(p)}</span><br>Ergebnis: <span>G = ${fmt(G)}</span></div>`;
+}
+function calcRabatt() {
+  const preis=parseFloat(document.getElementById('r-preis').value);
+  const rabatt=parseFloat(document.getElementById('r-rabatt').value);
+  const res=document.getElementById('r-result');
+  if (isNaN(preis)||isNaN(rabatt)){alert('Bitte beide Felder ausfuellen!');return;}
+  const ersparnis=preis*rabatt/100; const np=preis-ersparnis;
+  res.classList.add('show');
+  res.innerHTML = `<div class="result-label">Neuer Preis</div><div class="result-value">${fmt(np)} &euro;</div><div class="result-steps"><strong style="color:#4ade80">Rechenweg:</strong><br>Ersparnis: <span>${fmt(preis)} &times; ${fmt(rabatt)} &divide; 100 = ${fmt(ersparnis)} &euro;</span><br>Neuer Preis: <span>${fmt(preis)} &minus; ${fmt(ersparnis)} = ${fmt(np)} &euro;</span></div>`;
+}
+function calcMwSt() {
+  const betrag=parseFloat(document.getElementById('mwst-betrag').value);
+  const satz=parseFloat(document.getElementById('mwst-satz').value);
+  const modus=document.getElementById('mwst-modus').value;
+  const res=document.getElementById('mwst-result');
+  if (isNaN(betrag)){alert('Bitte Betrag ausfuellen!');return;}
+  if (modus==='netto'){
+    const mwst=betrag*satz/100; const brutto=betrag+mwst;
+    res.classList.add('show');
+    res.innerHTML=`<div class="result-label">Bruttobetrag</div><div class="result-value">${fmt(brutto)} &euro;</div><div class="result-steps"><strong style="color:#4ade80">Rechenweg:</strong><br>MwSt (${satz}%): <span>${fmt(betrag)} &times; ${satz} &divide; 100 = ${fmt(mwst)} &euro;</span><br>Brutto: <span>${fmt(betrag)} + ${fmt(mwst)} = ${fmt(brutto)} &euro;</span></div>`;
+  } else {
+    const netto=betrag/(1+satz/100); const mwst=betrag-netto;
+    res.classList.add('show');
+    res.innerHTML=`<div class="result-label">Nettobetrag</div><div class="result-value">${fmt(netto)} &euro;</div><div class="result-steps"><strong style="color:#4ade80">Rechenweg:</strong><br>Faktor: <span>1 + ${satz}/100 = ${fmt(1+satz/100)}</span><br>Netto: <span>${fmt(betrag)} &divide; ${fmt(1+satz/100)} = ${fmt(netto)} &euro;</span><br>Enthaltene MwSt.: <span>${fmt(mwst)} &euro;</span></div>`;
+  }
+}
+function calcVeraenderung() {
+  const alt=parseFloat(document.getElementById('v-alt').value);
+  const neu=parseFloat(document.getElementById('v-neu').value);
+  const res=document.getElementById('v-result');
+  if (isNaN(alt)||isNaN(neu)){alert('Bitte beide Felder ausfuellen!');return;}
+  if (alt===0){alert('Alter Wert darf nicht 0 sein!');return;}
+  const diff=neu-alt; const p=(diff/alt)*100;
+  const emo=p>0?''+String.fromCodePoint(0x1F4C8):p<0?''+String.fromCodePoint(0x1F4C9):''+String.fromCodePoint(0x27A1)+String.fromCodePoint(0xFE0F);
+  const r=p>0?'Erhoehung':p<0?'Senkung':'Keine Veraenderung';
+  res.classList.add('show');
+  res.innerHTML=`<div class="result-label">${emo} Prozentuale ${r}</div><div class="result-value" style="color:${p>0?'#f87171':p<0?'#4ade80':'#94a3b8'}">${p>0?'+':''}${fmt(p)} %</div><div class="result-steps"><strong style="color:#4ade80">Rechenweg:</strong><br>Differenz: <span>${fmt(neu)} &minus; ${fmt(alt)} = ${fmt(diff)}</span><br>p = Differenz &divide; Alt &times; 100 = <span>${fmt(diff)} &divide; ${fmt(alt)} &times; 100 = ${fmt(p)} %</span></div>`;
+}
+
+// =====================================================
+//  QUIZ SYSTEM
+// =====================================================
+const quizData = {
+  leicht:{title:'Leicht',questions:[
+    {q:'Was sind 50% von 200 Euro?',opts:['50 Euro','100 Euro','150 Euro','25 Euro'],correct:1,exp:'50% bedeutet die Haelfte. Die Haelfte von 200 ist 100. Rechnung: 200 x 50 / 100 = 100.'},
+    {q:'Wie viel Prozent ist 30 von 100?',opts:['3 %','10 %','30 %','300 %'],correct:2,exp:'Wenn der Grundwert 100 ist, entspricht die Zahl direkt dem Prozentsatz! 30 von 100 = 30 %.'},
+    {q:'Was sind 10% von 80?',opts:['8','10','18','80'],correct:0,exp:'10% sind immer 1/10 (ein Zehntel). 80 / 10 = 8. Oder: 80 x 10 / 100 = 8.'},
+    {q:'Ein T-Shirt kostet 20 Euro und wird um 10% reduziert. Wie viel spart man?',opts:['1 Euro','2 Euro','5 Euro','10 Euro'],correct:1,exp:'10% von 20 Euro = 20 x 10 / 100 = 2 Euro.'},
+    {q:'Was sind 100% von 450?',opts:['4,5','45','450','4500'],correct:2,exp:'100% eines Wertes ist immer der Wert selbst!'},
+    {q:'Von 100 Schuelern sind 45 Maedchen. Wie viel Prozent?',opts:['4,5 %','45 %','55 %','100 %'],correct:1,exp:'Grundwert = 100, also ist Prozentzahl = Anzahl: 45 von 100 = 45 %.'}
+  ]},
+  mittel:{title:'Mittel',questions:[
+    {q:'Ein Pullover kostet 40 Euro. Er wird um 25% reduziert. Wie viel Euro spart man?',opts:['5 Euro','10 Euro','15 Euro','25 Euro'],correct:1,exp:'25% von 40 Euro = 40 x 25 / 100 = 10 Euro. Du sparst 10 Euro!'},
+    {q:'Was sind 15% von 60?',opts:['6','9','12','15'],correct:1,exp:'15% von 60 = 60 x 15 / 100 = 9. Tipp: 10% = 6, 5% = 3, also 6+3 = 9.'},
+    {q:'Von 400 Schuelern fahren 240 mit dem Fahrrad. Wie viel Prozent?',opts:['40 %','50 %','60 %','70 %'],correct:2,exp:'p = 240 / 400 x 100 = 60 %.'},
+    {q:'Nach 20% Rabatt kostet ein Artikel 80 Euro. Was war der Originalpreis?',opts:['90 Euro','96 Euro','100 Euro','104 Euro'],correct:2,exp:'Nach 20% Rabatt sind noch 80% uebrig. G = 80 / 80 x 100 = 100 Euro.'},
+    {q:'Ein Preis steigt von 80 Euro auf 100 Euro. Um wie viel Prozent?',opts:['15 %','20 %','25 %','30 %'],correct:2,exp:'p = (100-80) / 80 x 100 = 20/80 x 100 = 25 %.'},
+    {q:'Was sind 35% von 200?',opts:['35','60','70','75'],correct:2,exp:'35% von 200 = 200 x 35 / 100 = 70.'}
+  ]},
+  schwer:{title:'Anspruchsvoll',questions:[
+    {q:'Ein Produkt kostet 119 Euro inkl. 19% MwSt. Wie hoch ist der Nettopreis?',opts:['95,20 Euro','99 Euro','100 Euro','102,50 Euro'],correct:2,exp:'Brutto = Netto x 1,19. Also: Netto = 119 / 1,19 = 100 Euro.'},
+    {q:'Ein Preis sinkt um 20%, dann steigt er um 20%. Was passiert?',opts:['Er ist gleich','Er ist 4% hoeher','Er ist 4% niedriger','Er ist 2% niedriger'],correct:2,exp:'100 x 0,80 x 1,20 = 96. Das sind 4% weniger als der Ausgangswert!'},
+    {q:'75% der Klasse haben die Pruefung bestanden. Das waren 18 Schueler. Wie gross ist die Klasse?',opts:['20','22','24','27'],correct:2,exp:'G = 18 x 100 / 75 = 24 Schueler.'},
+    {q:'Kapital von 2000 Euro bei 5% Zinsen p.a. Wie viel Zinsen in einem Jahr?',opts:['50 Euro','100 Euro','200 Euro','500 Euro'],correct:1,exp:'Zinsen = 2000 x 5 / 100 = 100 Euro.'},
+    {q:'Eine Jacke kostet nach 15% Rabatt 85 Euro. Was war der Originalpreis?',opts:['97,75 Euro','100 Euro','102,50 Euro','115 Euro'],correct:1,exp:'Nach 15% Rabatt sind noch 85% uebrig. G = 85 / 85 x 100 = 100 Euro.'},
+    {q:'Lena hat 120 Euro. Sie gibt 30% aus, dann bekommt sie 20% des Rests dazu. Wie viel hat sie jetzt?',opts:['96 Euro','100,80 Euro','101,60 Euro','102 Euro'],correct:1,exp:'120 - 30% = 84 Euro. 84 + 20% von 84 = 84 + 16,80 = 100,80 Euro.'}
+  ]}
+};
+
+let quizState = {level:'leicht',current:0,score:0,answered:false};
+
+function initQuiz(level){
+  quizState = {level,current:0,score:0,answered:false};
+  renderQuestion();
+}
+function renderQuestion(){
+  const container = document.getElementById('quizContainer');
+  if(!container) return;
+  const qs = quizData[quizState.level].questions;
+  if(quizState.current >= qs.length){renderResult();return;}
+  const q = qs[quizState.current];
+  const pct = (quizState.current/qs.length)*100;
+  container.innerHTML = `
+    <div class="quiz-progress">
+      <div class="quiz-progress-bar"><div class="quiz-progress-fill" style="width:${pct}%"></div></div>
+      <span class="quiz-counter">Frage ${quizState.current+1}/${qs.length}</span>
+      <span class="quiz-score-display">&#11088; ${quizState.score}</span>
+    </div>
+    <div class="quiz-question">${q.q}</div>
+    <div class="quiz-options">
+      ${q.opts.map((o,i)=>`<button class="quiz-option" onclick="checkAnswer(${i})"><span class="option-icon">${['&#9312;','&#9313;','&#9314;','&#9315;'][i]}</span> ${o}</button>`).join('')}
+    </div>
+    <div class="quiz-explanation" id="quizExp"><p><strong>&#128161; Erklaerung:</strong> ${q.exp}</p></div>
+    <button class="quiz-next-btn" id="quizNextBtn" onclick="nextQuestion()">${quizState.current+1<qs.length?'Naechste Frage &rarr;':'&#127937; Ergebnis anzeigen'}</button>`;
+}
+function checkAnswer(idx){
+  if(quizState.answered) return;
+  quizState.answered = true;
+  const q = quizData[quizState.level].questions[quizState.current];
+  document.querySelectorAll('.quiz-option').forEach((opt,i)=>{
+    opt.disabled=true;
+    if(i===q.correct) opt.classList.add('correct');
+    else if(i===idx) opt.classList.add('wrong');
+  });
+  if(idx===q.correct) quizState.score++;
+  document.getElementById('quizExp')?.classList.add('show');
+  document.getElementById('quizNextBtn')?.classList.add('show');
+}
+function nextQuestion(){quizState.current++;quizState.answered=false;renderQuestion();}
+function renderResult(){
+  const container=document.getElementById('quizContainer');
+  const total=quizData[quizState.level].questions.length;
+  const score=quizState.score;
+  const pct=Math.round((score/total)*100);
+  let emoji,msg;
+  if(pct>=90){emoji='&#127942;';msg='Ausgezeichnet! Du bist ein Prozent-Profi!';}
+  else if(pct>=70){emoji='&#127881;';msg='Sehr gut! Du hast das Thema gut im Griff.';}
+  else if(pct>=50){emoji='&#128077;';msg='Gut gemacht! Mit Uebung wird es noch besser.';}
+  else{emoji='&#128170;';msg='Nicht aufgeben! Schau dir die Erklaerungen nochmal an.';}
+  container.innerHTML=`<div class="quiz-result show"><div class="result-emoji">${emoji}</div><div class="score-big">${score}/${total}</div><h3>${pct}% richtig</h3><p>${msg}</p><button class="quiz-restart-btn" onclick="initQuiz('${quizState.level}')">&#128260; Nochmal versuchen</button></div>`;
+}
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.tab-btn').forEach(t=>t.classList.remove('active'));
+    btn.classList.add('active');
+    initQuiz(btn.dataset.level);
+  });
+});
+
+// =====================================================
+//  GEMISCHTE AUFGABEN – 50 Aufgaben System
+// =====================================================
+let gemAufgaben = [];
+
+// Aufgaben-Pools nach Typ
+const aufgabenPool = {
+  pw: [ // Prozentwert berechnen: W = G * p / 100
+    ()=>{const G=rnd([50,80,100,120,150,200,240,300,400,500]),p=rnd([5,10,15,20,25,30,40,50]);const W=G*p/100;return{q:`Was sind ${p}% von ${G}?`,a:W,unit:'',typ:'pw',erkl:`Formel: W = G × p ÷ 100 = ${G} × ${p} ÷ 100 = ${fmt(W)}`};},
+    ()=>{const G=rnd([40,60,80,120,200,250,300]);const p=rnd([10,20,25,30,40,50]);const W=G*p/100;return{q:`Ein Produkt kostet ${G} €. Es wird um ${p}% reduziert. Wie viel Euro Rabatt bekommst du?`,a:W,unit:'€',typ:'pw',erkl:`Formel: W = ${G} × ${p} ÷ 100 = ${fmt(W)} €`};},
+    ()=>{const G=rnd([20,25,30,40,50]);const p=rnd([10,20,40,50]);const W=G*p/100;return{q:`In einer Klasse mit ${G} Schuelern haben ${p}% ein Haustier. Wie viele Schueler?`,a:W,unit:'',typ:'pw',erkl:`W = ${G} × ${p} ÷ 100 = ${fmt(W)} Schueler`};},
+    ()=>{const G=rnd([200,400,500,600,800,1000]);const p=rnd([5,10,15,20,25]);const W=G*p/100;return{q:`Ein Verein hat ${G} Mitglieder. ${p}% davon sind Jugendliche. Wie viele?`,a:W,unit:'',typ:'pw',erkl:`W = ${G} × ${p} ÷ 100 = ${fmt(W)}`};},
+    ()=>{const G=rnd([100,200,300,400,500]);const p=rnd([1,2,5,7,10]);const W=G*p/100;return{q:`Ein Handy-Akku hat ${G}% geladen und wird um ${p}% entladen. Wie viel Prozent wird verbraucht?`,a:W,unit:'%',typ:'pw',erkl:`W = ${G} × ${p} ÷ 100 = ${fmt(W)} %`};},
+    ()=>{const total=rnd([20,24,25,30,40,50]);const p=rnd([60,70,75,80,90]);const W=Math.round(total*p/100);return{q:`Bei einem Test mit ${total} Aufgaben schafft Mia ${p}%. Wie viele Aufgaben loest sie richtig?`,a:W,unit:'',typ:'pw',erkl:`W = ${total} × ${p} ÷ 100 = ${fmt(W)} Aufgaben`};},
+    ()=>{const preis=rnd([50,80,100,150,200,250]);const p=15;const W=preis*p/100;return{q:`Ein Restaurant berechnet ${p}% Trinkgeld auf ${preis} €. Wie viel Trinkgeld?`,a:W,unit:'€',typ:'pw',erkl:`W = ${preis} × ${p} ÷ 100 = ${fmt(W)} €`};}
+  ],
+  ps: [ // Prozentsatz berechnen: p = W / G * 100
+    ()=>{const G=rnd([100,200,300,400,500,600,800,1000]),W=rnd2(G);const p=W/G*100;return{q:`${W} von ${G} Schuelern fahren mit dem Rad. Wie viel Prozent?`,a:p,unit:'%',typ:'ps',erkl:`Formel: p = W ÷ G × 100 = ${W} ÷ ${G} × 100 = ${fmt(p)} %`};},
+    ()=>{const G=rnd([100,200,400,500]);const W=rnd2(G);const p=W/G*100;return{q:`Ein Sportverein hat ${G} Mitglieder, davon sind ${W} weiblich. Wie viel Prozent?`,a:p,unit:'%',typ:'ps',erkl:`p = ${W} ÷ ${G} × 100 = ${fmt(p)} %`};},
+    ()=>{const G=rnd([20,25,30,40,50]);const W=rnd2(G);const p=W/G*100;return{q:`Bei einer Klassenarbeit mit ${G} Punkten hat Ben ${W} Punkte. Wie viel Prozent?`,a:p,unit:'%',typ:'ps',erkl:`p = ${W} ÷ ${G} × 100 = ${fmt(p)} %`};},
+    ()=>{const G=rnd([200,400,600]);const W=rnd2(G);const p=W/G*100;return{q:`Bei einer Umfrage mit ${G} Teilnehmern antworteten ${W} mit Ja. Wie viel Prozent?`,a:p,unit:'%',typ:'ps',erkl:`p = ${W} ÷ ${G} × 100 = ${fmt(p)} %`};},
+    ()=>{const gesamt=rnd([20,25,30,40]);const richtig=rnd2(gesamt);const p=richtig/gesamt*100;return{q:`Ein Basketballspieler trifft ${richtig} von ${gesamt} Wuerfen. Trefferquote in %?`,a:p,unit:'%',typ:'ps',erkl:`p = ${richtig} ÷ ${gesamt} × 100 = ${fmt(p)} %`};}
+  ],
+  gw: [ // Grundwert berechnen: G = W * 100 / p
+    ()=>{const p=rnd([10,20,25,40,50]);const W=rnd([10,15,20,30,40,50,60]);const G=W*100/p;return{q:`${W} sind ${p}% eines unbekannten Wertes. Wie gross ist der Wert?`,a:G,unit:'',typ:'gw',erkl:`Formel: G = W × 100 ÷ p = ${W} × 100 ÷ ${p} = ${fmt(G)}`};},
+    ()=>{const p=rnd([20,25,30,40,50]);const W=rnd([12,15,18,20,24,30]);const G=W*100/p;return{q:`Tobias hat ${p}% seines Taschengelds gespart – das sind ${W} €. Wie viel bekommt er?`,a:G,unit:'€',typ:'gw',erkl:`G = ${W} × 100 ÷ ${p} = ${fmt(G)} €`};},
+    ()=>{const rab=rnd([10,15,20,25]);const rest=100-rab;const W=rnd([40,48,60,68,72,80,85,90]);const G=W*100/rest;return{q:`Nach ${rab}% Rabatt kostet ein Artikel ${W} €. Was hat er urspruenglich gekostet?`,a:G,unit:'€',typ:'gw',erkl:`Du bezahlst noch ${rest}%. G = ${W} × 100 ÷ ${rest} = ${fmt(G)} €`};},
+    ()=>{const p=rnd([60,70,75,80]);const W=rnd([60,72,80,84,90]);const G=W*100/p;return{q:`Bei einer Abstimmung stimmten ${W} von allen Schuelern zu – das sind ${p}%. Wie viele Schueler gibt es?`,a:G,unit:'',typ:'gw',erkl:`G = ${W} × 100 ÷ ${p} = ${fmt(G)} Schueler`};}
+  ],
+  vera: [ // Prozentuale Veraenderung: p = (Neu-Alt)/Alt*100
+    ()=>{const alt=rnd([80,100,120,160,200,240]);const pct=rnd([5,10,15,20,25]);const neu=alt*(1+pct/100);return{q:`Ein Preis steigt von ${alt} € auf ${fmt(neu)} €. Um wie viel Prozent?`,a:pct,unit:'%',typ:'vera',erkl:`p = (${fmt(neu)} − ${alt}) ÷ ${alt} × 100 = ${pct} %`};},
+    ()=>{const alt=rnd([100,120,150,200,250]);const pct=rnd([5,10,20,25]);const neu=alt*(1-pct/100);return{q:`Ein Preis sinkt von ${alt} € auf ${fmt(neu)} €. Um wie viel Prozent?`,a:pct,unit:'%',typ:'vera',erkl:`p = (${alt} − ${fmt(neu)}) ÷ ${alt} × 100 = ${pct} %`};},
+    ()=>{const alt=rnd([200,300,400,500]);const pct=rnd([10,15,20]);const neu=alt+alt*pct/100;return{q:`Das Gehalt stieg von ${alt} € auf ${fmt(neu)} €. Um wie viel Prozent?`,a:pct,unit:'%',typ:'vera',erkl:`p = (${fmt(neu)} − ${alt}) ÷ ${alt} × 100 = ${pct} %`};}
+  ],
+  rab: [ // Rabatt & Erhoehung: neuer Preis
+    ()=>{const G=rnd([40,50,60,80,100,120,150,200]);const p=rnd([10,15,20,25,30,40,50]);const W=G*(1-p/100);return{q:`Ein Artikel kostet ${G} €. Es gibt ${p}% Rabatt. Was zahlst du?`,a:W,unit:'€',typ:'rab',erkl:`Neuer Preis = ${G} × (1 − ${p}/100) = ${G} × ${fmt(1-p/100)} = ${fmt(W)} €`};},
+    ()=>{const G=rnd([100,120,150,200,240,300]);const p=rnd([5,8,10,12,15,20]);const W=G*(1+p/100);return{q:`Ein Preis von ${G} € wird um ${p}% erhoeht. Was kostet es jetzt?`,a:W,unit:'€',typ:'rab',erkl:`Neuer Preis = ${G} × (1 + ${p}/100) = ${G} × ${fmt(1+p/100)} = ${fmt(W)} €`};},
+    ()=>{const G=rnd([60,80,100,120,150,200]);const p=rnd([10,15,20,25,30]);const rab=G*p/100;return{q:`Ein Kleidungsstueck kostet ${G} €. ${p}% Rabatt. Wie viel Euro sparst du?`,a:rab,unit:'€',typ:'rab',erkl:`Ersparnis = ${G} × ${p} ÷ 100 = ${fmt(rab)} €`};},
+    ()=>{const netto=rnd([10,20,50,80,100,150,200]);const mwst=19;const brutto=parseFloat((netto*1.19).toFixed(2));return{q:`Ein Artikel kostet netto ${netto} €. Mit ${mwst}% MwSt – wie viel bezahlst du?`,a:brutto,unit:'€',typ:'rab',erkl:`Brutto = ${netto} × 1,19 = ${fmt(brutto)} €`};}
+  ],
+  all: [ // Alltagsaufgaben
+    ()=>{const schueler=rnd([20,24,25,28,30,32]);const p=rnd([25,40,50,60,75]);const n=Math.round(schueler*p/100);return{q:`In einer Klasse mit ${schueler} Schuelern nehmen ${p}% am Wahlunterricht teil. Wie viele Schueler sind das?`,a:n,unit:'',typ:'all',erkl:`W = ${schueler} × ${p} ÷ 100 = ${n} Schueler`};},
+    ()=>{const g=rnd([60,80,100,120,150]);const p=rnd([10,15,20]);const note=parseFloat((g*(1-p/100)).toFixed(2));return{q:`In der Klassenarbeit mit ${g} Punkten benoetigt man mindestens ${p}% weniger als die volle Punktzahl, um zu bestehen. Wie viele Punkte sind das mindestens?`,a:note,unit:'Punkte',typ:'all',erkl:`Mindestpunkte = ${g} × (1 - ${p}/100) = ${fmt(note)}`};},
+    ()=>{const akku=rnd([20,30,40,50,60,70,80]);const verbrauch=rnd([5,10,15,20]);const rest=akku-akku*verbrauch/100;return{q:`Dein Handy-Akku hat ${akku}% Ladung. Du verbrauchst ${verbrauch}% des aktuellen Stands. Wie viel bleibt uebrig?`,a:parseFloat(rest.toFixed(2)),unit:'%',typ:'all',erkl:`Verbrauch = ${akku} × ${verbrauch} / 100 = ${fmt(akku*verbrauch/100)} %. Rest = ${akku} - ${fmt(akku*verbrauch/100)} = ${fmt(rest)} %`};},
+    ()=>{const pers=rnd([10,15,20,25,30]);const fuer=rnd2(pers);const p=Math.round(fuer/pers*100);return{q:`Bei einer Klassenumfrage mit ${pers} Schuelerinnen und Schuelern sind ${fuer} fuer das neue Schulfest. Wie viel Prozent?`,a:p,unit:'%',typ:'all',erkl:`p = ${fuer} ÷ ${pers} × 100 = ${p} %`};},
+    ()=>{const siege=rnd([8,10,12,14,15,16,18]);const spiele=rnd([20,24,25,30]);const p=Math.round(siege/spiele*100);return{q:`Ein Fussballteam gewann ${siege} von ${spiele} Spielen. Wie viel Prozent Siege?`,a:p,unit:'%',typ:'all',erkl:`p = ${siege} ÷ ${spiele} × 100 = ${p} %`};},
+    ()=>{const preis=rnd([80,100,120,150,200,240]);const rabatt=rnd([10,15,20,25,30]);const npreis=parseFloat((preis*(1-rabatt/100)).toFixed(2));return{q:`Im Supermarkt kostet ein Produkt ${preis} €. Heute gibt es ${rabatt}% Sonderrabatt. Was zahlst du?`,a:npreis,unit:'€',typ:'all',erkl:`Neuer Preis = ${preis} × ${fmt(1-rabatt/100)} = ${fmt(npreis)} €`};},
+    ()=>{const bewohner=rnd([2000,5000,8000,10000,20000]);const p=rnd([5,8,10,12,15]);const zuwachs=Math.round(bewohner*p/100);return{q:`In einer Stadt wohnen ${bewohner.toLocaleString('de-DE')} Menschen. Die Bevoelkerung waechst um ${p}%. Wie viele kommen dazu?`,a:zuwachs,unit:'',typ:'all',erkl:`Zuwachs = ${bewohner} × ${p} ÷ 100 = ${zuwachs}`};}
+  ]
+};
+
+function rnd(arr){return arr[Math.floor(Math.random()*arr.length)];}
+function rnd2(G){
+  // liefert einen "schoenen" Teil, der aufgeht
+  const niceFactors=[10,20,25,40,50,60,75,80];
+  const shuffled=niceFactors.sort(()=>Math.random()-.5);
+  for(const pct of shuffled){
+    const W=G*pct/100;
+    if(Number.isInteger(W)&&W>0&&W<G) return W;
+  }
+  return Math.floor(G*0.5);
+}
+
+function genAufgaben(){
+  const typen=['pw','pw','pw','pw','pw','pw','pw','pw','pw','pw',  // 10x Prozentwert
+               'ps','ps','ps','ps','ps','ps','ps','ps','ps','ps',  // 10x Prozentsatz
+               'gw','gw','gw','gw','gw','gw','gw','gw',           //  8x Grundwert
+               'vera','vera','vera','vera','vera',                  //  5x Veraenderung
+               'rab','rab','rab','rab','rab','rab','rab',           //  7x Rabatt
+               'all','all','all','all','all','all','all','all','all','all']; // 10x Alltag
+
+  // Shuffle
+  for(let i=typen.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[typen[i],typen[j]]=[typen[j],typen[i]];}
+
+  const aufgaben=[];
+  for(const typ of typen){
+    const pool=aufgabenPool[typ];
+    if(!pool||pool.length===0) continue;
+    const fn=pool[Math.floor(Math.random()*pool.length)];
+    try{aufgaben.push(fn());}catch(e){}
+  }
+  return aufgaben.slice(0,50);
+}
+
+const typeLabels={pw:'Prozentwert',ps:'Prozentsatz',gw:'Grundwert',vera:'Veraenderung',rab:'Rabatt',all:'Alltag'};
+const typeClasses={pw:'type-pw',ps:'type-ps',gw:'type-gw',vera:'type-vera',rab:'type-rab',all:'type-all'};
+
+function renderGemischt(){
+  gemAufgaben = genAufgaben();
+  const grid=document.getElementById('gemGrid');
+  if(!grid) return;
+  document.getElementById('finalResult').style.display='none';
+  document.getElementById('gemRichtig').textContent='0';
+  document.getElementById('gemFalsch').textContent='0';
+  document.getElementById('gemOffen').textContent=gemAufgaben.length;
+  grid.innerHTML='';
+  gemAufgaben.forEach((aufg,i)=>{
+    const div=document.createElement('div');
+    div.className='gem-item';
+    div.id=`gem-${i}`;
+    div.innerHTML=`
+      <div class="gem-header">
+        <div class="gem-num">${i+1}</div>
+        <span class="gem-type ${typeClasses[aufg.typ]||''}">${typeLabels[aufg.typ]||aufg.typ}</span>
+        <span class="gem-status" id="gem-status-${i}">&#9675;</span>
+      </div>
+      <div class="gem-question">${aufg.q}</div>
+      <div class="gem-input-row">
+        <input class="gem-input" type="text" id="gem-input-${i}" placeholder="Deine Antwort..." inputmode="decimal">
+        <span class="gem-unit">${aufg.unit}</span>
+        <button class="btn-prue" onclick="pruefe(${i})">Pruefen</button>
+      </div>
+      <div class="gem-feedback" id="gem-fb-${i}"></div>`;
+    // Enter-Taste = Pruefen
+    div.querySelector('.gem-input').addEventListener('keydown',e=>{if(e.key==='Enter') pruefe(i);});
+    grid.appendChild(div);
+  });
+}
+
+function pruefe(idx){
+  const aufg=gemAufgaben[idx];
+  const inputEl=document.getElementById(`gem-input-${idx}`);
+  const fbEl=document.getElementById(`gem-fb-${idx}`);
+  const itemEl=document.getElementById(`gem-${idx}`);
+  const statusEl=document.getElementById(`gem-status-${idx}`);
+  if(!inputEl||!fbEl) return;
+
+  // Parse input: Komma oder Punkt als Dezimaltrennzeichen
+  const rawVal=inputEl.value.trim().replace(',','.');
+  const userVal=parseFloat(rawVal);
+  if(isNaN(userVal)){
+    fbEl.className='gem-feedback show fb-wrong';
+    fbEl.innerHTML='&#10060; Bitte eine Zahl eingeben (Komma oder Punkt als Dezimaltrennzeichen).';
+    return;
+  }
+
+  const correct=aufg.a;
+  const tol=0.15; // Toleranz 0,15 (groesser als 0,1 fuer gerundete Werte)
+  const isRight=Math.abs(userVal-correct)<=tol;
+
+  inputEl.disabled=true;
+  itemEl.querySelector('.btn-prue').disabled=true;
+
+  if(isRight){
+    itemEl.classList.add('correct-item');
+    statusEl.innerHTML='&#9989;';
+    fbEl.className='gem-feedback show fb-correct';
+    fbEl.innerHTML=`&#9989; <strong>Richtig!</strong> ${aufg.erkl}`;
+  } else {
+    itemEl.classList.add('wrong-item');
+    statusEl.innerHTML='&#10060;';
+    fbEl.className='gem-feedback show fb-wrong';
+    fbEl.innerHTML=`&#10060; <strong>Leider falsch.</strong> Die richtige Antwort ist <strong>${fmt(correct)} ${aufg.unit}</strong>.<br>${aufg.erkl}`;
+  }
+  updateScore();
+}
+
+function updateScore(){
+  const items=document.querySelectorAll('.gem-item');
+  let richtig=0,falsch=0,offen=0;
+  items.forEach(item=>{
+    if(item.classList.contains('correct-item')) richtig++;
+    else if(item.classList.contains('wrong-item')) falsch++;
+    else offen++;
+  });
+  document.getElementById('gemRichtig').textContent=richtig;
+  document.getElementById('gemFalsch').textContent=falsch;
+  document.getElementById('gemOffen').textContent=offen;
+  if(offen===0) showFinalResult(richtig,falsch);
+}
+
+function allesPruefen(){
+  gemAufgaben.forEach((aufg,i)=>{
+    const inputEl=document.getElementById(`gem-input-${i}`);
+    if(!inputEl||inputEl.disabled) return;
+    // Leere Felder als falsch markieren
+    if(!inputEl.value.trim()){
+      inputEl.value='0';
+    }
+    pruefe(i);
+  });
+}
+
+function neueAufgaben(){
+  renderGemischt();
+  document.getElementById('gemischt')?.scrollIntoView({behavior:'smooth'});
+}
+
+function showFinalResult(richtig,falsch){
+  const pct=Math.round((richtig/50)*100);
+  let emoji,title,msg;
+  if(pct>=90){emoji='&#127942;';title='Fantastisch!';msg='Du bist ein echter Prozent-Champion! Mega gemacht!';}
+  else if(pct>=75){emoji='&#127881;';title='Super gemacht!';msg='Das war wirklich stark! Nur noch ein bisschen ueben und du bist unschlagbar.';}
+  else if(pct>=60){emoji='&#128077;';title='Gut gemacht!';msg='Schon viele Aufgaben richtig! Mit ein bisschen mehr Ueben schaffst du bald noch mehr.';}
+  else if(pct>=40){emoji='&#128218;';title='Weiter ueben!';msg='Du weisst schon einiges! Schau dir die falschen Aufgaben nochmal genau an.';}
+  else{emoji='&#128170;';title='Nicht aufgeben!';msg='Prozentrechnen braucht etwas Uebung. Schau dir die Erklaerungen an und versuch es nochmal!';}
+  document.getElementById('finalResult').style.display='block';
+  document.getElementById('finalEmoji').innerHTML=emoji;
+  document.getElementById('finalPct').textContent=pct+'%';
+  document.getElementById('finalTitle').textContent=title;
+  document.getElementById('finalMsg').textContent=msg;
+  document.getElementById('frRichtig').textContent=richtig;
+  document.getElementById('frFalsch').textContent=falsch;
+  document.getElementById('finalResult').scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+// === DOMContentLoaded ===
+document.addEventListener('DOMContentLoaded',()=>{
+  document.querySelector('.ex-cat-btn')?.click();
+  document.querySelector('.calc-tab')?.click();
+  initQuiz('leicht');
+  renderGemischt();
+  // Fade-in fuer regulaere Sections
+  document.querySelectorAll('.section').forEach(s=>{
+    new IntersectionObserver(entries=>{
+      entries.forEach(e=>{if(e.isIntersecting) e.target.classList.add('visible');});
+    },{threshold:0.08}).observe(s);
+  });
+});
+</script>
 </body>
 </html>
